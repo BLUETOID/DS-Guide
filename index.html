@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Master Data Structures - A comprehensive guide to learning data structures and algorithms in C">
+    <title>DS Learning Hub - Data Structures & Algorithms</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="nav-brand">
+                <i class="fas fa-database"></i>
+                DS Learning Hub
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a>
+                <a href="unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a>
+                <a href="unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a>
+                <a href="unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a>
+                <a href="unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a>
+                <a href="extras/cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Master <span class="highlight">Data Structures</span> & Algorithms</h1>
+                <p>A comprehensive guide to understanding data structures and algorithms in C. From basic arrays to advanced graph algorithms, learn everything you need to ace your exams and build efficient programs.</p>
+                <div class="hero-buttons">
+                    <a href="unit1/unit1.html" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Learning
+                    </a>
+                    <a href="extras/cheatsheet.html" class="btn btn-secondary">
+                        <i class="fas fa-bolt"></i> Quick Reference
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-code">
+<pre>
+<span class="comment">// Data Structures in C</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Define a Node structure</span>
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="keyword">int</span> data;
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+};
+
+<span class="comment">// Binary Search Algorithm</span>
+<span class="keyword">int</span> <span class="function">binarySearch</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> key) {
+    <span class="keyword">int</span> low = <span class="number">0</span>, high = n - <span class="number">1</span>;
+    
+    <span class="keyword">while</span> (low <= high) {
+        <span class="keyword">int</span> mid = (low + high) / <span class="number">2</span>;
+        <span class="keyword">if</span> (arr[mid] == key)
+            <span class="keyword">return</span> mid;
+    }
+    <span class="keyword">return</span> -<span class="number">1</span>;
+}
+</pre>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Course Units Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Course Units</h2>
+                <p>Comprehensive coverage of all data structures and algorithms topics as per your syllabus</p>
+            </div>
+            
+            <div class="units-grid">
+                <!-- Unit I -->
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-cubes"></i></div>
+                        <h3>Introduction, Arrays & Linked Lists<span class="unit-subtitle">Unit I • 08 Lectures</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-chevron-right"></i> Algorithm Complexity & Big-O Notation</li>
+                        <li><i class="fas fa-chevron-right"></i> Arrays: 1D, 2D, 3D & n-D Arrays</li>
+                        <li><i class="fas fa-chevron-right"></i> Sparse Matrices & Representations</li>
+                        <li><i class="fas fa-chevron-right"></i> Singly, Doubly & Circular Linked Lists</li>
+                        <li><i class="fas fa-chevron-right"></i> Polynomial Representation</li>
+                    </ul>
+                    <a href="unit1/unit1.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Learn Unit I
+                    </a>
+                </div>
+
+                <!-- Unit II -->
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-layer-group"></i></div>
+                        <h3>Stacks, Queues & Recursion<span class="unit-subtitle">Unit II • 08 Lectures</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-chevron-right"></i> Stack ADT & Operations</li>
+                        <li><i class="fas fa-chevron-right"></i> Prefix, Infix & Postfix Expressions</li>
+                        <li><i class="fas fa-chevron-right"></i> Recursion & Iteration</li>
+                        <li><i class="fas fa-chevron-right"></i> Queue Types: Circular, Dequeue, Priority</li>
+                        <li><i class="fas fa-chevron-right"></i> Tower of Hanoi & Fibonacci</li>
+                    </ul>
+                    <a href="unit2/unit2.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Learn Unit II
+                    </a>
+                </div>
+
+                <!-- Unit III -->
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-search"></i></div>
+                        <h3>Searching, Hashing & Sorting<span class="unit-subtitle">Unit III • 08 Lectures</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-chevron-right"></i> Sequential & Binary Search</li>
+                        <li><i class="fas fa-chevron-right"></i> Index Sequential Search</li>
+                        <li><i class="fas fa-chevron-right"></i> Hashing & Collision Resolution</li>
+                        <li><i class="fas fa-chevron-right"></i> All Sorting Algorithms</li>
+                        <li><i class="fas fa-chevron-right"></i> Quick Sort, Merge Sort, Heap Sort</li>
+                    </ul>
+                    <a href="unit3/unit3.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Learn Unit III
+                    </a>
+                </div>
+
+                <!-- Unit IV -->
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-sitemap"></i></div>
+                        <h3>Trees & Advanced Trees<span class="unit-subtitle">Unit IV • 08 Lectures</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-chevron-right"></i> Binary Trees & BST</li>
+                        <li><i class="fas fa-chevron-right"></i> Tree Traversals: Inorder, Preorder, Postorder</li>
+                        <li><i class="fas fa-chevron-right"></i> Threaded Binary Trees</li>
+                        <li><i class="fas fa-chevron-right"></i> AVL Trees & B-Trees</li>
+                        <li><i class="fas fa-chevron-right"></i> Huffman Coding & Binary Heaps</li>
+                    </ul>
+                    <a href="unit4/unit4.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Learn Unit IV
+                    </a>
+                </div>
+
+                <!-- Unit V -->
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-project-diagram"></i></div>
+                        <h3>Graphs & Graph Algorithms<span class="unit-subtitle">Unit V • 08 Lectures</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-chevron-right"></i> Graph Representations</li>
+                        <li><i class="fas fa-chevron-right"></i> DFS & BFS Traversals</li>
+                        <li><i class="fas fa-chevron-right"></i> Spanning Trees: Prim's & Kruskal's</li>
+                        <li><i class="fas fa-chevron-right"></i> Dijkstra's Shortest Path</li>
+                        <li><i class="fas fa-chevron-right"></i> Warshall's Transitive Closure</li>
+                    </ul>
+                    <a href="unit5/unit5.html" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Learn Unit V
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Learn Data Structures?</h2>
+                <p>Understanding data structures is fundamental to becoming a proficient programmer</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Efficient Code</h3>
+                    <p>Write programs that run faster and use less memory by choosing the right data structure.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Interview Ready</h3>
+                    <p>Data structures are a core part of technical interviews at top tech companies.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Problem Solving</h3>
+                    <p>Develop strong analytical and problem-solving skills that apply to any domain.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-building"></i></div>
+                    <h3>Foundation</h3>
+                    <p>Build a solid foundation for advanced topics like databases and AI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Quick Access</h2>
+                <p>Jump directly to important topics and resources</p>
+            </div>
+            
+            <div class="units-grid">
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>Cheat Sheet<span class="unit-subtitle">Quick Reference</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-check"></i> Time & Space Complexities</li>
+                        <li><i class="fas fa-check"></i> All Data Structure Operations</li>
+                        <li><i class="fas fa-check"></i> Algorithm Comparisons</li>
+                        <li><i class="fas fa-check"></i> Key Formulas & Properties</li>
+                    </ul>
+                    <a href="extras/cheatsheet.html" class="btn btn-primary">
+                        <i class="fas fa-eye"></i> View Cheat Sheet
+                    </a>
+                </div>
+
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-question-circle"></i></div>
+                        <h3>MCQ Practice<span class="unit-subtitle">Test Your Knowledge</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-check"></i> Unit-wise Questions</li>
+                        <li><i class="fas fa-check"></i> Instant Feedback</li>
+                        <li><i class="fas fa-check"></i> Detailed Explanations</li>
+                        <li><i class="fas fa-check"></i> Score Tracking</li>
+                    </ul>
+                    <a href="extras/mcq.html" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Quiz
+                    </a>
+                </div>
+
+                <div class="unit-card">
+                    <div class="unit-card-header">
+                        <div class="unit-icon"><i class="fas fa-balance-scale"></i></div>
+                        <h3>Comparisons<span class="unit-subtitle">DS vs DS</span></h3>
+                    </div>
+                    <ul class="unit-topics">
+                        <li><i class="fas fa-check"></i> Array vs Linked List</li>
+                        <li><i class="fas fa-check"></i> Stack vs Queue</li>
+                        <li><i class="fas fa-check"></i> BFS vs DFS</li>
+                        <li><i class="fas fa-check"></i> Sorting Algorithm Comparison</li>
+                    </ul>
+                    <a href="extras/comparisons.html" class="btn btn-primary">
+                        <i class="fas fa-exchange-alt"></i> Compare
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-database"></i> DS Learning Hub</h3>
+                <p>Your complete guide to mastering Data Structures and Algorithms in C programming language.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Units</h3>
+                <ul>
+                    <li><a href="unit1/unit1.html"><i class="fas fa-chevron-right"></i> Unit I - Arrays & Linked Lists</a></li>
+                    <li><a href="unit2/unit2.html"><i class="fas fa-chevron-right"></i> Unit II - Stacks & Queues</a></li>
+                    <li><a href="unit3/unit3.html"><i class="fas fa-chevron-right"></i> Unit III - Searching & Sorting</a></li>
+                    <li><a href="unit4/unit4.html"><i class="fas fa-chevron-right"></i> Unit IV - Trees</a></li>
+                    <li><a href="unit5/unit5.html"><i class="fas fa-chevron-right"></i> Unit V - Graphs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="extras/cheatsheet.html"><i class="fas fa-chevron-right"></i> Cheat Sheet</a></li>
+                    <li><a href="extras/mcq.html"><i class="fas fa-chevron-right"></i> MCQ Practice</a></li>
+                    <li><a href="extras/comparisons.html"><i class="fas fa-chevron-right"></i> Comparisons</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 DS Learning Hub. Made with <i class="fas fa-heart" style="color: var(--accent-color);"></i> for Learning.</p>
+        </div>
+    </footer>
+</body>
+</html>

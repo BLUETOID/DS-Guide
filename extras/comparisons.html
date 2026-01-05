@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structure Comparisons - Data Structures</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a><a href="cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Comparisons</h3>
+                <ul class="sidebar-nav">
+                    <li><a href="#array-vs-linkedlist">Array vs Linked List</a></li>
+                    <li><a href="#stack-vs-queue">Stack vs Queue</a></li>
+                    <li><a href="#bst-avl-heap">BST vs AVL vs Heap</a></li>
+                    <li><a href="#sorting">Sorting Algorithms</a></li>
+                    <li><a href="#collision">Collision Resolution</a></li>
+                    <li><a href="#graph-rep">Graph Representations</a></li>
+                    <li><a href="#bfs-dfs">BFS vs DFS</a></li>
+                    <li><a href="#mst">MST Algorithms</a></li>
+                    <li><a href="#shortest-path">Shortest Path</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Data Structure Comparisons</h1>
+            <p class="subtitle">Side-by-side comparison of different data structures and algorithms</p>
+
+            <section id="array-vs-linkedlist" class="content-section">
+                <h2>Array vs Linked List</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Array</th>
+                                <th>Linked List</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Memory</strong></td>
+                                <td>Contiguous allocation</td>
+                                <td>Non-contiguous allocation</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Size</strong></td>
+                                <td>Fixed size (static)</td>
+                                <td>Dynamic size</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Access Time</strong></td>
+                                <td><span class="complexity-good">O(1)</span> random access</td>
+                                <td><span class="complexity-bad">O(n)</span> sequential access</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insert at Beginning</strong></td>
+                                <td><span class="complexity-bad">O(n)</span> (shift elements)</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insert at End</strong></td>
+                                <td><span class="complexity-good">O(1)</span> if space available</td>
+                                <td><span class="complexity-good">O(1)</span> with tail pointer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delete Element</strong></td>
+                                <td><span class="complexity-bad">O(n)</span> (shift elements)</td>
+                                <td><span class="complexity-good">O(1)</span> if node known</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory Overhead</strong></td>
+                                <td>No extra space</td>
+                                <td>Extra space for pointers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cache Performance</strong></td>
+                                <td>Better (locality of reference)</td>
+                                <td>Worse (scattered memory)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Search</strong></td>
+                                <td><span class="complexity-medium">O(log n)</span> if sorted (binary search)</td>
+                                <td><span class="complexity-bad">O(n)</span> always linear</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>When to Use Array:</h3>
+                    <ul>
+                        <li>✓ Need fast random access by index</li>
+                        <li>✓ Size is known and fixed</li>
+                        <li>✓ Memory is limited (no pointer overhead)</li>
+                        <li>✓ Cache performance is critical</li>
+                        <li>✓ Frequent search operations</li>
+                    </ul>
+
+                    <h3>When to Use Linked List:</h3>
+                    <ul>
+                        <li>✓ Frequent insertions/deletions</li>
+                        <li>✓ Size is unknown or changes frequently</li>
+                        <li>✓ Don't need random access</li>
+                        <li>✓ Memory fragmentation is acceptable</li>
+                        <li>✓ Implementing stacks/queues</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="stack-vs-queue" class="content-section">
+                <h2>Stack vs Queue</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Stack</th>
+                                <th>Queue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Principle</strong></td>
+                                <td>LIFO (Last In First Out)</td>
+                                <td>FIFO (First In First Out)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operations</strong></td>
+                                <td>Push (insert), Pop (delete)</td>
+                                <td>Enqueue (insert), Dequeue (delete)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Operation End</strong></td>
+                                <td>Both at top (one end)</td>
+                                <td>Insert at rear, delete from front</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-good">O(1)</span> for push/pop</td>
+                                <td><span class="complexity-good">O(1)</span> for enqueue/dequeue</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pointers Needed</strong></td>
+                                <td>One pointer (top)</td>
+                                <td>Two pointers (front, rear)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Variants</strong></td>
+                                <td>Array-based, Linked list-based</td>
+                                <td>Circular, Priority, Double-ended (Deque)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Applications</strong></td>
+                                <td>Recursion, Undo/Redo, Expression evaluation, Backtracking</td>
+                                <td>Task scheduling, BFS, Buffer management, Print spooling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Visualization</strong></td>
+                                <td>Like stack of plates</td>
+                                <td>Like people in a line</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Use Stack For:</h3>
+                    <ul>
+                        <li>Function call management</li>
+                        <li>Expression parsing (infix/postfix)</li>
+                        <li>Undo operations in editors</li>
+                        <li>Parentheses matching</li>
+                        <li>DFS traversal</li>
+                        <li>Backtracking problems</li>
+                    </ul>
+
+                    <h3>Use Queue For:</h3>
+                    <ul>
+                        <li>BFS traversal</li>
+                        <li>CPU task scheduling</li>
+                        <li>Print job spooling</li>
+                        <li>Handling requests in web servers</li>
+                        <li>Breadth-first operations</li>
+                        <li>Asynchronous data transfer</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="bst-avl-heap" class="content-section">
+                <h2>BST vs AVL Tree vs Heap</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Binary Search Tree</th>
+                                <th>AVL Tree</th>
+                                <th>Binary Heap</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Structure</strong></td>
+                                <td>Left < Root < Right</td>
+                                <td>Balanced BST</td>
+                                <td>Complete binary tree</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ordering</strong></td>
+                                <td>Sorted (inorder)</td>
+                                <td>Sorted (inorder)</td>
+                                <td>Partial ordering</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Balance</strong></td>
+                                <td>Not guaranteed</td>
+                                <td>Strictly balanced (|BF| ≤ 1)</td>
+                                <td>Always complete</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Search</strong></td>
+                                <td><span class="complexity-medium">O(log n)</span> avg, <span class="complexity-bad">O(n)</span> worst</td>
+                                <td><span class="complexity-good">O(log n)</span> guaranteed</td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insert</strong></td>
+                                <td><span class="complexity-medium">O(log n)</span> avg, <span class="complexity-bad">O(n)</span> worst</td>
+                                <td><span class="complexity-good">O(log n)</span> guaranteed</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delete</strong></td>
+                                <td><span class="complexity-medium">O(log n)</span> avg, <span class="complexity-bad">O(n)</span> worst</td>
+                                <td><span class="complexity-good">O(log n)</span> guaranteed</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Find Min/Max</strong></td>
+                                <td><span class="complexity-medium">O(log n)</span> avg</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                                <td><span class="complexity-good">O(1)</span> (root)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Height</strong></td>
+                                <td>Can be O(n) (skewed)</td>
+                                <td>Always O(log n)</td>
+                                <td>Always O(log n)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>Simple</td>
+                                <td>Complex (rotations)</td>
+                                <td>Simple (array-based)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Space</strong></td>
+                                <td>O(n)</td>
+                                <td>O(n) + balance info</td>
+                                <td>O(n)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Use Case</strong></td>
+                                <td>General searching</td>
+                                <td>Frequent searches, need guarantee</td>
+                                <td>Priority queue, finding min/max</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Choose BST When:</h3>
+                    <ul>
+                        <li>✓ Simple implementation needed</li>
+                        <li>✓ Data is random (not sorted)</li>
+                        <li>✓ Need sorted traversal</li>
+                        <li>✗ Avoid for sorted input (degrades to O(n))</li>
+                    </ul>
+
+                    <h3>Choose AVL Tree When:</h3>
+                    <ul>
+                        <li>✓ Need guaranteed O(log n)</li>
+                        <li>✓ Search-intensive application</li>
+                        <li>✓ Can handle rotation overhead</li>
+                        <li>✓ Need range queries</li>
+                    </ul>
+
+                    <h3>Choose Heap When:</h3>
+                    <ul>
+                        <li>✓ Need priority queue</li>
+                        <li>✓ Only care about min/max</li>
+                        <li>✓ Heap sort needed</li>
+                        <li>✓ Don't need full sorting</li>
+                        <li>✗ Avoid if need arbitrary element search</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sorting" class="content-section">
+                <h2>Sorting Algorithms Comparison</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Best</th>
+                                <th>Average</th>
+                                <th>Worst</th>
+                                <th>Space</th>
+                                <th>Stable</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bubble Sort</strong></td>
+                                <td><span class="complexity-good">O(n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td>O(1)</td>
+                                <td>✓</td>
+                                <td>Small/nearly sorted data, teaching</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Selection Sort</strong></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td>O(1)</td>
+                                <td>✗</td>
+                                <td>Small data, memory writes matter</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insertion Sort</strong></td>
+                                <td><span class="complexity-good">O(n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td>O(1)</td>
+                                <td>✓</td>
+                                <td>Small/nearly sorted data, online</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quick Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td>O(log n)</td>
+                                <td>✗</td>
+                                <td>General purpose, fast average</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Merge Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td>O(n)</td>
+                                <td>✓</td>
+                                <td>Guaranteed performance, external sort</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Heap Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td>O(1)</td>
+                                <td>✗</td>
+                                <td>Guaranteed performance, in-place</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Counting Sort</strong></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td>O(k)</td>
+                                <td>✓</td>
+                                <td>Small integer range</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Radix Sort</strong></td>
+                                <td><span class="complexity-good">O(nk)</span></td>
+                                <td><span class="complexity-good">O(nk)</span></td>
+                                <td><span class="complexity-good">O(nk)</span></td>
+                                <td>O(n+k)</td>
+                                <td>✓</td>
+                                <td>Integer sorting, strings</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Quick Sort vs Merge Sort:</h3>
+                    <ul>
+                        <li><strong>Quick Sort:</strong> Faster average case, in-place (less memory), but O(n²) worst case</li>
+                        <li><strong>Merge Sort:</strong> Guaranteed O(n log n), stable, but needs O(n) extra space</li>
+                        <li><strong>Choose Quick Sort:</strong> When average case matters, memory limited</li>
+                        <li><strong>Choose Merge Sort:</strong> When worst-case guarantee needed, stability required</li>
+                    </ul>
+
+                    <h3>When to Use Each:</h3>
+                    <ul>
+                        <li><strong>Bubble/Selection/Insertion:</strong> Very small arrays (n < 10), nearly sorted data</li>
+                        <li><strong>Quick Sort:</strong> General purpose, large datasets, average case priority</li>
+                        <li><strong>Merge Sort:</strong> Linked lists, external sorting, need stability</li>
+                        <li><strong>Heap Sort:</strong> Need guaranteed O(n log n) in-place</li>
+                        <li><strong>Counting/Radix:</strong> Integers with small range, need linear time</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="collision" class="content-section">
+                <h2>Hash Collision Resolution Techniques</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Technique</th>
+                                <th>Method</th>
+                                <th>Time</th>
+                                <th>Space</th>
+                                <th>Pros</th>
+                                <th>Cons</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Separate Chaining</strong></td>
+                                <td>Linked lists at each index</td>
+                                <td>O(1+α)</td>
+                                <td>Extra for pointers</td>
+                                <td>Simple, never fills up, delete easy</td>
+                                <td>Extra space, cache misses</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linear Probing</strong></td>
+                                <td>h(k,i) = (h(k) + i) mod m</td>
+                                <td>O(1/(1-α))</td>
+                                <td>No extra</td>
+                                <td>Cache friendly, simple</td>
+                                <td>Primary clustering, sensitive to α</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quadratic Probing</strong></td>
+                                <td>h(k,i) = (h(k) + i²) mod m</td>
+                                <td>O(1/(1-α))</td>
+                                <td>No extra</td>
+                                <td>Reduces primary clustering</td>
+                                <td>Secondary clustering, may not probe all</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Double Hashing</strong></td>
+                                <td>h(k,i) = (h₁(k) + i·h₂(k)) mod m</td>
+                                <td>O(1/(1-α))</td>
+                                <td>No extra</td>
+                                <td>Best probing, no clustering</td>
+                                <td>Complex, two hash functions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Chaining vs Open Addressing:</h3>
+                    <ul>
+                        <li><strong>Chaining:</strong> Works even when α > 1, simpler deletion, extra space for pointers</li>
+                        <li><strong>Open Addressing:</strong> Better cache performance, no extra space, complex deletion</li>
+                        <li><strong>Choose Chaining:</strong> When deletions are frequent, load factor unpredictable</li>
+                        <li><strong>Choose Open Addressing:</strong> When memory is tight, cache matters, few deletions</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="graph-rep" class="content-section">
+                <h2>Graph Representation: Adjacency Matrix vs List</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Adjacency Matrix</th>
+                                <th>Adjacency List</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td><span class="complexity-bad">O(V²)</span></td>
+                                <td><span class="complexity-good">O(V + E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Check if Edge Exists</strong></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td><span class="complexity-medium">O(degree)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Add Edge</strong></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Remove Edge</strong></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td><span class="complexity-medium">O(degree)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Find All Neighbors</strong></td>
+                                <td><span class="complexity-bad">O(V)</span></td>
+                                <td><span class="complexity-good">O(degree)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best For</strong></td>
+                                <td>Dense graphs (E ≈ V²)</td>
+                                <td>Sparse graphs (E << V²)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory Usage</strong></td>
+                                <td>High (wastes space if sparse)</td>
+                                <td>Efficient (only stores edges)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>Simple (2D array)</td>
+                                <td>Complex (array of linked lists)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Use Adjacency Matrix When:</h3>
+                    <ul>
+                        <li>✓ Dense graph (many edges)</li>
+                        <li>✓ Need to quickly check if edge exists</li>
+                        <li>✓ Graph is complete or nearly complete</li>
+                        <li>✓ Simple implementation preferred</li>
+                    </ul>
+
+                    <h3>Use Adjacency List When:</h3>
+                    <ul>
+                        <li>✓ Sparse graph (few edges)</li>
+                        <li>✓ Need to find all neighbors quickly</li>
+                        <li>✓ Memory is limited</li>
+                        <li>✓ Real-world graphs (social networks, etc.)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="bfs-dfs" class="content-section">
+                <h2>BFS vs DFS</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>BFS</th>
+                                <th>DFS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Data Structure</strong></td>
+                                <td>Queue</td>
+                                <td>Stack (or recursion)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exploration</strong></td>
+                                <td>Level by level (breadth-first)</td>
+                                <td>Deep as possible (depth-first)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-bad">O(V + E)</span></td>
+                                <td><span class="complexity-bad">O(V + E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td><span class="complexity-bad">O(V)</span> (worst: all neighbors)</td>
+                                <td><span class="complexity-good">O(h)</span> (height) for recursion</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Path Found</strong></td>
+                                <td>Shortest path (unweighted)</td>
+                                <td>Any path (not necessarily shortest)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Completeness</strong></td>
+                                <td>Yes (finds solution if exists)</td>
+                                <td>Yes (with proper termination)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Memory Usage</strong></td>
+                                <td>High (wide trees)</td>
+                                <td>Low (deep trees)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Applications</strong></td>
+                                <td>Shortest path, level-order, broadcasting</td>
+                                <td>Topological sort, cycle detection, maze</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Use BFS When:</h3>
+                    <ul>
+                        <li>✓ Need shortest path in unweighted graph</li>
+                        <li>✓ Solution is not far from root</li>
+                        <li>✓ Level-order traversal needed</li>
+                        <li>✓ Finding connected components</li>
+                        <li>✓ Broadcasting in network</li>
+                    </ul>
+
+                    <h3>Use DFS When:</h3>
+                    <ul>
+                        <li>✓ Need to visit all nodes</li>
+                        <li>✓ Detecting cycles</li>
+                        <li>✓ Topological sorting</li>
+                        <li>✓ Finding strongly connected components</li>
+                        <li>✓ Solving mazes</li>
+                        <li>✓ Memory is limited</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="mst" class="content-section">
+                <h2>Prim's vs Kruskal's (MST Algorithms)</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Prim's Algorithm</th>
+                                <th>Kruskal's Algorithm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Vertex-based (grow tree)</td>
+                                <td>Edge-based (add edges)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Strategy</strong></td>
+                                <td>Greedy (add min edge to tree)</td>
+                                <td>Greedy (add min edge, avoid cycle)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Structure</strong></td>
+                                <td>Priority queue (min-heap)</td>
+                                <td>Union-Find (disjoint set)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time (Adj Matrix)</strong></td>
+                                <td><span class="complexity-bad">O(V²)</span></td>
+                                <td><span class="complexity-bad">O(E log E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time (Min-Heap)</strong></td>
+                                <td><span class="complexity-bad">O((V+E) log V)</span></td>
+                                <td><span class="complexity-bad">O(E log E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best For</strong></td>
+                                <td>Dense graphs</td>
+                                <td>Sparse graphs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Starting Point</strong></td>
+                                <td>Requires starting vertex</td>
+                                <td>No starting vertex needed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Works On</strong></td>
+                                <td>Connected graphs</td>
+                                <td>Works on forests too</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>Simpler with matrix</td>
+                                <td>Needs union-find</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Use Prim's When:</h3>
+                    <ul>
+                        <li>✓ Dense graph (many edges)</li>
+                        <li>✓ Graph is represented as adjacency matrix</li>
+                        <li>✓ Want to grow MST from specific vertex</li>
+                        <li>✓ E ≈ V² (complete graphs)</li>
+                    </ul>
+
+                    <h3>Use Kruskal's When:</h3>
+                    <ul>
+                        <li>✓ Sparse graph (few edges)</li>
+                        <li>✓ Graph is represented as edge list</li>
+                        <li>✓ Edges are already sorted or easy to sort</li>
+                        <li>✓ E << V²</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="shortest-path" class="content-section">
+                <h2>Dijkstra's vs Bellman-Ford (Shortest Path)</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>Dijkstra's Algorithm</th>
+                                <th>Bellman-Ford Algorithm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Greedy</td>
+                                <td>Dynamic Programming</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-good">O((V+E) log V)</span> with min-heap</td>
+                                <td><span class="complexity-bad">O(VE)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td><span class="complexity-bad">O(V)</span></td>
+                                <td><span class="complexity-bad">O(V)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Works With</strong></td>
+                                <td>Non-negative weights only</td>
+                                <td>Negative weights allowed</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Negative Cycles</strong></td>
+                                <td>Cannot detect</td>
+                                <td>Can detect and report</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Speed</strong></td>
+                                <td>Faster</td>
+                                <td>Slower</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>More complex (priority queue)</td>
+                                <td>Simpler (nested loops)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Graph Type</strong></td>
+                                <td>Directed or undirected</td>
+                                <td>Directed or undirected</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Use Case</strong></td>
+                                <td>GPS, network routing</td>
+                                <td>Currency arbitrage, graphs with negative weights</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-box">
+                    <h3>Use Dijkstra's When:</h3>
+                    <ul>
+                        <li>✓ All edge weights are non-negative</li>
+                        <li>✓ Need fastest algorithm</li>
+                        <li>✓ Real-world routing problems</li>
+                        <li>✓ Network path finding</li>
+                    </ul>
+
+                    <h3>Use Bellman-Ford When:</h3>
+                    <ul>
+                        <li>✓ Graph has negative edge weights</li>
+                        <li>✓ Need to detect negative cycles</li>
+                        <li>✓ Simpler implementation preferred</li>
+                        <li>✓ Currency exchange calculations</li>
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="page-nav">
+                <a href="cheatsheet.html" class="page-nav-link">← Cheat Sheet</a>
+                <a href="../index.html" class="page-nav-link next">Home →</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Data Structures Guide</h3>
+                <p>Comprehensive guide for learning data structures and algorithms</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Data Structures Guide. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCQ Practice - Data Structures</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .question-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+        
+        .question-number {
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+        
+        .options {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .option {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+        
+        .option.selected {
+            border-color: #2563eb;
+            background: #dbeafe;
+        }
+        
+        .option.correct {
+            border-color: #059669;
+            background: #d1fae5;
+        }
+        
+        .option.incorrect {
+            border-color: #dc2626;
+            background: #fee2e2;
+        }
+        
+        .option-label {
+            font-weight: 600;
+            color: #2563eb;
+            margin-right: 8px;
+        }
+        
+        .explanation {
+            display: none;
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 16px;
+            margin-top: 16px;
+            border-radius: 4px;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .explanation-title {
+            font-weight: 600;
+            color: #1e40af;
+            margin-bottom: 8px;
+        }
+        
+        .quiz-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+        
+        .score-card {
+            background: white;
+            border: 2px solid #2563eb;
+            border-radius: 8px;
+            padding: 24px;
+            text-align: center;
+            margin-bottom: 32px;
+            display: none;
+        }
+        
+        .score-card.show {
+            display: block;
+        }
+        
+        .score-value {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 12px 0;
+        }
+        
+        .score-message {
+            font-size: 1.2rem;
+            color: #475569;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background: #f1f5f9;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #475569;
+            transition: all 0.2s;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            border-color: #2563eb;
+            background: #dbeafe;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a><a href="cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="container">
+        <main class="main-content">
+            <h1>MCQ Practice Questions</h1>
+            <p class="subtitle">Test your knowledge with these multiple-choice questions</p>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterQuestions('all')">All Questions</button>
+                <button class="filter-btn" onclick="filterQuestions('unit1')">Unit I</button>
+                <button class="filter-btn" onclick="filterQuestions('unit2')">Unit II</button>
+                <button class="filter-btn" onclick="filterQuestions('unit3')">Unit III</button>
+                <button class="filter-btn" onclick="filterQuestions('unit4')">Unit IV</button>
+                <button class="filter-btn" onclick="filterQuestions('unit5')">Unit V</button>
+            </div>
+
+            <div class="score-card" id="scoreCard">
+                <h2>Quiz Complete!</h2>
+                <div class="score-value" id="scoreValue">0/40</div>
+                <div class="score-message" id="scoreMessage"></div>
+                <button class="btn btn-primary" onclick="resetQuiz()">Restart Quiz</button>
+            </div>
+
+            <div class="quiz-container" id="quizContainer"></div>
+
+            <div class="quiz-actions" style="max-width: 800px; margin: 32px auto;">
+                <button class="btn btn-primary" onclick="checkAllAnswers()">Submit All Answers</button>
+                <button class="btn btn-secondary" onclick="resetQuiz()">Reset Quiz</button>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Data Structures Guide</h3>
+                <p>Comprehensive guide for learning data structures and algorithms</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Data Structures Guide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            // Unit I - Arrays & Linked Lists
+            {
+                unit: 'unit1',
+                question: 'What is the time complexity of accessing an element in an array by index?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+                correct: 0,
+                explanation: 'Array access by index is O(1) constant time because we can calculate the memory address directly using: address = base + (index × size).'
+            },
+            {
+                unit: 'unit1',
+                question: 'In row-major order for a 2D array A[M][N], what is the address formula?',
+                options: [
+                    'Base + (j × M + i) × size',
+                    'Base + (i × N + j) × size',
+                    'Base + (i + j × N) × size',
+                    'Base + (i × j) × size'
+                ],
+                correct: 1,
+                explanation: 'Row-major order stores rows consecutively. Formula: Base + (i × N + j) × size, where i is row, j is column, N is columns per row.'
+            },
+            {
+                unit: 'unit1',
+                question: 'What is the main advantage of a linked list over an array?',
+                options: [
+                    'Faster access time',
+                    'Dynamic size with efficient insertions/deletions',
+                    'Less memory usage',
+                    'Better cache performance'
+                ],
+                correct: 1,
+                explanation: 'Linked lists allow dynamic resizing and O(1) insertion/deletion at known positions, unlike arrays which require O(n) shifting.'
+            },
+            {
+                unit: 'unit1',
+                question: 'In a doubly linked list, each node contains:',
+                options: [
+                    'Data and next pointer only',
+                    'Data, next and prev pointers',
+                    'Data and two next pointers',
+                    'Only data'
+                ],
+                correct: 1,
+                explanation: 'A doubly linked list node has three fields: data, a next pointer (to next node), and a prev pointer (to previous node) for bidirectional traversal.'
+            },
+            {
+                unit: 'unit1',
+                question: 'What is the time complexity of inserting a node at the beginning of a singly linked list?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+                correct: 0,
+                explanation: 'Inserting at the beginning is O(1) as we only need to: create new node, set new->next = head, update head = new. No traversal needed.'
+            },
+            {
+                unit: 'unit1',
+                question: 'In sparse matrix representation using 3-tuple method, what are the three values stored for each non-zero element?',
+                options: [
+                    'Value, next, prev',
+                    'Row, column, value',
+                    'Index, size, value',
+                    'Position, type, data'
+                ],
+                correct: 1,
+                explanation: 'The 3-tuple method stores (row, column, value) for each non-zero element, efficiently representing sparse matrices by ignoring zeros.'
+            },
+
+            // Unit II - Stacks, Queues, Recursion
+            {
+                unit: 'unit2',
+                question: 'Which data structure follows LIFO (Last In First Out) principle?',
+                options: ['Queue', 'Stack', 'Linked List', 'Tree'],
+                correct: 1,
+                explanation: 'Stack follows LIFO - the last element pushed onto the stack is the first one to be popped. Like a stack of plates.'
+            },
+            {
+                unit: 'unit2',
+                question: 'What is the condition for stack overflow in array implementation?',
+                options: ['top == -1', 'top == MAX-1', 'top == 0', 'top == MAX'],
+                correct: 1,
+                explanation: 'Stack overflow occurs when top == MAX-1 (or top == size-1), meaning the stack is full and cannot accept more elements.'
+            },
+            {
+                unit: 'unit2',
+                question: 'What is the postfix expression for the infix expression: A + B * C?',
+                options: ['ABC*+', 'AB+C*', 'ABC+*', 'A+BC*'],
+                correct: 0,
+                explanation: 'Following operator precedence: B*C is evaluated first, then added to A. Postfix: A B C * + (operands first, then operators).'
+            },
+            {
+                unit: 'unit2',
+                question: 'Which application does NOT typically use a stack?',
+                options: [
+                    'Function call management',
+                    'Expression evaluation',
+                    'Undo operations',
+                    'Task scheduling'
+                ],
+                correct: 3,
+                explanation: 'Task scheduling typically uses a queue (FIFO), not a stack. Stacks are used for function calls, expression evaluation, and undo/redo.'
+            },
+            {
+                unit: 'unit2',
+                question: 'In a circular queue with size n, if front = 0 and rear = n-1, what happens on next enqueue?',
+                options: [
+                    'Queue overflow',
+                    'rear becomes 0',
+                    'Error occurs',
+                    'Front becomes -1'
+                ],
+                correct: 1,
+                explanation: 'In circular queue, rear wraps around: rear = (rear + 1) % n. So if rear = n-1, next rear = 0, utilizing the circular nature.'
+            },
+            {
+                unit: 'unit2',
+                question: 'What is the base case in recursive factorial function?',
+                options: ['n == 0 or n == 1', 'n == 2', 'n < 0', 'n > 1'],
+                correct: 0,
+                explanation: 'Factorial base case: if (n == 0 || n == 1) return 1. This stops recursion. Recursive case: return n * factorial(n-1).'
+            },
+            {
+                unit: 'unit2',
+                question: 'Which queue allows insertion and deletion from both ends?',
+                options: ['Simple Queue', 'Circular Queue', 'Priority Queue', 'Deque'],
+                correct: 3,
+                explanation: 'Deque (Double Ended Queue) allows insertFront, insertRear, deleteFront, and deleteRear operations, making it versatile.'
+            },
+            {
+                unit: 'unit2',
+                question: 'What is the time complexity of push and pop operations in a stack?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+                correct: 0,
+                explanation: 'Both push and pop in a stack are O(1) constant time - we only modify the top element without traversing the entire structure.'
+            },
+
+            // Unit III - Searching, Hashing, Sorting
+            {
+                unit: 'unit3',
+                question: 'What is the prerequisite for binary search?',
+                options: [
+                    'Array must be sorted',
+                    'Array must be unsorted',
+                    'Array must have duplicates',
+                    'Array must be circular'
+                ],
+                correct: 0,
+                explanation: 'Binary search requires a sorted array to work correctly. It repeatedly divides the search space by comparing with the middle element.'
+            },
+            {
+                unit: 'unit3',
+                question: 'What is the time complexity of binary search?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+                correct: 1,
+                explanation: 'Binary search is O(log n) because it halves the search space in each iteration. For n elements, we need at most log₂n comparisons.'
+            },
+            {
+                unit: 'unit3',
+                question: 'What is the load factor (α) in hashing?',
+                options: [
+                    'Number of collisions',
+                    'n/m (elements/size)',
+                    'Size of hash table',
+                    'Number of hash functions'
+                ],
+                correct: 1,
+                explanation: 'Load factor α = n/m, where n is number of elements and m is table size. It indicates how full the hash table is.'
+            },
+            {
+                unit: 'unit3',
+                question: 'In linear probing, what is the probing formula?',
+                options: [
+                    'h(k, i) = h(k) + i²',
+                    'h(k, i) = (h(k) + i) mod m',
+                    'h(k, i) = h(k) × i',
+                    'h(k, i) = h(k) / i'
+                ],
+                correct: 1,
+                explanation: 'Linear probing: h(k, i) = (h(k) + i) mod m. It checks h(k), h(k)+1, h(k)+2, ... sequentially until empty slot found.'
+            },
+            {
+                unit: 'unit3',
+                question: 'Which sorting algorithm is stable and has O(n²) worst case?',
+                options: ['Quick Sort', 'Heap Sort', 'Merge Sort', 'Bubble Sort'],
+                correct: 3,
+                explanation: 'Bubble Sort is stable (maintains relative order of equal elements) and has O(n²) worst/average case. Merge Sort is also stable but O(n log n).'
+            },
+            {
+                unit: 'unit3',
+                question: 'What is the best case time complexity of quick sort?',
+                options: ['O(n)', 'O(n log n)', 'O(n²)', 'O(log n)'],
+                correct: 1,
+                explanation: 'Quick sort best case (balanced partitions) is O(n log n). Each level does O(n) work and there are O(log n) levels.'
+            },
+            {
+                unit: 'unit3',
+                question: 'Which sorting algorithm is used as a subroutine in radix sort?',
+                options: ['Quick Sort', 'Bubble Sort', 'Counting Sort', 'Heap Sort'],
+                correct: 2,
+                explanation: 'Radix sort uses counting sort as a stable subroutine to sort digit by digit (or character by character).'
+            },
+            {
+                unit: 'unit3',
+                question: 'What is the space complexity of merge sort?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
+                correct: 2,
+                explanation: 'Merge sort requires O(n) extra space for temporary arrays during the merge process, making it not in-place.'
+            },
+            {
+                unit: 'unit3',
+                question: 'Which collision resolution technique uses linked lists?',
+                options: [
+                    'Linear Probing',
+                    'Quadratic Probing',
+                    'Separate Chaining',
+                    'Double Hashing'
+                ],
+                correct: 2,
+                explanation: 'Separate chaining resolves collisions by maintaining a linked list at each hash table index to store all elements hashing to that location.'
+            },
+
+            // Unit IV - Trees, BST, AVL, Heaps
+            {
+                unit: 'unit4',
+                question: 'What is the maximum number of nodes at level i in a binary tree?',
+                options: ['2^i', '2^(i-1)', '2^(i+1)', 'i^2'],
+                correct: 1,
+                explanation: 'Maximum nodes at level i is 2^(i-1) where level starts from 1. At level 1: 1 node, level 2: 2 nodes, level 3: 4 nodes, etc.'
+            },
+            {
+                unit: 'unit4',
+                question: 'In a binary tree, if inorder traversal is: 4, 2, 5, 1, 3. What is preorder with root 1?',
+                options: [
+                    '1, 2, 4, 5, 3',
+                    '4, 5, 2, 3, 1',
+                    '1, 2, 3, 4, 5',
+                    '1, 3, 2, 5, 4'
+                ],
+                correct: 0,
+                explanation: 'Inorder: L-Root-R (4,2,5,1,3) shows 2 is left subtree root, 3 is right. Preorder: Root-L-R gives 1,2,4,5,3.'
+            },
+            {
+                unit: 'unit4',
+                question: 'What property defines a Binary Search Tree?',
+                options: [
+                    'Left child > Root > Right child',
+                    'Left child < Root < Right child',
+                    'All nodes have two children',
+                    'Height is always balanced'
+                ],
+                correct: 1,
+                explanation: 'BST property: For every node, all values in left subtree < node value < all values in right subtree. This enables efficient search.'
+            },
+            {
+                unit: 'unit4',
+                question: 'What is the time complexity of searching in a balanced BST?',
+                options: ['O(1)', 'O(log n)', 'O(n)', 'O(n log n)'],
+                correct: 1,
+                explanation: 'Balanced BST search is O(log n) as height is O(log n). At each node, we eliminate half the remaining subtree.'
+            },
+            {
+                unit: 'unit4',
+                question: 'In BST deletion, what do we replace a node with two children?',
+                options: [
+                    'Left child',
+                    'Right child',
+                    'Inorder successor or predecessor',
+                    'Parent node'
+                ],
+                correct: 2,
+                explanation: 'For node with two children, replace with inorder successor (smallest in right subtree) or inorder predecessor (largest in left subtree).'
+            },
+            {
+                unit: 'unit4',
+                question: 'What is the balance factor range in an AVL tree?',
+                options: ['{-1, 0, 1}', '{0, 1, 2}', '{-2, -1, 0, 1, 2}', '{0, 1}'],
+                correct: 0,
+                explanation: 'AVL balance factor = height(left) - height(right) must be in {-1, 0, 1}. Values outside trigger rotations to rebalance.'
+            },
+            {
+                unit: 'unit4',
+                question: 'Which rotation is needed for Left-Right (LR) case in AVL tree?',
+                options: [
+                    'Single left rotation',
+                    'Single right rotation',
+                    'Left rotation then right rotation',
+                    'Right rotation then left rotation'
+                ],
+                correct: 2,
+                explanation: 'LR case requires double rotation: First left rotation on left child, then right rotation on the node itself.'
+            },
+            {
+                unit: 'unit4',
+                question: 'In a max heap, what is the relationship between parent and children?',
+                options: [
+                    'Parent < Children',
+                    'Parent > Children',
+                    'Parent = Children',
+                    'No relationship'
+                ],
+                correct: 1,
+                explanation: 'Max heap property: Parent ≥ both children. The maximum element is at the root. Min heap has opposite: Parent ≤ children.'
+            },
+            {
+                unit: 'unit4',
+                question: 'What is the time complexity of building a heap from an array?',
+                options: ['O(n)', 'O(log n)', 'O(n log n)', 'O(n²)'],
+                correct: 0,
+                explanation: 'Building a heap from array is O(n) using bottom-up heapify. Though individual heapify is O(log n), the total is linear.'
+            },
+            {
+                unit: 'unit4',
+                question: 'For a node at index i in a heap array (0-indexed), left child is at:',
+                options: ['i/2', '2*i', '2*i + 1', 'i + 1'],
+                correct: 2,
+                explanation: 'In 0-indexed heap array: left child = 2*i + 1, right child = 2*i + 2, parent = (i-1)/2.'
+            },
+
+            // Unit V - Graphs
+            {
+                unit: 'unit5',
+                question: 'What is the space complexity of adjacency matrix representation for a graph?',
+                options: ['O(V)', 'O(E)', 'O(V²)', 'O(V + E)'],
+                correct: 2,
+                explanation: 'Adjacency matrix uses a V×V 2D array, requiring O(V²) space regardless of the number of edges.'
+            },
+            {
+                unit: 'unit5',
+                question: 'Which graph traversal uses a queue?',
+                options: ['DFS', 'BFS', 'Both', 'Neither'],
+                correct: 1,
+                explanation: 'BFS (Breadth-First Search) uses a queue to visit nodes level by level. DFS uses a stack (or recursion).'
+            },
+            {
+                unit: 'unit5',
+                question: 'What is the time complexity of BFS on a graph?',
+                options: ['O(V)', 'O(E)', 'O(V + E)', 'O(V²)'],
+                correct: 2,
+                explanation: 'BFS visits all vertices (V) and explores all edges (E), giving O(V + E) time complexity.'
+            },
+            {
+                unit: 'unit5',
+                question: 'Which property must a spanning tree of a graph with V vertices have?',
+                options: [
+                    'V edges',
+                    'V-1 edges',
+                    'V+1 edges',
+                    'Any number of edges'
+                ],
+                correct: 1,
+                explanation: 'A spanning tree connects all V vertices with exactly V-1 edges, forming a tree without cycles.'
+            },
+            {
+                unit: 'unit5',
+                question: 'What is the main difference between Prim\'s and Kruskal\'s algorithms?',
+                options: [
+                    'Different time complexity',
+                    'Prim\'s grows tree from vertex, Kruskal\'s adds edges',
+                    'Prim\'s for directed, Kruskal\'s for undirected',
+                    'Different resulting trees'
+                ],
+                correct: 1,
+                explanation: 'Prim\'s grows MST from a starting vertex by adding minimum edge connecting tree to non-tree. Kruskal\'s adds minimum weight edges avoiding cycles.'
+            },
+            {
+                unit: 'unit5',
+                question: 'What data structure is used in Kruskal\'s algorithm for cycle detection?',
+                options: ['Queue', 'Stack', 'Union-Find', 'Hash Table'],
+                correct: 2,
+                explanation: 'Kruskal\'s uses Union-Find (Disjoint Set) data structure to efficiently detect cycles when adding edges.'
+            },
+            {
+                unit: 'unit5',
+                question: 'Dijkstra\'s algorithm cannot handle:',
+                options: [
+                    'Weighted graphs',
+                    'Negative edge weights',
+                    'Directed graphs',
+                    'Disconnected graphs'
+                ],
+                correct: 1,
+                explanation: 'Dijkstra\'s algorithm fails with negative edge weights as it assumes once a shortest path is found, it won\'t change. Use Bellman-Ford instead.'
+            },
+            {
+                unit: 'unit5',
+                question: 'What is the time complexity of Bellman-Ford algorithm?',
+                options: ['O(V log V)', 'O(E log V)', 'O(VE)', 'O(V²)'],
+                correct: 2,
+                explanation: 'Bellman-Ford relaxes all E edges V-1 times, giving O(VE) time complexity. Slower than Dijkstra\'s but handles negative weights.'
+            },
+            {
+                unit: 'unit5',
+                question: 'In the handshaking lemma, the sum of all vertex degrees equals:',
+                options: ['E', '2E', 'V', '2V'],
+                correct: 1,
+                explanation: 'Handshaking lemma: Σ(degree of all vertices) = 2E, because each edge contributes to the degree of two vertices.'
+            },
+            {
+                unit: 'unit5',
+                question: 'Which traversal is better for finding shortest path in unweighted graph?',
+                options: ['DFS', 'BFS', 'Both equal', 'Neither works'],
+                correct: 1,
+                explanation: 'BFS finds shortest path in unweighted graphs because it explores level by level, guaranteeing the first path found is shortest.'
+            }
+        ];
+
+        let selectedAnswers = {};
+
+        function renderQuestions() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.dataset.unit = q.unit;
+                
+                card.innerHTML = `
+                    <div class="question-number">Question ${index + 1} (${q.unit.toUpperCase()})</div>
+                    <div class="question-text">${q.question}</div>
+                    <ul class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <li class="option" onclick="selectOption(${index}, ${optIndex})">
+                                <span class="option-label">${String.fromCharCode(65 + optIndex)}.</span>
+                                ${opt}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="explanation" id="explanation-${index}">
+                        <div class="explanation-title">✓ Correct Answer: ${String.fromCharCode(65 + q.correct)}</div>
+                        <div>${q.explanation}</div>
+                    </div>
+                `;
+                
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(questionIndex, optionIndex) {
+            const card = document.querySelectorAll('.question-card')[questionIndex];
+            const options = card.querySelectorAll('.option');
+            
+            // Remove previous selection
+            options.forEach(opt => opt.classList.remove('selected'));
+            
+            // Add new selection
+            options[optionIndex].classList.add('selected');
+            selectedAnswers[questionIndex] = optionIndex;
+        }
+
+        function checkAllAnswers() {
+            let correct = 0;
+            
+            questions.forEach((q, index) => {
+                const card = document.querySelectorAll('.question-card')[index];
+                const options = card.querySelectorAll('.option');
+                const explanation = document.getElementById(`explanation-${index}`);
+                
+                // Show explanation
+                explanation.classList.add('show');
+                
+                // Mark correct and incorrect
+                options.forEach((opt, optIndex) => {
+                    if (optIndex === q.correct) {
+                        opt.classList.add('correct');
+                    } else if (selectedAnswers[index] === optIndex) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+                
+                // Count correct answers
+                if (selectedAnswers[index] === q.correct) {
+                    correct++;
+                }
+            });
+            
+            // Show score
+            const scoreCard = document.getElementById('scoreCard');
+            const scoreValue = document.getElementById('scoreValue');
+            const scoreMessage = document.getElementById('scoreMessage');
+            
+            scoreValue.textContent = `${correct}/${questions.length}`;
+            
+            const percentage = (correct / questions.length) * 100;
+            if (percentage >= 90) {
+                scoreMessage.innerHTML = 'Excellent! Outstanding performance! <i class="fas fa-trophy"></i>';
+            } else if (percentage >= 75) {
+                scoreMessage.innerHTML = 'Great job! Very good understanding! <i class="fas fa-hands-clapping"></i>';
+            } else if (percentage >= 60) {
+                scoreMessage.innerHTML = 'Good work! Keep practicing! <i class="fas fa-thumbs-up"></i>';
+            } else {
+                scoreMessage.textContent = 'Keep studying! You can do better! <i class="fas fa-book"></i>';
+            }
+            
+            scoreCard.classList.add('show');
+            scoreCard.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetQuiz() {
+            selectedAnswers = {};
+            
+            // Reset all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Hide all explanations
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            
+            // Hide score card
+            document.getElementById('scoreCard').classList.remove('show');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function filterQuestions(unit) {
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Show/hide questions
+            document.querySelectorAll('.question-card').forEach(card => {
+                if (unit === 'all' || card.dataset.unit === unit) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize quiz on page load
+        renderQuestions();
+    </script>
+</body>
+</html>

@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit V - Graphs | DS Learning Hub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+        <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html" class="active"><i class="fas fa-layer-group"></i> Unit V</a><a href="../extras/cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="page-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fas fa-arrow-left"></i> Home</a>
+            </div>
+            <nav class="sidebar-nav">
+                <h4>Graph Basics</h4>
+                <ul>
+                    <li><a href="#intro">Introduction</a></li>
+                    <li><a href="#terminology">Terminology</a></li>
+                    <li><a href="#types">Types of Graphs</a></li>
+                    <li><a href="#representations">Representations</a></li>
+                    <li><a href="#adjacency-matrix">Adjacency Matrix</a></li>
+                    <li><a href="#adjacency-list">Adjacency List</a></li>
+                </ul>
+                <h4>Graph Traversals</h4>
+                <ul>
+                    <li><a href="#traversals">Traversal Intro</a></li>
+                    <li><a href="#bfs">BFS Algorithm</a></li>
+                    <li><a href="#dfs">DFS Algorithm</a></li>
+                </ul>
+                <h4>Minimum Spanning Tree</h4>
+                <ul>
+                    <li><a href="#mst">MST Introduction</a></li>
+                    <li><a href="#prim">Prim's Algorithm</a></li>
+                    <li><a href="#kruskal">Kruskal's Algorithm</a></li>
+                </ul>
+                <h4>Shortest Path</h4>
+                <ul>
+                    <li><a href="#shortest-path">Introduction</a></li>
+                    <li><a href="#dijkstra">Dijkstra's Algorithm</a></li>
+                    <li><a href="#bellman-ford">Bellman-Ford</a></li>
+                    <li><a href="#comparison">Algorithm Comparison</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <section class="content-header">
+                <h1><i class="fas fa-project-diagram"></i> Unit V: Graphs</h1>
+                <p>Non-linear data structures for representing relationships and networks</p>
+            </section>
+
+            <!-- Introduction -->
+            <section class="content-section" id="intro">
+                <h2><i class="fas fa-book"></i> Introduction to Graphs</h2>
+                
+                <p>A <strong>graph</strong> is a non-linear data structure consisting of vertices (nodes) and edges that connect these vertices. Graphs are used to represent networks, relationships, and connections between objects.</p>
+
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Definition</h4>
+                    <p>A graph G is defined as an ordered pair G = (V, E), where:</p>
+                    <ul>
+                        <li><strong>V</strong> is a set of vertices (or nodes)</li>
+                        <li><strong>E</strong> is a set of edges connecting the vertices</li>
+                    </ul>
+                </div>
+
+                <div class="graph-visual">
+                    <div class="diagram-title">Simple Graph Example</div>
+                    <svg viewBox="0 0 300 200" style="max-width: 400px; margin: 20px auto; display: block;">
+                        <!-- Edges -->
+                        <line x1="50" y1="50" x2="250" y2="50" stroke="#3498db" stroke-width="2"/>
+                        <line x1="50" y1="50" x2="50" y2="150" stroke="#3498db" stroke-width="2"/>
+                        <line x1="50" y1="50" x2="250" y2="150" stroke="#3498db" stroke-width="2"/>
+                        <line x1="250" y1="50" x2="250" y2="150" stroke="#3498db" stroke-width="2"/>
+                        <line x1="50" y1="150" x2="250" y2="150" stroke="#3498db" stroke-width="2"/>
+                        
+                        <!-- Vertices -->
+                        <circle cx="50" cy="50" r="20" fill="#3498db"/>
+                        <text x="50" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="16">A</text>
+                        
+                        <circle cx="250" cy="50" r="20" fill="#3498db"/>
+                        <text x="250" y="55" text-anchor="middle" fill="white" font-weight="bold" font-size="16">B</text>
+                        
+                        <circle cx="50" cy="150" r="20" fill="#3498db"/>
+                        <text x="50" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="16">C</text>
+                        
+                        <circle cx="250" cy="150" r="20" fill="#3498db"/>
+                        <text x="250" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="16">D</text>
+                    </svg>
+                    <div style="text-align: center; margin-top: 15px; color: #5a6c7d;">
+                        <p><strong>Vertices (V):</strong> {A, B, C, D}</p>
+                        <p><strong>Edges (E):</strong> {(A,B), (A,C), (A,D), (B,D), (C,D)}</p>
+                    </div>
+                </div>
+
+                <h3>Applications of Graphs:</h3>
+                <ul>
+                    <li><strong>Social Networks:</strong> Facebook friends, Twitter followers</li>
+                    <li><strong>Maps & Navigation:</strong> Road networks, GPS routing</li>
+                    <li><strong>Computer Networks:</strong> Internet topology, network routing</li>
+                    <li><strong>Dependency Analysis:</strong> Task scheduling, build systems</li>
+                    <li><strong>Biology:</strong> Molecular structures, protein interactions</li>
+                    <li><strong>Recommendation Systems:</strong> Product recommendations</li>
+                </ul>
+            </section>
+
+            <!-- Terminology -->
+            <section class="content-section" id="terminology">
+                <h2><i class="fas fa-book-open"></i> Graph Terminology</h2>
+
+                <h3>Key Terms:</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Term</th>
+                                <th>Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Vertex (Node)</strong></td>
+                                <td>A fundamental unit of a graph representing an entity</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Edge (Arc)</strong></td>
+                                <td>A connection between two vertices</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adjacent Vertices</strong></td>
+                                <td>Two vertices connected by an edge</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Degree</strong></td>
+                                <td>Number of edges connected to a vertex</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Path</strong></td>
+                                <td>Sequence of vertices where each pair is connected by an edge</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cycle</strong></td>
+                                <td>A path that starts and ends at the same vertex</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Connected Graph</strong></td>
+                                <td>A graph where there's a path between every pair of vertices</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Weighted Graph</strong></td>
+                                <td>Edges have associated weights/costs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Degree of a Vertex:</h3>
+                <div class="diagram">
+                    <div class="diagram-title">Degree Example</div>
+                    <svg viewBox="0 0 400 350" style="max-width: 500px; margin: 20px auto; display: block;">
+                        <!-- Edges -->
+                        <line x1="100" y1="80" x2="300" y2="80" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="80" x2="100" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="80" x2="300" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="300" y1="80" x2="300" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="100" y1="200" x2="300" y2="200" stroke="#3498db" stroke-width="3"/>
+                        
+                        <!-- Vertices -->
+                        <circle cx="100" cy="80" r="25" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                        <text x="100" y="88" text-anchor="middle" fill="white" font-size="20" font-weight="bold">A</text>
+                        <text x="100" y="50" text-anchor="middle" fill="#e74c3c" font-size="13" font-weight="bold">Degree: 3</text>
+                        
+                        <circle cx="300" cy="80" r="25" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="300" y="88" text-anchor="middle" fill="white" font-size="20" font-weight="bold">B</text>
+                        <text x="300" y="50" text-anchor="middle" fill="#3498db" font-size="13" font-weight="bold">Degree: 2</text>
+                        
+                        <circle cx="100" cy="200" r="25" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="100" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">C</text>
+                        <text x="100" y="240" text-anchor="middle" fill="#3498db" font-size="13" font-weight="bold">Degree: 2</text>
+                        
+                        <circle cx="300" cy="200" r="25" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                        <text x="300" y="208" text-anchor="middle" fill="white" font-size="20" font-weight="bold">D</text>
+                        <text x="300" y="240" text-anchor="middle" fill="#e74c3c" font-size="13" font-weight="bold">Degree: 3</text>
+                        
+                        <!-- Labels -->
+                        <text x="200" y="280" text-anchor="middle" fill="#7f8c8d" font-size="12">Connections:</text>
+                        <text x="200" y="300" text-anchor="middle" fill="#7f8c8d" font-size="11">A: B, C, D | B: A, D | C: A, D | D: A, B, C</text>
+                        <text x="200" y="325" text-anchor="middle" fill="#27ae60" font-size="12" font-weight="bold">Sum of degrees = 3 + 2 + 2 + 3 = 10 = 2 × 5 edges</text>
+                    </svg>
+                </div>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> Important Formula</h4>
+                    <p><strong>Sum of all degrees = 2 × Number of edges</strong></p>
+                    <p>This is because each edge contributes to the degree of two vertices.</p>
+                </div>
+
+                <h3>Path and Cycle:</h3>
+                <div class="diagram">
+                    <div class="diagram-title">Path vs Cycle</div>
+                    <div style="display: flex; flex-direction: column; gap: 25px; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <div>
+                            <h5 style="color: #3498db; margin: 0 0 10px 0;">Paths from A to D:</h5>
+                            <svg viewBox="0 0 450 150" style="max-width: 500px;">
+                                <!-- Path 1: A → B → D -->
+                                <g>
+                                    <line x1="30" y1="40" x2="130" y2="40" stroke="#3498db" stroke-width="3"/>
+                                    <line x1="130" y1="40" x2="230" y2="40" stroke="#3498db" stroke-width="3"/>
+                                    <circle cx="30" cy="40" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                                    <text x="30" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                                    <circle cx="130" cy="40" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                                    <text x="130" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                                    <circle cx="230" cy="40" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                                    <text x="230" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                                    <text x="130" y="75" text-anchor="middle" fill="#7f8c8d" font-size="11">A → B → D (length = 2)</text>
+                                </g>
+                                
+                                <!-- Path 2: A → C → D -->
+                                <g transform="translate(250, 0)">
+                                    <line x1="30" y1="40" x2="130" y2="40" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="130" y1="40" x2="230" y2="40" stroke="#27ae60" stroke-width="3"/>
+                                    <circle cx="30" cy="40" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                    <text x="30" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                                    <circle cx="130" cy="40" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                    <text x="130" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                                    <circle cx="230" cy="40" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                    <text x="230" y="47" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                                    <text x="130" y="75" text-anchor="middle" fill="#7f8c8d" font-size="11">A → C → D (length = 2)</text>
+                                </g>
+                            </svg>
+                        </div>
+                        
+                        <div>
+                            <h5 style="color: #f39c12; margin: 0 0 10px 0;">Cycles:</h5>
+                            <svg viewBox="0 0 300 180" style="max-width: 350px;">
+                                <defs>
+                                    <marker id="arrow-cycle" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                        <polygon points="0 0, 10 3, 0 6" fill="#f39c12"/>
+                                    </marker>
+                                </defs>
+                                <!-- Triangle cycle -->
+                                <line x1="150" y1="50" x2="100" y2="130" stroke="#f39c12" stroke-width="3" marker-end="url(#arrow-cycle)"/>
+                                <line x1="100" y1="130" x2="200" y2="130" stroke="#f39c12" stroke-width="3" marker-end="url(#arrow-cycle)"/>
+                                <line x1="200" y1="130" x2="160" y2="60" stroke="#f39c12" stroke-width="3" marker-end="url(#arrow-cycle)"/>
+                                
+                                <circle cx="150" cy="50" r="20" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                                <text x="150" y="57" text-anchor="middle" fill="white" font-size="16" font-weight="bold">A</text>
+                                
+                                <circle cx="100" cy="130" r="20" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                                <text x="100" y="137" text-anchor="middle" fill="white" font-size="16" font-weight="bold">B</text>
+                                
+                                <circle cx="200" cy="130" r="20" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                                <text x="200" y="137" text-anchor="middle" fill="white" font-size="16" font-weight="bold">D</text>
+                                
+                                <text x="150" y="170" text-anchor="middle" fill="#7f8c8d" font-size="11">Cycle: A → B → D → A (length = 3)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-box warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> In-degree and Out-degree</h4>
+                    <p>For <strong>directed graphs</strong>:</p>
+                    <ul>
+                        <li><strong>In-degree:</strong> Number of edges coming into a vertex</li>
+                        <li><strong>Out-degree:</strong> Number of edges going out from a vertex</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Types of Graphs -->
+            <section class="content-section" id="types">
+                <h2>🔀 Types of Graphs</h2>
+
+                <h3>1. Directed vs Undirected Graphs</h3>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>Undirected Graph</h4>
+                        <svg viewBox="0 0 200 150" style="max-width: 250px; margin: 15px auto; display: block;">
+                            <!-- Edges -->
+                            <line x1="50" y1="40" x2="150" y2="40" stroke="#3498db" stroke-width="2"/>
+                            <line x1="50" y1="40" x2="50" y2="110" stroke="#3498db" stroke-width="2"/>
+                            <line x1="150" y1="40" x2="150" y2="110" stroke="#3498db" stroke-width="2"/>
+                            <line x1="50" y1="110" x2="150" y2="110" stroke="#3498db" stroke-width="2"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="50" cy="40" r="15" fill="#3498db"/>
+                            <text x="50" y="45" text-anchor="middle" fill="white" font-weight="bold">A</text>
+                            
+                            <circle cx="150" cy="40" r="15" fill="#3498db"/>
+                            <text x="150" y="45" text-anchor="middle" fill="white" font-weight="bold">B</text>
+                            
+                            <circle cx="50" cy="110" r="15" fill="#3498db"/>
+                            <text x="50" y="115" text-anchor="middle" fill="white" font-weight="bold">C</text>
+                            
+                            <circle cx="150" cy="110" r="15" fill="#3498db"/>
+                            <text x="150" y="115" text-anchor="middle" fill="white" font-weight="bold">D</text>
+                        </svg>
+                        <p style="text-align:center; font-size:0.9em; color:#5a6c7d; margin-top:10px;">Edges: (A,B), (A,C), (B,D), (C,D)<br>No direction specified</p>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Edges have no direction</li>
+                            <li>If edge (u,v) exists, (v,u) also exists</li>
+                            <li>Example: Facebook friendship</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>Directed Graph (Digraph)</h4>
+                        <svg viewBox="0 0 200 150" style="max-width: 250px; margin: 15px auto; display: block;">
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                    <polygon points="0 0, 10 3, 0 6" fill="#e74c3c" />
+                                </marker>
+                            </defs>
+                            <!-- Edges with arrows -->
+                            <line x1="65" y1="40" x2="135" y2="40" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <line x1="50" y1="55" x2="50" y2="95" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <line x1="150" y1="55" x2="150" y2="95" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            <line x1="135" y1="110" x2="65" y2="110" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowhead)"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="50" cy="40" r="15" fill="#e74c3c"/>
+                            <text x="50" y="45" text-anchor="middle" fill="white" font-weight="bold">A</text>
+                            
+                            <circle cx="150" cy="40" r="15" fill="#e74c3c"/>
+                            <text x="150" y="45" text-anchor="middle" fill="white" font-weight="bold">B</text>
+                            
+                            <circle cx="50" cy="110" r="15" fill="#e74c3c"/>
+                            <text x="50" y="115" text-anchor="middle" fill="white" font-weight="bold">C</text>
+                            
+                            <circle cx="150" cy="110" r="15" fill="#e74c3c"/>
+                            <text x="150" y="115" text-anchor="middle" fill="white" font-weight="bold">D</text>
+                        </svg>
+                        <p style="text-align:center; font-size:0.9em; color:#5a6c7d; margin-top:10px;">Edges: A→B, A→C, B→D, D→C<br>Direction matters</p>
+                        <p><strong>Characteristics:</strong></p>
+                        <ul>
+                            <li>Edges have direction (arrows)</li>
+                            <li>Edge (u,v) ≠ edge (v,u)</li>
+                            <li>Example: Twitter following</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3>2. Weighted vs Unweighted Graphs</h3>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>Unweighted Graph</h4>
+                        <svg viewBox="0 0 240 180" style="max-width: 280px; margin: 15px auto; display: block;">
+                            <line x1="70" y1="50" x2="170" y2="50" stroke="#3498db" stroke-width="2.5"/>
+                            <line x1="70" y1="50" x2="70" y2="120" stroke="#3498db" stroke-width="2.5"/>
+                            <line x1="170" y1="50" x2="170" y2="120" stroke="#3498db" stroke-width="2.5"/>
+                            <line x1="70" y1="120" x2="170" y2="120" stroke="#3498db" stroke-width="2.5"/>
+                            
+                            <circle cx="70" cy="50" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="70" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                            
+                            <circle cx="170" cy="50" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                            
+                            <circle cx="70" cy="120" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="70" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                            
+                            <circle cx="170" cy="120" r="18" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="170" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                            
+                            <text x="120" y="165" text-anchor="middle" fill="#7f8c8d" font-size="11">All edges have equal cost</text>
+                        </svg>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>Weighted Graph</h4>
+                        <svg viewBox="0 0 240 200" style="max-width: 280px; margin: 15px auto; display: block;">
+                            <line x1="70" y1="50" x2="170" y2="50" stroke="#f39c12" stroke-width="2.5"/>
+                            <line x1="70" y1="50" x2="70" y2="120" stroke="#f39c12" stroke-width="2.5"/>
+                            <line x1="170" y1="50" x2="170" y2="120" stroke="#f39c12" stroke-width="2.5"/>
+                            <line x1="70" y1="120" x2="170" y2="120" stroke="#f39c12" stroke-width="2.5"/>
+                            
+                            <!-- Edge weights -->
+                            <circle cx="120" cy="40" r="14" fill="white" stroke="#f39c12" stroke-width="2"/>
+                            <text x="120" y="45" text-anchor="middle" fill="#f39c12" font-size="13" font-weight="bold">5</text>
+                            
+                            <circle cx="55" cy="85" r="14" fill="white" stroke="#f39c12" stroke-width="2"/>
+                            <text x="55" y="90" text-anchor="middle" fill="#f39c12" font-size="13" font-weight="bold">3</text>
+                            
+                            <circle cx="185" cy="85" r="14" fill="white" stroke="#f39c12" stroke-width="2"/>
+                            <text x="185" y="90" text-anchor="middle" fill="#f39c12" font-size="13" font-weight="bold">2</text>
+                            
+                            <circle cx="120" cy="130" r="14" fill="white" stroke="#f39c12" stroke-width="2"/>
+                            <text x="120" y="135" text-anchor="middle" fill="#f39c12" font-size="13" font-weight="bold">4</text>
+                            
+                            <!-- Vertices -->
+                            <circle cx="70" cy="50" r="18" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                            <text x="70" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                            
+                            <circle cx="170" cy="50" r="18" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                            <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                            
+                            <circle cx="70" cy="120" r="18" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                            <text x="70" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                            
+                            <circle cx="170" cy="120" r="18" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                            <text x="170" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                            
+                            <text x="120" y="170" text-anchor="middle" fill="#7f8c8d" font-size="11">Edges have weights/costs</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>3. Complete Graph</h3>
+                <p>A graph in which every pair of vertices is connected by an edge.</p>
+                <div class="diagram">
+                    <div class="diagram-title">Complete Graph with 4 vertices</div>
+                    <svg viewBox="0 0 400 350" style="max-width: 450px; margin: 20px auto; display: block;">
+                        <!-- All edges (complete graph has all possible edges) -->
+                        <line x1="120" y1="80" x2="280" y2="80" stroke="#9b59b6" stroke-width="2.5"/>
+                        <line x1="120" y1="80" x2="120" y2="200" stroke="#9b59b6" stroke-width="2.5"/>
+                        <line x1="120" y1="80" x2="280" y2="200" stroke="#9b59b6" stroke-width="2.5"/>
+                        <line x1="280" y1="80" x2="120" y2="200" stroke="#9b59b6" stroke-width="2.5"/>
+                        <line x1="280" y1="80" x2="280" y2="200" stroke="#9b59b6" stroke-width="2.5"/>
+                        <line x1="120" y1="200" x2="280" y2="200" stroke="#9b59b6" stroke-width="2.5"/>
+                        
+                        <!-- Vertices -->
+                        <circle cx="120" cy="80" r="22" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+                        <text x="120" y="88" text-anchor="middle" fill="white" font-size="18" font-weight="bold">A</text>
+                        
+                        <circle cx="280" cy="80" r="22" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+                        <text x="280" y="88" text-anchor="middle" fill="white" font-size="18" font-weight="bold">B</text>
+                        
+                        <circle cx="120" cy="200" r="22" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+                        <text x="120" y="208" text-anchor="middle" fill="white" font-size="18" font-weight="bold">C</text>
+                        
+                        <circle cx="280" cy="200" r="22" fill="#9b59b6" stroke="#8e44ad" stroke-width="2"/>
+                        <text x="280" y="208" text-anchor="middle" fill="white" font-size="18" font-weight="bold">D</text>
+                        
+                        <!-- Formula -->
+                        <text x="200" y="250" text-anchor="middle" fill="#7f8c8d" font-size="13">Every pair of vertices connected</text>
+                        <text x="200" y="280" text-anchor="middle" fill="#9b59b6" font-size="14" font-weight="bold">Number of edges = n(n-1)/2</text>
+                        <text x="200" y="305" text-anchor="middle" fill="#27ae60" font-size="13" font-weight="bold">= 4 × 3 / 2 = 6 edges</text>
+                    </svg>
+                </div>
+
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Formula</h4>
+                    <p>For a complete graph with <strong>n</strong> vertices:</p>
+                    <ul>
+                        <li>Undirected: Number of edges = <strong>n(n-1)/2</strong></li>
+                        <li>Directed: Number of edges = <strong>n(n-1)</strong></li>
+                    </ul>
+                </div>
+
+                <h3>4. Connected vs Disconnected Graph</h3>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>Connected Graph</h4>
+                        <svg viewBox="0 0 250 120" style="max-width: 300px; margin: 15px auto; display: block;">
+                            <!-- Edges -->
+                            <line x1="40" y1="60" x2="100" y2="60" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="100" y1="60" x2="160" y2="60" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="40" y1="60" x2="70" y2="95" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="160" y1="60" x2="190" y2="95" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="70" y1="95" x2="190" y2="95" stroke="#27ae60" stroke-width="2"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="40" cy="60" r="15" fill="#27ae60"/>
+                            <text x="40" y="65" text-anchor="middle" fill="white" font-weight="bold">A</text>
+                            
+                            <circle cx="100" cy="60" r="15" fill="#27ae60"/>
+                            <text x="100" y="65" text-anchor="middle" fill="white" font-weight="bold">B</text>
+                            
+                            <circle cx="160" cy="60" r="15" fill="#27ae60"/>
+                            <text x="160" y="65" text-anchor="middle" fill="white" font-weight="bold">C</text>
+                            
+                            <circle cx="70" cy="95" r="15" fill="#27ae60"/>
+                            <text x="70" y="100" text-anchor="middle" fill="white" font-weight="bold">D</text>
+                            
+                            <circle cx="190" cy="95" r="15" fill="#27ae60"/>
+                            <text x="190" y="100" text-anchor="middle" fill="white" font-weight="bold">E</text>
+                        </svg>
+                        <p style="text-align:center; font-size:0.9em; color:#5a6c7d; margin-top:10px;">Path exists between any two vertices</p>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>Disconnected Graph</h4>
+                        <svg viewBox="0 0 280 120" style="max-width: 300px; margin: 15px auto; display: block;">
+                            <!-- Component 1 -->
+                            <line x1="40" y1="40" x2="90" y2="40" stroke="#9b59b6" stroke-width="2"/>
+                            <circle cx="40" cy="40" r="15" fill="#9b59b6"/>
+                            <text x="40" y="45" text-anchor="middle" fill="white" font-weight="bold">A</text>
+                            <circle cx="90" cy="40" r="15" fill="#9b59b6"/>
+                            <text x="90" y="45" text-anchor="middle" fill="white" font-weight="bold">B</text>
+                            
+                            <!-- Component 2 -->
+                            <line x1="150" y1="40" x2="200" y2="40" stroke="#f39c12" stroke-width="2"/>
+                            <circle cx="150" cy="40" r="15" fill="#f39c12"/>
+                            <text x="150" y="45" text-anchor="middle" fill="white" font-weight="bold">C</text>
+                            <circle cx="200" cy="40" r="15" fill="#f39c12"/>
+                            <text x="200" y="45" text-anchor="middle" fill="white" font-weight="bold">D</text>
+                            
+                            <!-- Component 3 -->
+                            <line x1="110" y1="90" x2="160" y2="90" stroke="#e74c3c" stroke-width="2"/>
+                            <circle cx="110" cy="90" r="15" fill="#e74c3c"/>
+                            <text x="110" y="95" text-anchor="middle" fill="white" font-weight="bold">E</text>
+                            <circle cx="160" cy="90" r="15" fill="#e74c3c"/>
+                            <text x="160" y="95" text-anchor="middle" fill="white" font-weight="bold">F</text>
+                        </svg>
+                        <p style="text-align:center; font-size:0.9em; color:#5a6c7d; margin-top:10px;">Multiple components</p>
+                    </div>
+                </div>
+
+                <h3>5. Cyclic vs Acyclic Graph</h3>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4>Cyclic Graph</h4>
+                        <svg viewBox="0 0 250 180" style="max-width: 280px; margin: 15px auto; display: block;">
+                            <!-- Square cycle -->
+                            <line x1="80" y1="50" x2="170" y2="50" stroke="#e74c3c" stroke-width="2.5"/>
+                            <line x1="170" y1="50" x2="170" y2="120" stroke="#e74c3c" stroke-width="2.5"/>
+                            <line x1="170" y1="120" x2="80" y2="120" stroke="#e74c3c" stroke-width="2.5"/>
+                            <line x1="80" y1="120" x2="80" y2="50" stroke="#e74c3c" stroke-width="2.5"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="80" cy="50" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                            <text x="80" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                            
+                            <circle cx="170" cy="50" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                            <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                            
+                            <circle cx="80" cy="120" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                            <text x="80" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                            
+                            <circle cx="170" cy="120" r="18" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                            <text x="170" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                            
+                            <text x="125" y="160" text-anchor="middle" fill="#7f8c8d" font-size="11">Contains cycle:</text>
+                            <text x="125" y="175" text-anchor="middle" fill="#e74c3c" font-size="11" font-weight="bold">A→B→D→C→A</text>
+                        </svg>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4>Acyclic Graph (DAG)</h4>
+                        <svg viewBox="0 0 250 180" style="max-width: 280px; margin: 15px auto; display: block;">
+                            <!-- Tree-like structure (no cycles) -->
+                            <line x1="80" y1="50" x2="170" y2="50" stroke="#27ae60" stroke-width="2.5"/>
+                            <line x1="80" y1="50" x2="80" y2="120" stroke="#27ae60" stroke-width="2.5"/>
+                            <line x1="80" y1="120" x2="170" y2="120" stroke="#27ae60" stroke-width="2.5"/>
+                            
+                            <!-- Vertices -->
+                            <circle cx="80" cy="50" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="80" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                            
+                            <circle cx="170" cy="50" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                            
+                            <circle cx="80" cy="120" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="80" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                            
+                            <circle cx="170" cy="120" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="170" y="127" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                            
+                            <text x="125" y="160" text-anchor="middle" fill="#7f8c8d" font-size="11">No cycles present</text>
+                            <text x="125" y="175" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">Directed Acyclic Graph (DAG)</text>
+                        </svg>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Representations -->
+            <section class="content-section" id="representations">
+                <h2><i class="fas fa-folder-open"></i> Graph Representations</h2>
+
+                <p>Graphs can be represented in computer memory using two primary methods:</p>
+                <ol>
+                    <li><strong>Adjacency Matrix</strong> - 2D array representation</li>
+                    <li><strong>Adjacency List</strong> - Array of linked lists</li>
+                </ol>
+
+                <p>Consider the following graph for our examples:</p>
+                <div class="diagram">
+                    <div class="diagram-title">Example Graph</div>
+                    <svg viewBox="0 0 400 300" style="max-width: 450px; margin: 20px auto; display: block;">
+                        <!-- Edges -->
+                        <line x1="120" y1="80" x2="280" y2="80" stroke="#3498db" stroke-width="3"/>
+                        <line x1="120" y1="80" x2="120" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="120" y1="80" x2="280" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="280" y1="80" x2="280" y2="200" stroke="#3498db" stroke-width="3"/>
+                        <line x1="120" y1="200" x2="280" y2="200" stroke="#3498db" stroke-width="3"/>
+                        
+                        <!-- Vertices -->
+                        <circle cx="120" cy="80" r="22" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="120" y="88" text-anchor="middle" fill="white" font-size="18" font-weight="bold">0</text>
+                        
+                        <circle cx="280" cy="80" r="22" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="280" y="88" text-anchor="middle" fill="white" font-size="18" font-weight="bold">1</text>
+                        
+                        <circle cx="120" cy="200" r="22" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="120" y="208" text-anchor="middle" fill="white" font-size="18" font-weight="bold">2</text>
+                        
+                        <circle cx="280" cy="200" r="22" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                        <text x="280" y="208" text-anchor="middle" fill="white" font-size="18" font-weight="bold">3</text>
+                        
+                        <!-- Labels -->
+                        <text x="200" y="250" text-anchor="middle" fill="#7f8c8d" font-size="13">Vertices: {0, 1, 2, 3}</text>
+                        <text x="200" y="270" text-anchor="middle" fill="#27ae60" font-size="12" font-weight="bold">Edges: {(0,1), (0,2), (0,3), (1,3), (2,3)}</text>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Adjacency Matrix -->
+            <section class="content-section" id="adjacency-matrix">
+                <h2>🔲 Adjacency Matrix Representation</h2>
+
+                <p>An adjacency matrix is a 2D array of size V×V (where V is the number of vertices). The element at position [i][j] indicates whether there's an edge from vertex i to vertex j.</p>
+
+                <h3>For Undirected Graph:</h3>
+                <div class="concept-card">
+                    <h4>Adjacency Matrix (Undirected)</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: inline-block;">
+                            <!-- Header Row -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px;"></div>
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">0</div>
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">1</div>
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">2</div>
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">3</div>
+                            </div>
+                            <!-- Row 0 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">0</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                            </div>
+                            <!-- Row 1 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">2</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #3498db; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #2980b9;">3</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">1</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 12px; color: #7f8c8d;">
+                            <span style="color: #27ae60; font-weight: 600;">1</span> = Edge exists | <span style="color: #7f8c8d; font-weight: 600;">0</span> = No edge | Matrix is symmetric
+                        </div>
+                    </div>
+                </div>
+
+                <h3>For Weighted Graph:</h3>
+                <div class="concept-card">
+                    <h4>Weighted Graph Adjacency Matrix</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: inline-block;">
+                            <!-- Header Row -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px;"></div>
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">0</div>
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">1</div>
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">2</div>
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">3</div>
+                            </div>
+                            <!-- Row 0 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">0</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">5</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">3</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">2</div>
+                            </div>
+                            <!-- Row 1 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">1</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">5</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #ffebee; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #e74c3c; border: 1px solid #bdc3c7;">∞</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">4</div>
+                            </div>
+                            <!-- Row 2 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">2</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">3</div>
+                                <div style="width: 40px; height: 40px; background: #ffebee; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #e74c3c; border: 1px solid #bdc3c7;">∞</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">6</div>
+                            </div>
+                            <!-- Row 3 -->
+                            <div style="display: flex; gap: 0;">
+                                <div style="width: 40px; height: 40px; background: #9b59b6; color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; border: 1px solid #8e44ad;">3</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">2</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">4</div>
+                                <div style="width: 40px; height: 40px; background: #e8f5e9; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #27ae60; border: 1px solid #bdc3c7;">6</div>
+                                <div style="width: 40px; height: 40px; background: #ecf0f1; display: flex; align-items: center; justify-content: center; font-weight: 600; border: 1px solid #bdc3c7;">0</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; font-size: 12px; color: #7f8c8d;">
+                            <span style="color: #27ae60; font-weight: 600;">number</span> = edge weight | <span style="color: #e74c3c; font-weight: 600;">∞</span> = no edge
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Implementation in C:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">adjacency_matrix.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+
+<span class="preprocessor">#define</span> MAX_VERTICES <span class="number">100</span>
+
+<span class="keyword">typedef struct</span> {
+    <span class="keyword">int</span> vertices;
+    <span class="keyword">int</span> matrix[MAX_VERTICES][MAX_VERTICES];
+} <span class="type">Graph</span>;
+
+<span class="comment">// Initialize graph</span>
+<span class="keyword">void</span> <span class="function">initGraph</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> v) {
+    g->vertices = v;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < v; i++) {
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < v; j++) {
+            g->matrix[i][j] = <span class="number">0</span>;
+        }
+    }
+}
+
+<span class="comment">// Add edge (undirected)</span>
+<span class="keyword">void</span> <span class="function">addEdge</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="keyword">if</span> (src >= <span class="number">0</span> && src < g->vertices && dest >= <span class="number">0</span> && dest < g->vertices) {
+        g->matrix[src][dest] = <span class="number">1</span>;
+        g->matrix[dest][src] = <span class="number">1</span>;  <span class="comment">// For undirected graph</span>
+    }
+}
+
+<span class="comment">// Add directed edge</span>
+<span class="keyword">void</span> <span class="function">addDirectedEdge</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="keyword">if</span> (src >= <span class="number">0</span> && src < g->vertices && dest >= <span class="number">0</span> && dest < g->vertices) {
+        g->matrix[src][dest] = <span class="number">1</span>;
+    }
+}
+
+<span class="comment">// Add weighted edge</span>
+<span class="keyword">void</span> <span class="function">addWeightedEdge</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> src, <span class="keyword">int</span> dest, <span class="keyword">int</span> weight) {
+    <span class="keyword">if</span> (src >= <span class="number">0</span> && src < g->vertices && dest >= <span class="number">0</span> && dest < g->vertices) {
+        g->matrix[src][dest] = weight;
+        g->matrix[dest][src] = weight;  <span class="comment">// For undirected graph</span>
+    }
+}
+
+<span class="comment">// Remove edge</span>
+<span class="keyword">void</span> <span class="function">removeEdge</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="keyword">if</span> (src >= <span class="number">0</span> && src < g->vertices && dest >= <span class="number">0</span> && dest < g->vertices) {
+        g->matrix[src][dest] = <span class="number">0</span>;
+        g->matrix[dest][src] = <span class="number">0</span>;
+    }
+}
+
+<span class="comment">// Check if edge exists</span>
+<span class="keyword">int</span> <span class="function">hasEdge</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="keyword">if</span> (src >= <span class="number">0</span> && src < g->vertices && dest >= <span class="number">0</span> && dest < g->vertices) {
+        <span class="keyword">return</span> g->matrix[src][dest];
+    }
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+
+<span class="comment">// Display adjacency matrix</span>
+<span class="keyword">void</span> <span class="function">displayMatrix</span>(<span class="type">Graph</span>* g) {
+    printf(<span class="string">"Adjacency Matrix:\n"</span>);
+    printf(<span class="string">"    "</span>);
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < g->vertices; i++) {
+        printf(<span class="string">"%3d"</span>, i);
+    }
+    printf(<span class="string">"\n"</span>);
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < g->vertices; i++) {
+        printf(<span class="string">"%3d "</span>, i);
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < g->vertices; j++) {
+            printf(<span class="string">"%3d"</span>, g->matrix[i][j]);
+        }
+        printf(<span class="string">"\n"</span>);
+    }
+}
+
+<span class="comment">// Get degree of vertex</span>
+<span class="keyword">int</span> <span class="function">getDegree</span>(<span class="type">Graph</span>* g, <span class="keyword">int</span> vertex) {
+    <span class="keyword">int</span> degree = <span class="number">0</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < g->vertices; i++) {
+        <span class="keyword">if</span> (g->matrix[vertex][i] != <span class="number">0</span>) {
+            degree++;
+        }
+    }
+    <span class="keyword">return</span> degree;
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="type">Graph</span> g;
+    initGraph(&g, <span class="number">4</span>);
+    
+    <span class="comment">// Add edges</span>
+    addEdge(&g, <span class="number">0</span>, <span class="number">1</span>);
+    addEdge(&g, <span class="number">0</span>, <span class="number">2</span>);
+    addEdge(&g, <span class="number">0</span>, <span class="number">3</span>);
+    addEdge(&g, <span class="number">1</span>, <span class="number">3</span>);
+    addEdge(&g, <span class="number">2</span>, <span class="number">3</span>);
+    
+    displayMatrix(&g);
+    
+    printf(<span class="string">"\nDegree of vertex 0: %d\n"</span>, getDegree(&g, <span class="number">0</span>));
+    printf(<span class="string">"Edge between 0 and 1: %s\n"</span>, 
+           hasEdge(&g, <span class="number">0</span>, <span class="number">1</span>) ? <span class="string">"Yes"</span> : <span class="string">"No"</span>);
+    
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Time Complexity:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Add Edge</td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Remove Edge</td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Check Edge</td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Get All Neighbors</td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Space Complexity:</h3>
+                <p><strong>O(V²)</strong> where V is the number of vertices</p>
+            </section>
+
+            <!-- Adjacency List -->
+            <section class="content-section" id="adjacency-list">
+                <h2><i class="fas fa-clipboard-list"></i> Adjacency List Representation</h2>
+
+                <p>An adjacency list represents a graph as an array of linked lists. The array index represents the vertex, and each element in its linked list represents the other vertices that form an edge with that vertex.</p>
+
+                <h3>Visualization:</h3>
+                <div class="concept-card">
+                    <h4>Adjacency List (Undirected)</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; justify-content: center;">
+                            <!-- Graph Visual -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #3498db; margin-bottom: 15px;">Graph</div>
+                                <svg viewBox="0 0 120 100" style="width: 120px; height: 100px;">
+                                    <!-- Edges -->
+                                    <line x1="16" y1="16" x2="104" y2="16" stroke="#3498db" stroke-width="2"/>
+                                    <line x1="16" y1="16" x2="16" y2="84" stroke="#3498db" stroke-width="2"/>
+                                    <line x1="16" y1="16" x2="104" y2="84" stroke="#3498db" stroke-width="2"/>
+                                    <line x1="104" y1="16" x2="104" y2="84" stroke="#3498db" stroke-width="2"/>
+                                    <line x1="16" y1="84" x2="104" y2="84" stroke="#3498db" stroke-width="2"/>
+                                    <!-- Vertices -->
+                                    <circle cx="16" cy="16" r="14" fill="#3498db"/>
+                                    <text x="16" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">0</text>
+                                    <circle cx="104" cy="16" r="14" fill="#3498db"/>
+                                    <text x="104" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">1</text>
+                                    <circle cx="16" cy="84" r="14" fill="#3498db"/>
+                                    <text x="16" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">2</text>
+                                    <circle cx="104" cy="84" r="14" fill="#3498db"/>
+                                    <text x="104" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">3</text>
+                                </svg>
+                            </div>
+                            <!-- Arrow -->
+                            <div style="font-size: 30px; color: #27ae60; align-self: center;">→</div>
+                            <!-- Adjacency List -->
+                            <div style="text-align: left;">
+                                <div style="font-weight: 700; color: #27ae60; margin-bottom: 15px;">Adjacency List</div>
+                                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="background: #3498db; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 600;">0</span>
+                                        <span>→</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[1]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[2]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[3]</span>
+                                        <span style="color: #95a5a6;">NULL</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="background: #3498db; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 600;">1</span>
+                                        <span>→</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[0]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[3]</span>
+                                        <span style="color: #95a5a6;">NULL</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="background: #3498db; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 600;">2</span>
+                                        <span>→</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[0]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[3]</span>
+                                        <span style="color: #95a5a6;">NULL</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="background: #3498db; color: white; padding: 4px 10px; border-radius: 4px; font-weight: 600;">3</span>
+                                        <span>→</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[0]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[1]</span>
+                                        <span style="background: #e8f5e9; padding: 4px 8px; border-radius: 4px; border: 1px solid #27ae60;">[2]</span>
+                                        <span style="color: #95a5a6;">NULL</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Implementation in C:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">adjacency_list.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+
+<span class="comment">// Node structure for adjacency list</span>
+<span class="keyword">typedef struct</span> <span class="type">Node</span> {
+    <span class="keyword">int</span> vertex;
+    <span class="keyword">int</span> weight;  <span class="comment">// For weighted graphs</span>
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+} <span class="type">Node</span>;
+
+<span class="comment">// Graph structure</span>
+<span class="keyword">typedef struct</span> {
+    <span class="keyword">int</span> vertices;
+    <span class="type">Node</span>** adjList;  <span class="comment">// Array of linked lists</span>
+} <span class="type">Graph</span>;
+
+<span class="comment">// Create a new node</span>
+<span class="type">Node</span>* <span class="function">createNode</span>(<span class="keyword">int</span> vertex, <span class="keyword">int</span> weight) {
+    <span class="type">Node</span>* newNode = (<span class="type">Node</span>*)malloc(<span class="keyword">sizeof</span>(<span class="type">Node</span>));
+    newNode->vertex = vertex;
+    newNode->weight = weight;
+    newNode->next = <span class="keyword">NULL</span>;
+    <span class="keyword">return</span> newNode;
+}
+
+<span class="comment">// Create graph with V vertices</span>
+<span class="type">Graph</span>* <span class="function">createGraph</span>(<span class="keyword">int</span> vertices) {
+    <span class="type">Graph</span>* graph = (<span class="type">Graph</span>*)malloc(<span class="keyword">sizeof</span>(<span class="type">Graph</span>));
+    graph->vertices = vertices;
+    
+    <span class="comment">// Create array of adjacency lists</span>
+    graph->adjList = (<span class="type">Node</span>**)malloc(vertices * <span class="keyword">sizeof</span>(<span class="type">Node</span>*));
+    
+    <span class="comment">// Initialize each list as empty</span>
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < vertices; i++) {
+        graph->adjList[i] = <span class="keyword">NULL</span>;
+    }
+    
+    <span class="keyword">return</span> graph;
+}
+
+<span class="comment">// Add edge (undirected)</span>
+<span class="keyword">void</span> <span class="function">addEdge</span>(<span class="type">Graph</span>* graph, <span class="keyword">int</span> src, <span class="keyword">int</span> dest, <span class="keyword">int</span> weight) {
+    <span class="comment">// Add edge from src to dest</span>
+    <span class="type">Node</span>* newNode = createNode(dest, weight);
+    newNode->next = graph->adjList[src];
+    graph->adjList[src] = newNode;
+    
+    <span class="comment">// Add edge from dest to src (for undirected)</span>
+    newNode = createNode(src, weight);
+    newNode->next = graph->adjList[dest];
+    graph->adjList[dest] = newNode;
+}
+
+<span class="comment">// Add directed edge</span>
+<span class="keyword">void</span> <span class="function">addDirectedEdge</span>(<span class="type">Graph</span>* graph, <span class="keyword">int</span> src, <span class="keyword">int</span> dest, <span class="keyword">int</span> weight) {
+    <span class="type">Node</span>* newNode = createNode(dest, weight);
+    newNode->next = graph->adjList[src];
+    graph->adjList[src] = newNode;
+}
+
+<span class="comment">// Remove edge (undirected)</span>
+<span class="keyword">void</span> <span class="function">removeEdge</span>(<span class="type">Graph</span>* graph, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="comment">// Remove dest from src's list</span>
+    <span class="type">Node</span>* temp = graph->adjList[src];
+    <span class="type">Node</span>* prev = <span class="keyword">NULL</span>;
+    
+    <span class="keyword">while</span> (temp && temp->vertex != dest) {
+        prev = temp;
+        temp = temp->next;
+    }
+    
+    <span class="keyword">if</span> (temp) {
+        <span class="keyword">if</span> (prev)
+            prev->next = temp->next;
+        <span class="keyword">else</span>
+            graph->adjList[src] = temp->next;
+        free(temp);
+    }
+    
+    <span class="comment">// Remove src from dest's list (for undirected)</span>
+    temp = graph->adjList[dest];
+    prev = <span class="keyword">NULL</span>;
+    
+    <span class="keyword">while</span> (temp && temp->vertex != src) {
+        prev = temp;
+        temp = temp->next;
+    }
+    
+    <span class="keyword">if</span> (temp) {
+        <span class="keyword">if</span> (prev)
+            prev->next = temp->next;
+        <span class="keyword">else</span>
+            graph->adjList[dest] = temp->next;
+        free(temp);
+    }
+}
+
+<span class="comment">// Check if edge exists</span>
+<span class="keyword">int</span> <span class="function">hasEdge</span>(<span class="type">Graph</span>* graph, <span class="keyword">int</span> src, <span class="keyword">int</span> dest) {
+    <span class="type">Node</span>* temp = graph->adjList[src];
+    <span class="keyword">while</span> (temp) {
+        <span class="keyword">if</span> (temp->vertex == dest)
+            <span class="keyword">return</span> <span class="number">1</span>;
+        temp = temp->next;
+    }
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+
+<span class="comment">// Display adjacency list</span>
+<span class="keyword">void</span> <span class="function">displayGraph</span>(<span class="type">Graph</span>* graph) {
+    printf(<span class="string">"Adjacency List:\n"</span>);
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < graph->vertices; i++) {
+        <span class="type">Node</span>* temp = graph->adjList[i];
+        printf(<span class="string">"Vertex %d: "</span>, i);
+        <span class="keyword">while</span> (temp) {
+            printf(<span class="string">" → [%d"</span>, temp->vertex);
+            <span class="keyword">if</span> (temp->weight != <span class="number">0</span>)
+                printf(<span class="string">", w=%d"</span>, temp->weight);
+            printf(<span class="string">"]"</span>);
+            temp = temp->next;
+        }
+        printf(<span class="string">" → NULL\n"</span>);
+    }
+}
+
+<span class="comment">// Get degree of vertex</span>
+<span class="keyword">int</span> <span class="function">getDegree</span>(<span class="type">Graph</span>* graph, <span class="keyword">int</span> vertex) {
+    <span class="keyword">int</span> degree = <span class="number">0</span>;
+    <span class="type">Node</span>* temp = graph->adjList[vertex];
+    <span class="keyword">while</span> (temp) {
+        degree++;
+        temp = temp->next;
+    }
+    <span class="keyword">return</span> degree;
+}
+
+<span class="comment">// Free graph memory</span>
+<span class="keyword">void</span> <span class="function">freeGraph</span>(<span class="type">Graph</span>* graph) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < graph->vertices; i++) {
+        <span class="type">Node</span>* temp = graph->adjList[i];
+        <span class="keyword">while</span> (temp) {
+            <span class="type">Node</span>* toDelete = temp;
+            temp = temp->next;
+            free(toDelete);
+        }
+    }
+    free(graph->adjList);
+    free(graph);
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="type">Graph</span>* graph = createGraph(<span class="number">4</span>);
+    
+    <span class="comment">// Add edges (unweighted, pass 0 for weight)</span>
+    addEdge(graph, <span class="number">0</span>, <span class="number">1</span>, <span class="number">0</span>);
+    addEdge(graph, <span class="number">0</span>, <span class="number">2</span>, <span class="number">0</span>);
+    addEdge(graph, <span class="number">0</span>, <span class="number">3</span>, <span class="number">0</span>);
+    addEdge(graph, <span class="number">1</span>, <span class="number">3</span>, <span class="number">0</span>);
+    addEdge(graph, <span class="number">2</span>, <span class="number">3</span>, <span class="number">0</span>);
+    
+    displayGraph(graph);
+    
+    printf(<span class="string">"\nDegree of vertex 0: %d\n"</span>, getDegree(graph, <span class="number">0</span>));
+    printf(<span class="string">"Edge between 0 and 1: %s\n"</span>, 
+           hasEdge(graph, <span class="number">0</span>, <span class="number">1</span>) ? <span class="string">"Yes"</span> : <span class="string">"No"</span>);
+    
+    freeGraph(graph);
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Time Complexity:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Add Edge</td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Remove Edge</td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Check Edge</td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Get All Neighbors</td>
+                                <td><span class="complexity-badge medium">O(degree)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Space Complexity:</h3>
+                <p><strong>O(V + E)</strong> where V is vertices and E is edges</p>
+            </section>
+
+            <!-- Graph Traversals Section -->
+            <section class="content-section" id="traversals">
+                <h2><i class="fas fa-search"></i> Graph Traversals</h2>
+                
+                <p>Graph traversal is the process of visiting all vertices in a graph. The two most common methods are:</p>
+                <ol>
+                    <li><strong>Breadth-First Search (BFS)</strong> - Level-by-level exploration</li>
+                    <li><strong>Depth-First Search (DFS)</strong> - Go deep before backtracking</li>
+                </ol>
+
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Why Graph Traversal?</h4>
+                    <ul>
+                        <li>Finding paths between vertices</li>
+                        <li>Checking connectivity</li>
+                        <li>Detecting cycles</li>
+                        <li>Finding shortest paths</li>
+                        <li>Topological sorting</li>
+                    </ul>
+                </div>
+
+                <p>Example graph for demonstrations:</p>
+                <div class="concept-card">
+                    <h4>Sample Graph for Traversals</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; text-align: center;">
+                        <svg viewBox="0 0 260 200" style="max-width: 300px; margin: 0 auto;">
+                            <defs>
+                                <linearGradient id="grad0" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#e74c3c"/>
+                                    <stop offset="100%" style="stop-color:#c0392b"/>
+                                </linearGradient>
+                                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#3498db"/>
+                                    <stop offset="100%" style="stop-color:#2980b9"/>
+                                </linearGradient>
+                                <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#27ae60"/>
+                                    <stop offset="100%" style="stop-color:#229954"/>
+                                </linearGradient>
+                                <linearGradient id="grad5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#f39c12"/>
+                                    <stop offset="100%" style="stop-color:#e67e22"/>
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Edges -->
+                            <line x1="70" y1="30" x2="190" y2="30" stroke="#95a5a6" stroke-width="2"/><!-- 0-1 -->
+                            <line x1="70" y1="30" x2="50" y2="90" stroke="#95a5a6" stroke-width="2"/><!-- 0-2 -->
+                            <line x1="190" y1="30" x2="130" y2="90" stroke="#95a5a6" stroke-width="2"/><!-- 1-3 -->
+                            <line x1="50" y1="90" x2="130" y2="90" stroke="#95a5a6" stroke-width="2"/><!-- 2-3 -->
+                            <line x1="50" y1="90" x2="70" y2="160" stroke="#95a5a6" stroke-width="2"/><!-- 2-5 -->
+                            <line x1="130" y1="90" x2="210" y2="90" stroke="#95a5a6" stroke-width="2"/><!-- 3-4 -->
+                            <line x1="210" y1="90" x2="190" y2="160" stroke="#95a5a6" stroke-width="2"/><!-- 4-6 -->
+                            <line x1="70" y1="160" x2="190" y2="160" stroke="#95a5a6" stroke-width="2"/><!-- 5-6 -->
+                            
+                            <!-- Nodes -->
+                            <circle cx="70" cy="30" r="22" fill="url(#grad0)" style="filter: drop-shadow(0 3px 6px rgba(231,76,60,0.4));"/>
+                            <text x="70" y="37" text-anchor="middle" fill="white" font-size="16" font-weight="bold">0</text>
+                            
+                            <circle cx="190" cy="30" r="22" fill="url(#grad1)"/>
+                            <text x="190" y="37" text-anchor="middle" fill="white" font-size="16" font-weight="bold">1</text>
+                            
+                            <circle cx="50" cy="90" r="22" fill="url(#grad1)"/>
+                            <text x="50" y="97" text-anchor="middle" fill="white" font-size="16" font-weight="bold">2</text>
+                            
+                            <circle cx="130" cy="90" r="22" fill="url(#grad3)"/>
+                            <text x="130" y="97" text-anchor="middle" fill="white" font-size="16" font-weight="bold">3</text>
+                            
+                            <circle cx="210" cy="90" r="22" fill="url(#grad3)"/>
+                            <text x="210" y="97" text-anchor="middle" fill="white" font-size="16" font-weight="bold">4</text>
+                            
+                            <circle cx="70" cy="160" r="22" fill="url(#grad5)"/>
+                            <text x="70" y="167" text-anchor="middle" fill="white" font-size="16" font-weight="bold">5</text>
+                            
+                            <circle cx="190" cy="160" r="22" fill="url(#grad5)"/>
+                            <text x="190" y="167" text-anchor="middle" fill="white" font-size="16" font-weight="bold">6</text>
+                        </svg>
+                        <div style="margin-top: 15px; font-size: 12px; color: #7f8c8d;">Edges: (0,1), (0,2), (1,3), (2,3), (2,5), (3,4), (4,6), (5,6)</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BFS -->
+            <section class="content-section" id="bfs">
+                <h2>🌊 Breadth-First Search (BFS)</h2>
+                
+                <p><strong>BFS</strong> explores a graph level by level, starting from a source vertex. It uses a <strong>queue</strong> data structure to keep track of vertices to visit.</p>
+
+                <h3>Key Characteristics:</h3>
+                <ul>
+                    <li>Explores all neighbors at current depth before moving deeper</li>
+                    <li>Uses a queue (FIFO - First In First Out)</li>
+                    <li>Guarantees shortest path in unweighted graphs</li>
+                    <li>Better for finding nearest neighbors</li>
+                </ul>
+
+                <div class="diagram">
+                    <div class="diagram-title">BFS Traversal Order (starting from vertex 0)</div>
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Level visualization -->
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <span style="color: #e74c3c; font-weight: bold; min-width: 80px;">Level 0:</span>
+                                    <div style="display: flex; gap: 8px;">
+                                        <span style="background: #e74c3c; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">0</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <span style="color: #3498db; font-weight: bold; min-width: 80px;">Level 1:</span>
+                                    <div style="display: flex; gap: 8px;">
+                                        <span style="background: #3498db; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">1</span>
+                                        <span style="background: #3498db; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">2</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <span style="color: #27ae60; font-weight: bold; min-width: 80px;">Level 2:</span>
+                                    <div style="display: flex; gap: 8px;">
+                                        <span style="background: #27ae60; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">3</span>
+                                        <span style="background: #27ae60; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">5</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <span style="color: #f39c12; font-weight: bold; min-width: 80px;">Level 3:</span>
+                                    <div style="display: flex; gap: 8px;">
+                                        <span style="background: #f39c12; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">4</span>
+                                        <span style="background: #f39c12; color: white; padding: 8px 16px; border-radius: 6px; font-weight: bold;">6</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Tree visualization -->
+                        <svg viewBox="0 0 400 280" style="max-width: 450px; margin: 0 auto;">
+                            <line x1="200" y1="40" x2="130" y2="100" stroke="#3498db" stroke-width="2"/>
+                            <line x1="200" y1="40" x2="270" y2="100" stroke="#3498db" stroke-width="2"/>
+                            <line x1="130" y1="100" x2="100" y2="160" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="270" y1="100" x2="220" y2="160" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="270" y1="100" x2="310" y2="160" stroke="#27ae60" stroke-width="2"/>
+                            <line x1="100" y1="160" x2="80" y2="220" stroke="#f39c12" stroke-width="2"/>
+                            <line x1="310" y1="160" x2="330" y2="220" stroke="#f39c12" stroke-width="2"/>
+                            
+                            <circle cx="200" cy="40" r="20" fill="#e74c3c" stroke="#c0392b" stroke-width="2"/>
+                            <text x="200" y="47" text-anchor="middle" fill="white" font-size="16" font-weight="bold">0</text>
+                            
+                            <circle cx="130" cy="100" r="20" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="130" y="107" text-anchor="middle" fill="white" font-size="16" font-weight="bold">1</text>
+                            
+                            <circle cx="270" cy="100" r="20" fill="#3498db" stroke="#2980b9" stroke-width="2"/>
+                            <text x="270" y="107" text-anchor="middle" fill="white" font-size="16" font-weight="bold">2</text>
+                            
+                            <circle cx="100" cy="160" r="20" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="100" y="167" text-anchor="middle" fill="white" font-size="16" font-weight="bold">3</text>
+                            
+                            <circle cx="220" cy="160" r="20" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="220" y="167" text-anchor="middle" fill="white" font-size="16" font-weight="bold">5</text>
+                            
+                            <circle cx="310" cy="160" r="20" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                            <text x="310" y="167" text-anchor="middle" fill="white" font-size="16" font-weight="bold">6</text>
+                            
+                            <circle cx="80" cy="220" r="20" fill="#f39c12" stroke="#e67e22" stroke-width="2"/>
+                            <text x="80" y="227" text-anchor="middle" fill="white" font-size="16" font-weight="bold">4</text>
+                            
+                            <text x="200" y="260" text-anchor="middle" fill="#7f8c8d" font-size="12" font-weight="bold">Traversal: 0 → 1 → 2 → 3 → 5 → 6 → 4</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <h3>BFS Algorithm Steps:</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Create a queue and enqueue the starting vertex</li>
+                        <li>Mark the starting vertex as visited</li>
+                        <li>While the queue is not empty:
+                            <ul>
+                                <li>Dequeue a vertex</li>
+                                <li>Process the vertex (print, store, etc.)</li>
+                                <li>For each unvisited neighbor:
+                                    <ul>
+                                        <li>Mark it as visited</li>
+                                        <li>Enqueue it</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>Applications of BFS:</h3>
+                <ul>
+                    <li><strong>Shortest Path:</strong> Finding shortest path in unweighted graphs</li>
+                    <li><strong>Web Crawling:</strong> Crawling web pages level by level</li>
+                    <li><strong>Social Networking:</strong> Finding people within k distance</li>
+                    <li><strong>GPS Navigation:</strong> Finding nearest location</li>
+                    <li><strong>Broadcasting:</strong> Broadcasting in networks</li>
+                    <li><strong>Garbage Collection:</strong> Cheney's algorithm</li>
+                </ul>
+            </section>
+
+            <!-- DFS -->
+            <section class="content-section" id="dfs">
+                <h2><i class="fas fa-mountain"></i> Depth-First Search (DFS)</h2>
+                
+                <p><strong>DFS</strong> explores a graph by going as deep as possible before backtracking. It can be implemented using recursion or a <strong>stack</strong>.</p>
+
+                <h3>Key Characteristics:</h3>
+                <ul>
+                    <li>Explores as far as possible along each branch</li>
+                    <li>Uses a stack (LIFO - Last In First Out) or recursion</li>
+                    <li>Does not guarantee shortest path</li>
+                    <li>Better for detecting cycles and topological sorting</li>
+                </ul>
+
+                <div class="diagram">
+                    <div class="diagram-title">DFS Traversal Order (starting from vertex 0)</div>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                        <div style="margin-bottom: 20px;">
+                            <h5 style="color: #9b59b6; margin: 0 0 15px 0;">Path: 0 → 1 → 3 → 4 → 6 → 5 → 2</h5>
+                            <div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #9b59b6; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">0</span>
+                                    <span style="color: #7f8c8d;">→ Start at vertex 0</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #9b59b6; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">1</span>
+                                    <span style="color: #7f8c8d;">→ Go to first neighbor of 0</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #9b59b6; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">3</span>
+                                    <span style="color: #7f8c8d;">→ Go to first unvisited neighbor of 1</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #9b59b6; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">4</span>
+                                    <span style="color: #7f8c8d;">→ Go to first unvisited neighbor of 3</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #9b59b6; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">6</span>
+                                    <span style="color: #7f8c8d;">→ Go to first unvisited neighbor of 4</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #e74c3c; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">←</span>
+                                    <span style="color: #7f8c8d;">→ Backtrack to 4, then to 3, then to 1, then to 0</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #3498db; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">2</span>
+                                    <span style="color: #7f8c8d;">→ Go to next unvisited neighbor of 0</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #3498db; color: white; padding: 6px 14px; border-radius: 4px; font-weight: bold; min-width: 40px; text-align: center;">5</span>
+                                    <span style="color: #7f8c8d;">→ Go to first unvisited neighbor of 2</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="margin: 15px 0 0 0; padding: 10px; background: white; border-left: 4px solid #9b59b6; font-size: 12px; color: #7f8c8d;"><strong>Final DFS Order:</strong> 0 1 3 4 6 5 2 (goes as deep as possible before backtracking)</p>
+                    </div>
+                </div>
+
+                <h3>Applications of DFS:</h3>
+                <ul>
+                    <li><strong>Cycle Detection:</strong> Detecting cycles in graphs</li>
+                    <li><strong>Topological Sorting:</strong> Ordering tasks with dependencies</li>
+                    <li><strong>Path Finding:</strong> Finding if path exists between two vertices</li>
+                    <li><strong>Connected Components:</strong> Finding all connected components</li>
+                    <li><strong>Maze Solving:</strong> Finding path through a maze</li>
+                    <li><strong>Strongly Connected Components:</strong> Kosaraju's algorithm</li>
+                </ul>
+
+                <h3>BFS vs DFS Comparison:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>BFS</th>
+                                <th>DFS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Data Structure</strong></td>
+                                <td>Queue (FIFO)</td>
+                                <td>Stack (LIFO) or Recursion</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exploration</strong></td>
+                                <td>Level by level (breadth-wise)</td>
+                                <td>Go deep first (depth-wise)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-badge good">O(V + E)</span></td>
+                                <td><span class="complexity-badge good">O(V + E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Shortest Path</strong></td>
+                                <td><i class="fas fa-check-circle"></i> Guarantees shortest path (unweighted)</td>
+                                <td><i class="fas fa-times-circle"></i> Does not guarantee shortest path</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Minimum Spanning Tree Section -->
+            <section class="content-section" id="mst">
+                <h2><i class="fas fa-tree"></i> Minimum Spanning Tree (MST)</h2>
+                
+                <p>A <strong>spanning tree</strong> of a graph is a subgraph that includes all vertices of the original graph and is a tree (connected and acyclic).</p>
+
+                <p>A <strong>Minimum Spanning Tree (MST)</strong> is a spanning tree with the minimum possible total edge weight.</p>
+
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Definition</h4>
+                    <p>For a weighted, connected, undirected graph G = (V, E):</p>
+                    <ul>
+                        <li>A spanning tree has exactly <strong>V - 1</strong> edges</li>
+                        <li>It connects all vertices</li>
+                        <li>It contains no cycles</li>
+                        <li>The MST has the minimum sum of edge weights</li>
+                    </ul>
+                </div>
+
+                <div class="diagram">
+                    <div class="diagram-title">Graph and its MST</div>
+                    <div style="display: flex; justify-content: space-around; gap: 30px; flex-wrap: wrap; align-items: flex-start;">
+                        <!-- Original Graph -->
+                        <div>
+                            <h4 style="text-align: center; color: #7f8c8d; font-size: 14px;">Original Weighted Graph</h4>
+                            <svg viewBox="0 0 250 220" style="max-width: 280px;">
+                                <line x1="80" y1="50" x2="170" y2="50" stroke="#95a5a6" stroke-width="2.5"/>
+                                <line x1="80" y1="50" x2="80" y2="140" stroke="#95a5a6" stroke-width="2.5"/>
+                                <line x1="80" y1="50" x2="170" y2="140" stroke="#95a5a6" stroke-width="2.5"/>
+                                <line x1="170" y1="50" x2="170" y2="140" stroke="#95a5a6" stroke-width="2.5"/>
+                                <line x1="80" y1="140" x2="170" y2="140" stroke="#95a5a6" stroke-width="2.5"/>
+                                
+                                <!-- Edge weights -->
+                                <circle cx="125" cy="40" r="12" fill="white" stroke="#95a5a6" stroke-width="2"/>
+                                <text x="125" y="45" text-anchor="middle" fill="#95a5a6" font-size="11" font-weight="bold">8</text>
+                                
+                                <circle cx="65" cy="95" r="12" fill="white" stroke="#95a5a6" stroke-width="2"/>
+                                <text x="65" y="100" text-anchor="middle" fill="#95a5a6" font-size="11" font-weight="bold">2</text>
+                                
+                                <circle cx="125" cy="90" r="12" fill="white" stroke="#95a5a6" stroke-width="2"/>
+                                <text x="125" y="95" text-anchor="middle" fill="#95a5a6" font-size="11" font-weight="bold">4</text>
+                                
+                                <circle cx="185" cy="95" r="12" fill="white" stroke="#95a5a6" stroke-width="2"/>
+                                <text x="185" y="100" text-anchor="middle" fill="#95a5a6" font-size="11" font-weight="bold">6</text>
+                                
+                                <circle cx="125" cy="150" r="12" fill="white" stroke="#95a5a6" stroke-width="2"/>
+                                <text x="125" y="155" text-anchor="middle" fill="#95a5a6" font-size="11" font-weight="bold">5</text>
+                                
+                                <!-- Vertices -->
+                                <circle cx="80" cy="50" r="18" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2"/>
+                                <text x="80" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                                
+                                <circle cx="170" cy="50" r="18" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2"/>
+                                <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                                
+                                <circle cx="80" cy="140" r="18" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2"/>
+                                <text x="80" y="147" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                                
+                                <circle cx="170" cy="140" r="18" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2"/>
+                                <text x="170" y="147" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                                
+                                <text x="125" y="190" text-anchor="middle" fill="#7f8c8d" font-size="11">Total: 8+2+4+6+5 = <strong>25</strong></text>
+                            </svg>
+                        </div>
+                        
+                        <!-- MST -->
+                        <div>
+                            <h4 style="text-align: center; color: #27ae60; font-size: 14px;">Minimum Spanning Tree</h4>
+                            <svg viewBox="0 0 250 220" style="max-width: 280px;">
+                                <line x1="80" y1="50" x2="170" y2="50" stroke="#27ae60" stroke-width="3"/>
+                                <line x1="80" y1="50" x2="80" y2="140" stroke="#27ae60" stroke-width="3"/>
+                                <line x1="170" y1="50" x2="170" y2="140" stroke="#27ae60" stroke-width="3"/>
+                                
+                                <!-- Edge weights -->
+                                <circle cx="125" cy="40" r="12" fill="white" stroke="#27ae60" stroke-width="2"/>
+                                <text x="125" y="45" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">8</text>
+                                
+                                <circle cx="65" cy="95" r="12" fill="white" stroke="#27ae60" stroke-width="2"/>
+                                <text x="65" y="100" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">2</text>
+                                
+                                <circle cx="185" cy="95" r="12" fill="white" stroke="#27ae60" stroke-width="2"/>
+                                <text x="185" y="100" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">6</text>
+                                
+                                <!-- Vertices -->
+                                <circle cx="80" cy="50" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                <text x="80" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">A</text>
+                                
+                                <circle cx="170" cy="50" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                <text x="170" y="57" text-anchor="middle" fill="white" font-size="15" font-weight="bold">B</text>
+                                
+                                <circle cx="80" cy="140" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                <text x="80" y="147" text-anchor="middle" fill="white" font-size="15" font-weight="bold">C</text>
+                                
+                                <circle cx="170" cy="140" r="18" fill="#27ae60" stroke="#229954" stroke-width="2"/>
+                                <text x="170" y="147" text-anchor="middle" fill="white" font-size="15" font-weight="bold">D</text>
+                                
+                                <text x="125" y="190" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">Total MST: 8+2+6 = <strong>16</strong></text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Applications of MST:</h3>
+                <ul>
+                    <li><strong>Network Design:</strong> Laying cables/pipes with minimum cost</li>
+                    <li><strong>Cluster Analysis:</strong> Data clustering in machine learning</li>
+                    <li><strong>Image Segmentation:</strong> Computer vision</li>
+                    <li><strong>Approximation Algorithms:</strong> For NP-hard problems like TSP</li>
+                    <li><strong>Network Routing:</strong> Designing efficient network routes</li>
+                </ul>
+            </section>
+
+            <!-- Prim's Algorithm -->
+            <section class="content-section" id="prim">
+                <h2>🔷 Prim's Algorithm</h2>
+                
+                <p><strong>Prim's algorithm</strong> builds the MST by starting from a vertex and greedily adding the minimum weight edge that connects a visited vertex to an unvisited vertex.</p>
+
+                <h3>Algorithm Concept:</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Start with an arbitrary vertex (mark as visited)</li>
+                        <li>Find the minimum weight edge connecting visited to unvisited vertex</li>
+                        <li>Add this edge to MST and mark new vertex as visited</li>
+                        <li>Repeat steps 2-3 until all vertices are visited</li>
+                    </ol>
+                </div>
+
+                <h3>Step-by-Step Example:</h3>
+                <div class="concept-card">
+                    <h4>Prim's Algorithm Execution</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 30px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Original Graph -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #3498db; margin-bottom: 12px; font-size: 13px;">Original Graph</div>
+                                <svg viewBox="0 0 140 120" style="width: 140px; height: 120px;">
+                                    <!-- Edges -->
+                                    <line x1="18" y1="18" x2="122" y2="18" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="18" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="102" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="122" y1="18" x2="122" y2="102" stroke="#27ae60" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <!-- Weight labels -->
+                                    <text x="70" y="12" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">2</text>
+                                    <text x="8" y="60" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">3</text>
+                                    <text x="70" y="115" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">5</text>
+                                    <text x="132" y="60" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">1</text>
+                                    <text x="70" y="55" text-anchor="middle" fill="#f39c12" font-size="9" font-weight="bold">4</text>
+                                    <!-- Vertices -->
+                                    <circle cx="18" cy="18" r="16" fill="#3498db"/>
+                                    <text x="18" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">A</text>
+                                    <circle cx="122" cy="18" r="16" fill="#3498db"/>
+                                    <text x="122" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">B</text>
+                                    <circle cx="18" cy="102" r="16" fill="#3498db"/>
+                                    <text x="18" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">C</text>
+                                    <circle cx="122" cy="102" r="16" fill="#3498db"/>
+                                    <text x="122" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">D</text>
+                                </svg>
+                            </div>
+                            
+                            <!-- Steps -->
+                            <div style="text-align: left; font-size: 12px;">
+                                <div style="font-weight: 700; color: #9b59b6; margin-bottom: 10px;">Steps (Start from A)</div>
+                                <div style="display: flex; flex-direction: column; gap: 6px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px;">1</span>
+                                        <span>A→B (w=2) ✓</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px;">2</span>
+                                        <span>B→D (w=1) ✓</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px;">3</span>
+                                        <span>A→C (w=3) ✓</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 10px; padding: 8px; background: #e8f5e9; border-radius: 6px; font-weight: 600; color: #27ae60;">Total: 2+1+3 = 6</div>
+                            </div>
+                            
+                            <!-- Final MST -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #27ae60; margin-bottom: 12px; font-size: 13px;">Final MST</div>
+                                <svg viewBox="0 0 120 100" style="width: 120px; height: 100px;">
+                                    <!-- MST Edges -->
+                                    <line x1="16" y1="16" x2="104" y2="16" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="16" y1="16" x2="16" y2="84" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="104" y1="16" x2="104" y2="84" stroke="#27ae60" stroke-width="3"/>
+                                    <!-- Weight labels -->
+                                    <text x="60" y="10" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">2</text>
+                                    <text x="8" y="52" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">3</text>
+                                    <text x="112" y="52" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">1</text>
+                                    <!-- Vertices -->
+                                    <circle cx="16" cy="16" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="16" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">A</text>
+                                    <circle cx="104" cy="16" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="104" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">B</text>
+                                    <circle cx="16" cy="84" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="16" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">C</text>
+                                    <circle cx="104" cy="84" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="104" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">D</text>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Time Complexity:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Implementation</th><th>Time Complexity</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Using Adjacency Matrix</td>
+                                <td><span class="complexity-badge medium">O(V²)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Using Binary Heap</td>
+                                <td><span class="complexity-badge good">O(E log V)</span></td>
+                            </tr>
+                            <tr>
+                                <td>Using Fibonacci Heap</td>
+                                <td><span class="complexity-badge good">O(E + V log V)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Kruskal's Algorithm -->
+            <section class="content-section" id="kruskal">
+                <h2>🔶 Kruskal's Algorithm</h2>
+                
+                <p><strong>Kruskal's algorithm</strong> builds the MST by sorting all edges and greedily adding edges in increasing weight order, avoiding cycles.</p>
+
+                <h3>Algorithm Concept:</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Sort all edges by weight in ascending order</li>
+                        <li>Initialize MST as empty</li>
+                        <li>For each edge in sorted order:
+                            <ul>
+                                <li>If adding edge doesn't create cycle, add it to MST</li>
+                                <li>Use Union-Find to detect cycles efficiently</li>
+                            </ul>
+                        </li>
+                        <li>Stop when MST has V-1 edges</li>
+                    </ol>
+                </div>
+
+                <h3>Step-by-Step Example:</h3>
+                <div class="concept-card">
+                    <h4>Kruskal's Algorithm Execution</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 30px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Sorted Edges -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #f39c12; margin-bottom: 12px; font-size: 13px;">Edges Sorted by Weight</div>
+                                <div style="display: flex; flex-direction: column; gap: 5px; font-size: 12px;">
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #e8f5e9; border-radius: 4px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">1</span>
+                                        <span>(B,D)=1 ✓</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #e8f5e9; border-radius: 4px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">2</span>
+                                        <span>(A,B)=2 ✓</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #e8f5e9; border-radius: 4px;">
+                                        <span style="background: #27ae60; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">3</span>
+                                        <span>(A,C)=3 ✓</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #ffebee; border-radius: 4px; text-decoration: line-through; color: #e74c3c;">
+                                        <span style="background: #e74c3c; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">✗</span>
+                                        <span>(A,D)=4 cycle!</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 4px 10px; background: #ffebee; border-radius: 4px; text-decoration: line-through; color: #e74c3c;">
+                                        <span style="background: #e74c3c; color: white; padding: 2px 6px; border-radius: 3px; font-size: 10px;">✗</span>
+                                        <span>(C,D)=5 cycle!</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Final MST -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #27ae60; margin-bottom: 12px; font-size: 13px;">Final MST (3 edges)</div>
+                                <svg viewBox="0 0 120 100" style="width: 120px; height: 100px; margin: 0 auto; display: block;">
+                                    <!-- MST Edges -->
+                                    <line x1="16" y1="16" x2="104" y2="16" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="16" y1="16" x2="16" y2="84" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="104" y1="16" x2="104" y2="84" stroke="#27ae60" stroke-width="3"/>
+                                    <!-- Weight labels -->
+                                    <text x="60" y="10" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">2</text>
+                                    <text x="8" y="52" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">3</text>
+                                    <text x="112" y="52" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">1</text>
+                                    <!-- Vertices -->
+                                    <circle cx="16" cy="16" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="16" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">A</text>
+                                    <circle cx="104" cy="16" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="104" y="21" text-anchor="middle" fill="white" font-size="12" font-weight="bold">B</text>
+                                    <circle cx="16" cy="84" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="16" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">C</text>
+                                    <circle cx="104" cy="84" r="14" fill="#27ae60" style="filter: drop-shadow(0 2px 4px rgba(39, 174, 96, 0.4));"/>
+                                    <text x="104" y="89" text-anchor="middle" fill="white" font-size="12" font-weight="bold">D</text>
+                                </svg>
+                                <div style="margin-top: 15px; padding: 8px; background: #e8f5e9; border-radius: 6px; font-weight: 600; color: #27ae60; font-size: 12px;">Total Weight: 6</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Time Complexity:</h3>
+                <p><span class="complexity-badge good">O(E log E)</span> or <span class="complexity-badge good">O(E log V)</span></p>
+                <ul>
+                    <li>Sorting edges: O(E log E)</li>
+                    <li>Union-Find operations: O(E α(V)) where α is inverse Ackermann (nearly constant)</li>
+                </ul>
+
+                <h3>Prim's vs Kruskal's:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Prim's Algorithm</th>
+                                <th>Kruskal's Algorithm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Vertex-based (grows tree from vertex)</td>
+                                <td>Edge-based (adds edges in sorted order)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Structure</strong></td>
+                                <td>Priority Queue / Min Heap</td>
+                                <td>Union-Find (Disjoint Set)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best For</strong></td>
+                                <td>Dense graphs (many edges)</td>
+                                <td>Sparse graphs (few edges)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Shortest Path Algorithms Section -->
+            <section class="content-section" id="shortest-path">
+                <h2><i class="fas fa-bullseye"></i> Shortest Path Algorithms</h2>
+                
+                <p>The <strong>shortest path problem</strong> is finding a path between two vertices in a graph such that the sum of edge weights is minimized.</p>
+
+                <h3>Types of Shortest Path Problems:</h3>
+                <ul>
+                    <li><strong>Single-source shortest path:</strong> From one vertex to all others (Dijkstra, Bellman-Ford)</li>
+                    <li><strong>Single-pair shortest path:</strong> Between two specific vertices</li>
+                    <li><strong>All-pairs shortest path:</strong> Between every pair (Floyd-Warshall)</li>
+                </ul>
+
+                <div class="concept-card">
+                    <h4>Shortest Path Example</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Graph -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #3498db; margin-bottom: 15px;">Weighted Graph</div>
+                                <svg viewBox="0 0 140 120" style="width: 140px; height: 120px;">
+                                    <!-- Edges -->
+                                    <line x1="18" y1="18" x2="122" y2="18" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="18" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="102" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="122" y1="18" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="122" y2="102" stroke="#27ae60" stroke-width="3"/>
+                                    <!-- Weight labels -->
+                                    <text x="70" y="12" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">2</text>
+                                    <text x="8" y="60" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">1</text>
+                                    <text x="70" y="115" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">5</text>
+                                    <text x="132" y="60" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">4</text>
+                                    <text x="75" y="55" text-anchor="middle" fill="#27ae60" font-size="10" font-weight="bold">3</text>
+                                    <!-- Vertices -->
+                                    <circle cx="18" cy="18" r="16" fill="#e74c3c"/>
+                                    <text x="18" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">A</text>
+                                    <circle cx="122" cy="18" r="16" fill="#3498db"/>
+                                    <text x="122" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">B</text>
+                                    <circle cx="18" cy="102" r="16" fill="#3498db"/>
+                                    <text x="18" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">C</text>
+                                    <circle cx="122" cy="102" r="16" fill="#27ae60"/>
+                                    <text x="122" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">D</text>
+                                </svg>
+                            </div>
+                            <!-- Paths -->
+                            <div style="text-align: left; font-size: 13px;">
+                                <div style="font-weight: 700; color: #9b59b6; margin-bottom: 12px;">Paths from A to D:</div>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #7f8c8d;">A→B→D = 2+4 = </span><span style="font-weight: 700;">6</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #7f8c8d;">A→C→D = 1+5 = </span><span style="font-weight: 700;">6</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: #e8f5e9; border-radius: 6px; border: 2px solid #27ae60;">
+                                        <span style="color: #27ae60;">A→D = </span><span style="font-weight: 700; color: #27ae60;">3 ✓ Shortest!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Applications:</h3>
+                <ul>
+                    <li><strong>GPS Navigation:</strong> Finding fastest route</li>
+                    <li><strong>Network Routing:</strong> Packet routing in networks</li>
+                    <li><strong>Game AI:</strong> Pathfinding for characters</li>
+                    <li><strong>Social Networks:</strong> Degrees of separation</li>
+                    <li><strong>Robotics:</strong> Motion planning</li>
+                </ul>
+            </section>
+
+            <!-- Dijkstra's Algorithm -->
+            <section class="content-section" id="dijkstra">
+                <h2>🔵 Dijkstra's Algorithm</h2>
+                
+                <p><strong>Dijkstra's algorithm</strong> finds the shortest path from a source vertex to all other vertices in a weighted graph with non-negative edge weights.</p>
+
+                <div class="note-box warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Important Limitation</h4>
+                    <p>Dijkstra's algorithm <strong>does NOT work</strong> with negative edge weights. Use Bellman-Ford for graphs with negative weights.</p>
+                </div>
+
+                <h3>Algorithm Concept:</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Initialize distance to source as 0, all others as ∞</li>
+                        <li>Create a priority queue of all vertices</li>
+                        <li>While queue is not empty:
+                            <ul>
+                                <li>Extract vertex u with minimum distance</li>
+                                <li>For each neighbor v of u:
+                                    <ul>
+                                        <li>If distance[u] + weight(u,v) < distance[v]</li>
+                                        <li>Update distance[v] and set parent[v] = u</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+
+                <h3>Key Properties:</h3>
+                <ul>
+                    <li>Greedy algorithm (makes locally optimal choice)</li>
+                    <li>Uses priority queue for efficiency</li>
+                    <li>Guarantees shortest path for non-negative weights</li>
+                    <li>Similar to Prim's MST algorithm</li>
+                </ul>
+
+                <h3>Execution Example:</h3>
+                <div class="concept-card">
+                    <h4>Dijkstra Execution (Source = 0)</h4>
+                    
+                    <!-- Graph Visual -->
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Graph -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #3498db; margin-bottom: 15px;">Weighted Graph</div>
+                                <svg viewBox="0 0 180 160" style="width: 180px; height: 160px;">
+                                    <!-- Edges -->
+                                    <line x1="20" y1="20" x2="160" y2="20" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="20" y1="20" x2="20" y2="140" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="20" y1="140" x2="160" y2="140" stroke="#27ae60" stroke-width="3"/>
+                                    <line x1="160" y1="20" x2="160" y2="140" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="20" y1="20" x2="160" y2="140" stroke="#f39c12" stroke-width="2"/>
+                                    <!-- Weight labels -->
+                                    <text x="90" y="14" text-anchor="middle" fill="#f39c12" font-size="11" font-weight="bold">4</text>
+                                    <text x="10" y="80" text-anchor="middle" fill="#f39c12" font-size="11" font-weight="bold">8</text>
+                                    <text x="90" y="155" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">2</text>
+                                    <text x="170" y="80" text-anchor="middle" fill="#f39c12" font-size="11" font-weight="bold">8</text>
+                                    <text x="90" y="75" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">11</text>
+                                    <!-- Vertices -->
+                                    <circle cx="20" cy="20" r="18" fill="#e74c3c"/>
+                                    <text x="20" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold">0</text>
+                                    <circle cx="160" cy="20" r="18" fill="#3498db"/>
+                                    <text x="160" y="26" text-anchor="middle" fill="white" font-size="14" font-weight="bold">1</text>
+                                    <circle cx="20" cy="140" r="18" fill="#3498db"/>
+                                    <text x="20" y="146" text-anchor="middle" fill="white" font-size="14" font-weight="bold">2</text>
+                                    <circle cx="160" cy="140" r="18" fill="#3498db"/>
+                                    <text x="160" y="146" text-anchor="middle" fill="white" font-size="14" font-weight="bold">3</text>
+                                </svg>
+                            </div>
+                            
+                            <!-- Steps -->
+                            <div style="text-align: left;">
+                                <div style="font-weight: 700; color: #9b59b6; margin-bottom: 12px;">Step-by-Step</div>
+                                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="background: #27ae60; color: white; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">Init</span>
+                                        <span>Dist: [<strong style="color: #27ae60;">0</strong>, ∞, ∞, ∞]</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="background: #e74c3c; color: white; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">① v=0</span>
+                                        <span>Dist: [0, <strong style="color: #3498db;">4</strong>, <strong style="color: #3498db;">8</strong>, <strong style="color: #3498db;">11</strong>]</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="background: #3498db; color: white; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">② v=1</span>
+                                        <span>Dist: [0, 4, 8, 11] (no update)</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="background: #3498db; color: white; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">③ v=2</span>
+                                        <span>Dist: [0, 4, 8, <strong style="color: #27ae60;">10</strong>] (8+2=10)</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="background: #9b59b6; color: white; padding: 3px 10px; border-radius: 4px; font-size: 11px; font-weight: 600;">Done</span>
+                                        <span><strong>Final: [0, 4, 8, 10]</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px; padding: 12px; background: #e8f5e9; border-radius: 8px;">
+                            <div style="font-size: 13px; color: #27ae60; font-weight: 600;">Shortest Paths from Vertex 0</div>
+                            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 8px; flex-wrap: wrap;">
+                                <span style="font-size: 12px;">0→1: <strong>4</strong></span>
+                                <span style="font-size: 12px;">0→2: <strong>8</strong></span>
+                                <span style="font-size: 12px;">0→3: <strong>10</strong> (via 0→2→3)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Time & Space Complexity:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Implementation</th><th>Time Complexity</th><th>Space</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Array (Simple)</td>
+                                <td><span class="complexity-badge medium">O(V²)</span></td>
+                                <td>O(V)</td>
+                            </tr>
+                            <tr>
+                                <td>Binary Heap</td>
+                                <td><span class="complexity-badge good">O((V + E) log V)</span></td>
+                                <td>O(V)</td>
+                            </tr>
+                            <tr>
+                                <td>Fibonacci Heap</td>
+                                <td><span class="complexity-badge good">O(E + V log V)</span></td>
+                                <td>O(V)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bellman-Ford Algorithm -->
+            <section class="content-section" id="bellman-ford">
+                <h2>🔴 Bellman-Ford Algorithm</h2>
+                
+                <p><strong>Bellman-Ford algorithm</strong> finds shortest paths from a source vertex to all other vertices, and can handle <strong>negative edge weights</strong>.</p>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> Key Advantage</h4>
+                    <p>Unlike Dijkstra's, Bellman-Ford works with negative edge weights and can detect negative cycles.</p>
+                </div>
+
+                <h3>Algorithm Concept:</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Initialize distance to source as 0, all others as ∞</li>
+                        <li>Relax all edges V-1 times:
+                            <ul>
+                                <li>For each edge (u,v) with weight w:</li>
+                                <li>If distance[u] + w < distance[v]</li>
+                                <li>Update distance[v] = distance[u] + w</li>
+                            </ul>
+                        </li>
+                        <li>Check for negative cycles (run one more iteration)</li>
+                    </ol>
+                </div>
+
+                <h3>Why V-1 Iterations?</h3>
+                <p>In a graph with V vertices, the shortest path can have at most V-1 edges. Each iteration guarantees finding paths with one more edge.</p>
+
+                <h3>Negative Cycle Detection:</h3>
+                <p>If we can still relax edges after V-1 iterations, a negative cycle exists (no shortest path defined).</p>
+
+                <div class="concept-card">
+                    <h4>Negative Weight Example</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Graph with negative edge -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #e74c3c; margin-bottom: 15px;">Graph with Negative Edge</div>
+                                <svg viewBox="0 0 140 120" style="width: 140px; height: 120px;">
+                                    <!-- Edges -->
+                                    <line x1="18" y1="18" x2="122" y2="18" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="18" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="102" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="122" y1="18" x2="122" y2="102" stroke="#f39c12" stroke-width="2"/>
+                                    <line x1="18" y1="18" x2="122" y2="102" stroke="#e74c3c" stroke-width="3" stroke-dasharray="5,3"/>
+                                    <!-- Weight labels -->
+                                    <text x="70" y="12" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">4</text>
+                                    <text x="8" y="60" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">2</text>
+                                    <text x="70" y="115" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">3</text>
+                                    <text x="132" y="60" text-anchor="middle" fill="#f39c12" font-size="10" font-weight="bold">1</text>
+                                    <text x="75" y="55" text-anchor="middle" fill="#e74c3c" font-size="10" font-weight="bold">-5</text>
+                                    <!-- Vertices -->
+                                    <circle cx="18" cy="18" r="16" fill="#e74c3c"/>
+                                    <text x="18" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">A</text>
+                                    <circle cx="122" cy="18" r="16" fill="#3498db"/>
+                                    <text x="122" y="23" text-anchor="middle" fill="white" font-size="13" font-weight="bold">B</text>
+                                    <circle cx="18" cy="102" r="16" fill="#3498db"/>
+                                    <text x="18" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">C</text>
+                                    <circle cx="122" cy="102" r="16" fill="#27ae60"/>
+                                    <text x="122" y="107" text-anchor="middle" fill="white" font-size="13" font-weight="bold">D</text>
+                                </svg>
+                            </div>
+                            <!-- Paths -->
+                            <div style="text-align: left; font-size: 13px;">
+                                <div style="font-weight: 700; color: #9b59b6; margin-bottom: 12px;">Paths from A to D:</div>
+                                <div style="display: flex; flex-direction: column; gap: 8px;">
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #7f8c8d;">A→B→D = 4+1 = </span><span style="font-weight: 700;">5</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="color: #7f8c8d;">A→C→D = 2+3 = </span><span style="font-weight: 700;">5</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px; padding: 5px 10px; background: #e8f5e9; border-radius: 6px; border: 2px solid #27ae60;">
+                                        <span style="color: #27ae60;">A→D = </span><span style="font-weight: 700; color: #27ae60;">-5 ✓</span>
+                                    </div>
+                                </div>
+                                <div style="margin-top: 12px; padding: 8px; background: #fff3e0; border-radius: 6px; font-size: 11px; color: #e65100;">Bellman-Ford handles negative edges!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Time & Space Complexity:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>Complexity Type</th><th>Value</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-badge medium">O(V × E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td><span class="complexity-badge good">O(V)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Dijkstra vs Bellman-Ford:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Dijkstra's Algorithm</th>
+                                <th>Bellman-Ford Algorithm</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Greedy (choose min distance vertex)</td>
+                                <td>Dynamic Programming (relax all edges)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-badge good">O(V²)</span> or O(E log V)</td>
+                                <td><span class="complexity-badge medium">O(V × E)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Negative Weights</strong></td>
+                                <td><i class="fas fa-times-circle"></i> Does NOT work</td>
+                                <td><i class="fas fa-check-circle"></i> Works correctly</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Negative Cycle Detection</strong></td>
+                                <td><i class="fas fa-times-circle"></i> Cannot detect</td>
+                                <td><i class="fas fa-check-circle"></i> Can detect</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Use Case</strong></td>
+                                <td>Non-negative weights, need speed</td>
+                                <td>Negative weights possible</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Comparison -->
+            <section class="content-section" id="comparison">
+                <h2><i class="fas fa-balance-scale"></i> Adjacency Matrix vs Adjacency List</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Adjacency Matrix</th>
+                                <th>Adjacency List</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td>O(V²)</td>
+                                <td>O(V + E)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Add Edge</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Remove Edge</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Check if Edge Exists</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Find All Adjacent</strong></td>
+                                <td><span class="complexity-badge medium">O(V)</span></td>
+                                <td><span class="complexity-badge good">O(degree)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best for Dense Graphs</strong></td>
+                                <td><i class="fas fa-check-circle"></i> Yes</td>
+                                <td><i class="fas fa-times-circle"></i> No</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best for Sparse Graphs</strong></td>
+                                <td><i class="fas fa-times-circle"></i> No</td>
+                                <td><i class="fas fa-check-circle"></i> Yes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cache Friendly</strong></td>
+                                <td><i class="fas fa-check-circle"></i> Yes</td>
+                                <td><i class="fas fa-times-circle"></i> No</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="comparison-grid">
+                    <div class="comparison-box">
+                        <h4><i class="fas fa-check-circle"></i> Use Adjacency Matrix When:</h4>
+                        <ul>
+                            <li>Graph is dense (many edges)</li>
+                            <li>Need to check edge existence quickly</li>
+                            <li>Need to add/remove edges frequently</li>
+                            <li>Graph is small (V is small)</li>
+                            <li>Memory is not a constraint</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-box">
+                        <h4><i class="fas fa-check-circle"></i> Use Adjacency List When:</h4>
+                        <ul>
+                            <li>Graph is sparse (few edges)</li>
+                            <li>Need to iterate through neighbors</li>
+                            <li>Memory is limited</li>
+                            <li>Graph is large (V is large)</li>
+                            <li>Need dynamic graph (edges change)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Important Note</h4>
+                    <p><strong>Dense Graph:</strong> E ≈ V² (many edges)</p>
+                    <p><strong>Sparse Graph:</strong> E ≈ V (few edges)</p>
+                    <p>Most real-world graphs are sparse, making adjacency lists more popular in practice.</p>
+                </div>
+            </section>
+
+            <div class="page-navigation">
+                <a href="../unit4/unit4.html" class="nav-btn prev">
+                    <i class="fas fa-arrow-left"></i> Unit IV
+                </a>
+                <a href="../extras/cheatsheet.html" class="nav-btn next">
+                    Cheat Sheet <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-database"></i> DS Learning Hub</h3>
+                <p>Your complete guide to mastering Data Structures and Algorithms in C programming language.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Units</h3>
+                <ul>
+                    <li><a href="../unit1/unit1.html"><i class="fas fa-chevron-right"></i> Unit I - Arrays & Linked Lists</a></li>
+                    <li><a href="../unit2/unit2.html"><i class="fas fa-chevron-right"></i> Unit II - Stacks & Queues</a></li>
+                    <li><a href="../unit3/unit3.html"><i class="fas fa-chevron-right"></i> Unit III - Searching & Sorting</a></li>
+                    <li><a href="../unit4/unit4.html"><i class="fas fa-chevron-right"></i> Unit IV - Trees</a></li>
+                    <li><a href="unit5.html"><i class="fas fa-chevron-right"></i> Unit V - Graphs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="../extras/cheatsheet.html"><i class="fas fa-chevron-right"></i> Cheat Sheet</a></li>
+                    <li><a href="../extras/mcq.html"><i class="fas fa-chevron-right"></i> MCQ Practice</a></li>
+                    <li><a href="../extras/comparisons.html"><i class="fas fa-chevron-right"></i> Comparisons</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 DS Learning Hub. Made with <i class="fas fa-heart" style="color: var(--accent-color);"></i> for Learning.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement.nextElementSibling;
+            const code = codeBlock.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

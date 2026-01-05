@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit III: Searching, Hashing & Sorting - Data Structures</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+        <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html" class="active"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a><a href="../extras/cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="page-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fas fa-arrow-left"></i> Home</a>
+            </div>
+            <nav class="sidebar-nav">
+                <h4>Searching</h4>
+                <ul>
+                    <li><a href="#searching">Introduction</a></li>
+                    <li><a href="#linear-search">Linear Search</a></li>
+                    <li><a href="#binary-search">Binary Search</a></li>
+                </ul>
+                <h4>Hashing</h4>
+                <ul>
+                    <li><a href="#hashing">Introduction</a></li>
+                    <li><a href="#hash-functions">Hash Functions</a></li>
+                    <li><a href="#chaining">Separate Chaining</a></li>
+                    <li><a href="#open-addressing">Open Addressing</a></li>
+                </ul>
+                <h4>Sorting</h4>
+                <ul>
+                    <li><a href="#bubble-sort">Bubble Sort</a></li>
+                    <li><a href="#selection-sort">Selection Sort</a></li>
+                    <li><a href="#insertion-sort">Insertion Sort</a></li>
+                    <li><a href="#quick-sort">Quick Sort</a></li>
+                    <li><a href="#merge-sort">Merge Sort</a></li>
+                    <li><a href="#heap-sort">Heap Sort</a></li>
+                    <li><a href="#radix-sort">Radix Sort</a></li>
+                    <li><a href="#counting-sort">Counting Sort</a></li>
+                    <li><a href="#comparison">Comparison</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="content-header">
+                <h1><i class="fas fa-search"></i> Unit III: Searching, Hashing & Sorting</h1>
+                <p>Fundamental algorithms for data retrieval and organization</p>
+            </section>
+
+            <section id="searching" class="content-section">
+                <h2>Searching Algorithms</h2>
+                
+                <div class="info-box">
+                    <p><strong>Searching</strong> is the process of finding a particular element (key) in a collection of data. It's one of the most fundamental operations in computer science.</p>
+                </div>
+
+                <h3>Types of Searching</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Data Requirement</th>
+                                <th>Time Complexity</th>
+                                <th>Space Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Linear Search</strong></td>
+                                <td>Unsorted or sorted</td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Binary Search</strong></td>
+                                <td>Must be sorted</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                                <td><span class="complexity-good">O(1)</span> iterative<br><span class="complexity-medium">O(log n)</span> recursive</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="linear-search" class="content-section">
+                <h2>Linear Search (Sequential Search)</h2>
+                
+                <div class="info-box">
+                    <p><strong>Linear Search</strong> checks each element sequentially from the beginning until the target is found or the end is reached.</p>
+                </div>
+
+                <h3>Algorithm</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Start from the first element (index 0)</li>
+                        <li>Compare the current element with the target</li>
+                        <li>If match found, return the index</li>
+                        <li>If not found, move to the next element</li>
+                        <li>Repeat until element is found or end is reached</li>
+                        <li>If end is reached without finding, return -1</li>
+                    </ol>
+                </div>
+
+                <h3>Implementation</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">linear_search.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Linear search function</span>
+<span class="keyword">int</span> <span class="function">linearSearch</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> key) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++) {
+        <span class="keyword">if</span> (arr[i] == key) {
+            <span class="keyword">return</span> i;  <span class="comment">// Element found at index i</span>
+        }
+    }
+    <span class="keyword">return</span> -<span class="number">1</span>;  <span class="comment">// Element not found</span>
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="keyword">int</span> arr[] = {<span class="number">64</span>, <span class="number">25</span>, <span class="number">12</span>, <span class="number">22</span>, <span class="number">11</span>, <span class="number">90</span>};
+    <span class="keyword">int</span> n = <span class="keyword">sizeof</span>(arr) / <span class="keyword">sizeof</span>(arr[<span class="number">0</span>]);
+    <span class="keyword">int</span> key = <span class="number">22</span>;
+    
+    <span class="keyword">int</span> result = linearSearch(arr, n, key);
+    
+    <span class="keyword">if</span> (result == -<span class="number">1</span>) {
+        printf(<span class="string">"Element %d not found\n"</span>, key);
+    } <span class="keyword">else</span> {
+        printf(<span class="string">"Element %d found at index %d\n"</span>, key, result);
+    }
+    
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Complexity Analysis</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Case</th>
+                                <th>Scenario</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Best Case</strong></td>
+                                <td>Element at first position</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Average Case</strong></td>
+                                <td>Element at middle position</td>
+                                <td><span class="complexity-bad">O(n/2) = O(n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Worst Case</strong></td>
+                                <td>Element at last position or not found</td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Linear Search Visual Diagram -->
+                <div class="concept-card">
+                    <h4>Linear Search Visual Example</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px;">Search for 22 in array:</div>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 20px;">
+                            <div style="padding: 12px 18px; background: #e74c3c; color: white; border-radius: 6px; font-weight: 700; position: relative;">
+                                64
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                            </div>
+                            <div style="padding: 12px 18px; background: #e74c3c; color: white; border-radius: 6px; font-weight: 700; position: relative;">
+                                25
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                            </div>
+                            <div style="padding: 12px 18px; background: #e74c3c; color: white; border-radius: 6px; font-weight: 700; position: relative;">
+                                12
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                            </div>
+                            <div style="padding: 12px 18px; background: #27ae60; color: white; border-radius: 6px; font-weight: 700; box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4); position: relative;">
+                                22
+                                <div style="position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #27ae60; font-weight: 700;">✓</div>
+                            </div>
+                            <div style="padding: 12px 18px; background: #95a5a6; color: white; border-radius: 6px; font-weight: 700;">11</div>
+                            <div style="padding: 12px 18px; background: #95a5a6; color: white; border-radius: 6px; font-weight: 700;">90</div>
+                        </div>
+                        <div style="display: flex; gap: 15px; font-size: 13px; flex-wrap: wrap;">
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #e74c3c; border-radius: 3px; vertical-align: middle;"></span> Checked (not match)</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #27ae60; border-radius: 3px; vertical-align: middle;"></span> Found!</span>
+                            <span><span style="display: inline-block; width: 15px; height: 15px; background: #95a5a6; border-radius: 3px; vertical-align: middle;"></span> Not checked yet</span>
+                        </div>
+                        <div style="margin-top: 15px; padding: 12px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #27ae60;">
+                            <strong>Result:</strong> Element 22 found at index 3 after 4 comparisons
+                        </div>
+                    </div>
+                </div>
+
+                <p><strong>Space Complexity:</strong> <span class="complexity-good">O(1)</span> - No extra space needed</p>
+
+                <h3>Advantages & Disadvantages</h3>
+                <div class="comparison-box">
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>✓ Advantages</h5>
+                            <ul>
+                                <li>Simple to implement</li>
+                                <li>Works on unsorted data</li>
+                                <li>No preprocessing required</li>
+                                <li>Works on any data structure</li>
+                                <li>Efficient for small datasets</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>✗ Disadvantages</h5>
+                            <ul>
+                                <li>Slow for large datasets (O(n))</li>
+                                <li>Inefficient compared to binary search</li>
+                                <li>Not scalable</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="binary-search" class="content-section">
+                <h2>Binary Search</h2>
+                
+                <div class="info-box">
+                    <p><strong>Binary Search</strong> is a divide-and-conquer algorithm that works on <strong>sorted arrays</strong>. It repeatedly divides the search interval in half.</p>
+                </div>
+
+                <div class="note-box warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Prerequisite</h4>
+                    <p><strong>The array MUST be sorted</strong> for binary search to work correctly.</p>
+                </div>
+
+                <h3>Algorithm</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Find the middle element of the array</li>
+                        <li>If middle element equals target, return its index</li>
+                        <li>If target is less than middle element, search the left half</li>
+                        <li>If target is greater than middle element, search the right half</li>
+                        <li>Repeat until element is found or search space is empty</li>
+                    </ol>
+                </div>
+
+                <div class="diagram">
+                    <h4>Binary Search Visualization</h4>
+                    
+                    <!-- Binary Search Step-by-Step Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="font-weight: 700; color: #2c3e50; margin-bottom: 20px; font-size: 15px;">Search for 23 in sorted array:</div>
+                        
+                        <!-- Array with indices -->
+                        <div style="margin-bottom: 15px;">
+                            <div style="display: flex; gap: 5px; margin-bottom: 5px; flex-wrap: wrap;">
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">0</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">1</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">2</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">3</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">4</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #e74c3c; font-weight: 700;">5</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">6</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">7</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">8</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">9</div>
+                                <div style="width: 40px; text-align: center; font-size: 10px; color: #7f8c8d;">10</div>
+                            </div>
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">2</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">5</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">8</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">12</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">16</div>
+                                <div style="width: 40px; padding: 10px 0; background: #27ae60; color: white; text-align: center; border-radius: 4px; font-weight: 700; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);">23</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">38</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">45</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">56</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">67</div>
+                                <div style="width: 40px; padding: 10px 0; background: #95a5a6; color: white; text-align: center; border-radius: 4px; font-weight: 600;">78</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step explanation -->
+                        <div style="margin-top: 20px; padding: 15px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #27ae60;">
+                            <div style="font-weight: 600; color: #27ae60; margin-bottom: 10px;">Step 1: mid = (0 + 10) / 2 = 5</div>
+                            <div style="color: #2c3e50;">arr[5] = 23 = target → <span style="color: #27ae60; font-weight: 700;">Found at index 5! ✓</span></div>
+                        </div>
+                        
+                        <!-- Second example -->
+                        <div style="margin-top: 25px; padding-top: 20px; border-top: 2px dashed #e1e4e8;">
+                            <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">Example 2: Search for 56</div>
+                            <div style="display: flex; flex-direction: column; gap: 12px;">
+                                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                                    <span style="padding: 6px 12px; background: #3498db; color: white; border-radius: 4px; font-size: 12px;">Step 1</span>
+                                    <span>mid=5 → arr[5]=23 < 56 → Search <strong>right half</strong></span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+                                    <span style="padding: 6px 12px; background: #9b59b6; color: white; border-radius: 4px; font-size: 12px;">Step 2</span>
+                                    <span>mid=(6+10)/2=8 → arr[8]=56 → <span style="color: #27ae60; font-weight: 700;">Found! ✓</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Iterative Implementation</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">binary_search_iterative.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+
+<span class="comment">// Binary search (iterative)</span>
+<span class="keyword">int</span> <span class="function">binarySearch</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> key) {
+    <span class="keyword">int</span> left = <span class="number">0</span>, right = n - <span class="number">1</span>;
+    
+    <span class="keyword">while</span> (left <= right) {
+        <span class="comment">// Calculate middle index (avoids overflow)</span>
+        <span class="keyword">int</span> mid = left + (right - left) / <span class="number">2</span>;
+        
+        <span class="comment">// Check if key is at mid</span>
+        <span class="keyword">if</span> (arr[mid] == key) {
+            <span class="keyword">return</span> mid;  <span class="comment">// Element found</span>
+        }
+        
+        <span class="comment">// If key is greater, ignore left half</span>
+        <span class="keyword">if</span> (arr[mid] < key) {
+            left = mid + <span class="number">1</span>;
+        }
+        <span class="comment">// If key is smaller, ignore right half</span>
+        <span class="keyword">else</span> {
+            right = mid - <span class="number">1</span>;
+        }
+    }
+    
+    <span class="keyword">return</span> -<span class="number">1</span>;  <span class="comment">// Element not found</span>
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="keyword">int</span> arr[] = {<span class="number">2</span>, <span class="number">5</span>, <span class="number">8</span>, <span class="number">12</span>, <span class="number">16</span>, <span class="number">23</span>, <span class="number">38</span>, <span class="number">45</span>, <span class="number">56</span>, <span class="number">67</span>, <span class="number">78</span>};
+    <span class="keyword">int</span> n = <span class="keyword">sizeof</span>(arr) / <span class="keyword">sizeof</span>(arr[<span class="number">0</span>]);
+    <span class="keyword">int</span> key = <span class="number">23</span>;
+    
+    <span class="keyword">int</span> result = binarySearch(arr, n, key);
+    
+    <span class="keyword">if</span> (result == -<span class="number">1</span>) {
+        printf(<span class="string">"Element %d not found\n"</span>, key);
+    } <span class="keyword">else</span> {
+        printf(<span class="string">"Element %d found at index %d\n"</span>, key, result);
+    }
+    
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Recursive Implementation</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">binary_search_recursive.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Binary search (recursive)</span>
+<span class="keyword">int</span> <span class="function">binarySearchRecursive</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> left, <span class="keyword">int</span> right, <span class="keyword">int</span> key) {
+    <span class="comment">// Base case: element not found</span>
+    <span class="keyword">if</span> (left > right) {
+        <span class="keyword">return</span> -<span class="number">1</span>;
+    }
+    
+    <span class="keyword">int</span> mid = left + (right - left) / <span class="number">2</span>;
+    
+    <span class="comment">// Element found</span>
+    <span class="keyword">if</span> (arr[mid] == key) {
+        <span class="keyword">return</span> mid;
+    }
+    
+    <span class="comment">// Search left half</span>
+    <span class="keyword">if</span> (arr[mid] > key) {
+        <span class="keyword">return</span> binarySearchRecursive(arr, left, mid - <span class="number">1</span>, key);
+    }
+    
+    <span class="comment">// Search right half</span>
+    <span class="keyword">return</span> binarySearchRecursive(arr, mid + <span class="number">1</span>, right, key);
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="keyword">int</span> arr[] = {<span class="number">2</span>, <span class="number">5</span>, <span class="number">8</span>, <span class="number">12</span>, <span class="number">16</span>, <span class="number">23</span>, <span class="number">38</span>, <span class="number">45</span>, <span class="number">56</span>, <span class="number">67</span>, <span class="number">78</span>};
+    <span class="keyword">int</span> n = <span class="keyword">sizeof</span>(arr) / <span class="keyword">sizeof</span>(arr[<span class="number">0</span>]);
+    <span class="keyword">int</span> key = <span class="number">56</span>;
+    
+    <span class="keyword">int</span> result = binarySearchRecursive(arr, <span class="number">0</span>, n - <span class="number">1</span>, key);
+    
+    <span class="keyword">if</span> (result == -<span class="number">1</span>) {
+        printf(<span class="string">"Element %d not found\n"</span>, key);
+    } <span class="keyword">else</span> {
+        printf(<span class="string">"Element %d found at index %d\n"</span>, key, result);
+    }
+    
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Complexity Analysis</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Case</th>
+                                <th>Scenario</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Best Case</strong></td>
+                                <td>Element at middle position</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Average Case</strong></td>
+                                <td>Element somewhere in array</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Worst Case</strong></td>
+                                <td>Element at end or not found</td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p><strong>Space Complexity:</strong></p>
+                <ul>
+                    <li><strong>Iterative:</strong> <span class="complexity-good">O(1)</span> - No extra space</li>
+                    <li><strong>Recursive:</strong> <span class="complexity-medium">O(log n)</span> - Call stack space</li>
+                </ul>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> Why O(log n)?</h4>
+                    <p>In each step, we eliminate half of the remaining elements. If we have n elements, after k steps we have n/2^k elements. When n/2^k = 1, we've found our answer. Solving for k: k = log₂(n).</p>
+                </div>
+
+                <h3>Advantages & Disadvantages</h3>
+                <div class="comparison-box">
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>✓ Advantages</h5>
+                            <ul>
+                                <li>Very efficient for large datasets</li>
+                                <li>O(log n) time complexity</li>
+                                <li>Much faster than linear search</li>
+                                <li>Scalable</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>✗ Disadvantages</h5>
+                            <ul>
+                                <li>Requires sorted array</li>
+                                <li>Doesn't work on linked lists efficiently</li>
+                                <li>Sorting overhead if data is unsorted</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="comparison" class="content-section">
+                <h2>Linear vs Binary Search Comparison</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Aspect</th>
+                                <th>Linear Search</th>
+                                <th>Binary Search</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Approach</strong></td>
+                                <td>Sequential scan</td>
+                                <td>Divide and conquer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Requirement</strong></td>
+                                <td>Sorted or unsorted</td>
+                                <td>Must be sorted</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Time Complexity</strong></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Best Case</strong></td>
+                                <td>O(1) - first element</td>
+                                <td>O(1) - middle element</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Worst Case</strong></td>
+                                <td>O(n) - last/not found</td>
+                                <td>O(log n) - not found</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Space Complexity</strong></td>
+                                <td>O(1)</td>
+                                <td>O(1) iterative, O(log n) recursive</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Data Structure</strong></td>
+                                <td>Works on any structure</td>
+                                <td>Requires random access (arrays)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementation</strong></td>
+                                <td>Simple, easy</td>
+                                <td>More complex</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Use Case</strong></td>
+                                <td>Small datasets, unsorted data</td>
+                                <td>Large sorted datasets</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Performance</strong></td>
+                                <td>Slow for large n</td>
+                                <td>Fast for large n</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Performance Comparison</h3>
+                <div class="concept-card">
+                    <h4>Linear vs Binary Search Performance</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="text-align: center; margin-bottom: 15px; font-weight: 700; color: #9b59b6;">For n = 1,000,000 elements</div>
+                        <div style="display: flex; gap: 30px; justify-content: center; flex-wrap: wrap;">
+                            <!-- Linear Search -->
+                            <div style="background: #ffebee; padding: 15px 20px; border-radius: 10px; border: 2px solid #e74c3c; min-width: 180px; text-align: center;">
+                                <div style="font-weight: 700; color: #e74c3c; margin-bottom: 10px;">Linear Search</div>
+                                <div style="font-size: 13px; margin-bottom: 5px;">Worst: <strong>1,000,000</strong></div>
+                                <div style="font-size: 13px;">Average: <strong>500,000</strong></div>
+                                <div style="font-size: 11px; color: #7f8c8d; margin-top: 8px;">comparisons</div>
+                            </div>
+                            <!-- Binary Search -->
+                            <div style="background: #e8f5e9; padding: 15px 20px; border-radius: 10px; border: 2px solid #27ae60; min-width: 180px; text-align: center;">
+                                <div style="font-weight: 700; color: #27ae60; margin-bottom: 10px;">Binary Search</div>
+                                <div style="font-size: 13px; margin-bottom: 5px;">Worst: <strong>≈ 20</strong></div>
+                                <div style="font-size: 13px;">Average: <strong>≈ 19</strong></div>
+                                <div style="font-size: 11px; color: #7f8c8d; margin-top: 8px;">comparisons</div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px; padding: 10px; background: #e8f5e9; border-radius: 6px; font-weight: 700; color: #27ae60;">Binary Search is ~50,000× faster! 🚀</div>
+                    </div>
+                </div>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> When to Use Which?</h4>
+                    <p><strong>Linear Search:</strong> Small datasets (n < 100), unsorted data, single search<br>
+                    <strong>Binary Search:</strong> Large sorted datasets, multiple searches on same data</p>
+                </div>
+            </section>
+
+            <!-- ===== HASHING SECTION ===== -->
+            <section id="hashing" class="content-section">
+                <h2>Introduction to Hashing</h2>
+                
+                <div class="info-box">
+                    <p><strong>Hashing</strong> is a technique to map data of arbitrary size to fixed-size values (hash codes) for efficient data retrieval. It provides <strong>O(1)</strong> average-case lookup time.</p>
+                </div>
+
+                <h3>Key Concepts</h3>
+                <ul>
+                    <li><strong>Hash Function:</strong> Maps keys to array indices</li>
+                    <li><strong>Hash Table:</strong> Array-based data structure using hashing</li>
+                    <li><strong>Hash Code:</strong> Integer value returned by hash function</li>
+                    <li><strong>Collision:</strong> When two keys hash to the same index</li>
+                    <li><strong>Load Factor:</strong> α = n/m (n = elements, m = table size)</li>
+                </ul>
+
+                <div class="diagram">
+                    <h4>Hash Table Concept</h4>
+                    
+                    <!-- Hash Table Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8;">
+                        <div style="display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap;">
+                            <!-- Keys and Hash Function -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px;">Keys</div>
+                                <div style="display: flex; flex-direction: column; gap: 10px;">
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 6px; font-weight: 600;">"Alice"</span>
+                                        <span style="color: #3498db;">→</span>
+                                        <span style="padding: 5px 10px; background: #f39c12; color: white; border-radius: 4px; font-size: 12px;">hash()</span>
+                                        <span style="color: #f39c12;">→</span>
+                                        <span style="font-weight: 700; color: #27ae60;">3</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="padding: 8px 15px; background: #9b59b6; color: white; border-radius: 6px; font-weight: 600;">"Bob"</span>
+                                        <span style="color: #9b59b6;">→</span>
+                                        <span style="padding: 5px 10px; background: #f39c12; color: white; border-radius: 4px; font-size: 12px;">hash()</span>
+                                        <span style="color: #f39c12;">→</span>
+                                        <span style="font-weight: 700; color: #27ae60;">7</span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 6px; font-weight: 600;">"Carol"</span>
+                                        <span style="color: #e74c3c;">→</span>
+                                        <span style="padding: 5px 10px; background: #f39c12; color: white; border-radius: 4px; font-size: 12px;">hash()</span>
+                                        <span style="color: #f39c12;">→</span>
+                                        <span style="font-weight: 700; color: #27ae60;">2</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Hash Table Array -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px;">Hash Table</div>
+                                <div style="display: flex; flex-direction: column; gap: 3px;">
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #7f8c8d;">[0]</span>
+                                        <div style="width: 100px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; color: #7f8c8d;">null</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #7f8c8d;">[1]</span>
+                                        <div style="width: 100px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; color: #7f8c8d;">null</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #e74c3c; font-weight: 700;">[2]</span>
+                                        <div style="width: 100px; padding: 8px; background: #e74c3c; border: 2px solid #c0392b; border-radius: 4px; text-align: center; color: white; font-weight: 600;">Carol</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #3498db; font-weight: 700;">[3]</span>
+                                        <div style="width: 100px; padding: 8px; background: #3498db; border: 2px solid #2980b9; border-radius: 4px; text-align: center; color: white; font-weight: 600;">Alice</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #7f8c8d;">[4]</span>
+                                        <div style="width: 100px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; color: #7f8c8d;">null</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #7f8c8d;">[5]</span>
+                                        <div style="width: 100px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; color: #7f8c8d;">null</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #7f8c8d;">[6]</span>
+                                        <div style="width: 100px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; color: #7f8c8d;">null</div>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 5px;">
+                                        <span style="width: 25px; text-align: right; font-size: 12px; color: #9b59b6; font-weight: 700;">[7]</span>
+                                        <div style="width: 100px; padding: 8px; background: #9b59b6; border: 2px solid #8e44ad; border-radius: 4px; text-align: center; color: white; font-weight: 600;">Bob</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Why Hashing?</h3>
+                <div class="comparison-box">
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>✓ Advantages</h5>
+                            <ul>
+                                <li>O(1) average search time</li>
+                                <li>O(1) average insert/delete</li>
+                                <li>Fast data retrieval</li>
+                                <li>Efficient for large datasets</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>✗ Disadvantages</h5>
+                            <ul>
+                                <li>No sorted order</li>
+                                <li>Collisions can degrade performance</li>
+                                <li>Extra space for hash table</li>
+                                <li>Poor hash function = poor performance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>Complexity Comparison</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Array (Unsorted)</th>
+                                <th>Array (Sorted)</th>
+                                <th>Hash Table</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Search</strong></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-good">O(log n)</span></td>
+                                <td><span class="complexity-good">O(1)</span> avg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insert</strong></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-good">O(1)</span> avg</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delete</strong></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td><span class="complexity-good">O(1)</span> avg</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="hash-functions" class="content-section">
+                <h2>Hash Functions</h2>
+                
+                <div class="info-box">
+                    <p>A <strong>good hash function</strong> should:</p>
+                    <ul>
+                        <li>Be deterministic (same key → same hash)</li>
+                        <li>Distribute keys uniformly across table</li>
+                        <li>Be fast to compute</li>
+                        <li>Minimize collisions</li>
+                    </ul>
+                </div>
+
+                <h3>1. Division Method</h3>
+                <p><strong>Formula:</strong> h(k) = k mod m</p>
+                <p>Where k is the key, m is the table size</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">division_hash.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#define</span> TABLE_SIZE <span class="number">10</span>
+
+<span class="keyword">int</span> <span class="function">divisionHash</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">return</span> key % TABLE_SIZE;
+}
+
+<span class="comment">// Example:</span>
+<span class="comment">// divisionHash(23) = 23 % 10 = 3</span>
+<span class="comment">// divisionHash(47) = 47 % 10 = 7</span>
+</code></pre>
+                </div>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> Choosing Table Size</h4>
+                    <p>Best choice: <strong>Prime number</strong> not close to powers of 2. This helps distribute keys uniformly and reduces collisions.</p>
+                </div>
+
+                <h3>2. Multiplication Method</h3>
+                <p><strong>Formula:</strong> h(k) = ⌊m × (k × A mod 1)⌋</p>
+                <p>Where A is a constant (0 < A < 1), typically A ≈ 0.618 (golden ratio)</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">multiplication_hash.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#define</span> TABLE_SIZE <span class="number">100</span>
+<span class="preprocessor">#define</span> A <span class="number">0.6180339887</span>  <span class="comment">// Golden ratio - 1</span>
+
+<span class="keyword">int</span> <span class="function">multiplicationHash</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">double</span> temp = key * A;
+    temp = temp - (<span class="keyword">int</span>)temp;  <span class="comment">// Get fractional part</span>
+    <span class="keyword">return</span> (<span class="keyword">int</span>)(TABLE_SIZE * temp);
+}
+</code></pre>
+                </div>
+
+                <h3>3. Folding Method</h3>
+                <p>Divide key into parts, add them together</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">folding_hash.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Hash phone number: 9876543210</span>
+<span class="comment">// Break into: 987 + 654 + 3210 = 4851</span>
+<span class="comment">// Then: 4851 % TABLE_SIZE</span>
+
+<span class="keyword">int</span> <span class="function">foldingHash</span>(<span class="keyword">long long</span> key, <span class="keyword">int</span> partSize) {
+    <span class="keyword">int</span> sum = <span class="number">0</span>;
+    <span class="keyword">while</span> (key > <span class="number">0</span>) {
+        sum += key % partSize;
+        key /= partSize;
+    }
+    <span class="keyword">return</span> sum % TABLE_SIZE;
+}
+</code></pre>
+                </div>
+
+                <h3>4. Mid-Square Method</h3>
+                <p>Square the key, extract middle digits</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">mid_square_hash.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Example: key = 123</span>
+<span class="comment">// Square: 123² = 15129</span>
+<span class="comment">// Extract middle 2 digits: 12</span>
+
+<span class="keyword">int</span> <span class="function">midSquareHash</span>(<span class="keyword">int</span> key, <span class="keyword">int</span> digits) {
+    <span class="keyword">long long</span> squared = (<span class="keyword">long long</span>)key * key;
+    <span class="keyword">int</span> shift = <span class="number">1</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < digits / <span class="number">2</span>; i++) {
+        shift *= <span class="number">10</span>;
+    }
+    <span class="keyword">int</span> middle = (squared / shift) % TABLE_SIZE;
+    <span class="keyword">return</span> middle;
+}
+</code></pre>
+                </div>
+
+                <h3>String Hashing</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">string_hash.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Simple string hash using ASCII values</span>
+<span class="keyword">int</span> <span class="function">stringHash</span>(<span class="keyword">char</span>* str) {
+    <span class="keyword">unsigned long</span> hash = <span class="number">0</span>;
+    <span class="keyword">int</span> c;
+    
+    <span class="keyword">while</span> ((c = *str++)) {
+        hash = hash * <span class="number">31</span> + c;  <span class="comment">// 31 is prime</span>
+    }
+    
+    <span class="keyword">return</span> hash % TABLE_SIZE;
+}
+</code></pre>
+                </div>
+            </section>
+
+            <section id="chaining" class="content-section">
+                <h2>Collision Resolution: Separate Chaining</h2>
+                
+                <div class="info-box">
+                    <p><strong>Separate Chaining</strong> stores all colliding elements in a linked list at each hash table index.</p>
+                </div>
+
+                <div class="diagram">
+                    <h4>Chaining Visualization</h4>
+                    
+                    <!-- Separate Chaining Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="font-weight: 700; color: #2c3e50; margin-bottom: 20px;">Hash Table with Separate Chaining (h(k) = k mod 10)</div>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Index 0 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 30px; text-align: right; font-weight: 600; color: #7f8c8d;">[0]</span>
+                                <div style="width: 60px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center;">→</div>
+                                <span style="color: #7f8c8d;">NULL</span>
+                            </div>
+                            <!-- Index 1 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 30px; text-align: right; font-weight: 600; color: #3498db;">[1]</span>
+                                <div style="width: 60px; padding: 8px; background: #3498db; border: 2px solid #2980b9; border-radius: 4px; text-align: center; color: white; font-weight: 600;">→</div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <div style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 6px; font-weight: 600;">15</div>
+                                    <span style="color: #27ae60;">→</span>
+                                    <div style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 6px; font-weight: 600;">25</div>
+                                    <span style="color: #7f8c8d;">→ NULL</span>
+                                </div>
+                            </div>
+                            <!-- Index 2 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 30px; text-align: right; font-weight: 600; color: #9b59b6;">[2]</span>
+                                <div style="width: 60px; padding: 8px; background: #9b59b6; border: 2px solid #8e44ad; border-radius: 4px; text-align: center; color: white; font-weight: 600;">→</div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <div style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 6px; font-weight: 600;">32</div>
+                                    <span style="color: #7f8c8d;">→ NULL</span>
+                                </div>
+                            </div>
+                            <!-- Index 3 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 30px; text-align: right; font-weight: 600; color: #e74c3c;">[3]</span>
+                                <div style="width: 60px; padding: 8px; background: #e74c3c; border: 2px solid #c0392b; border-radius: 4px; text-align: center; color: white; font-weight: 600;">→</div>
+                                <div style="display: flex; align-items: center; gap: 5px;">
+                                    <div style="padding: 8px 15px; background: #1abc9c; color: white; border-radius: 6px; font-weight: 600;">13</div>
+                                    <span style="color: #1abc9c;">→</span>
+                                    <div style="padding: 8px 15px; background: #1abc9c; color: white; border-radius: 6px; font-weight: 600;">23</div>
+                                    <span style="color: #1abc9c;">→</span>
+                                    <div style="padding: 8px 15px; background: #1abc9c; color: white; border-radius: 6px; font-weight: 600;">43</div>
+                                    <span style="color: #7f8c8d;">→ NULL</span>
+                                </div>
+                            </div>
+                            <!-- Index 4 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="width: 30px; text-align: right; font-weight: 600; color: #7f8c8d;">[4]</span>
+                                <div style="width: 60px; padding: 8px; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center;">→</div>
+                                <span style="color: #7f8c8d;">NULL</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px; padding: 12px; background: #fff3e0; border-radius: 8px; border-left: 4px solid #f39c12;">
+                            <strong>Note:</strong> Keys 13, 23, 43 all hash to index 3 → stored in linked list
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">hash_chaining.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+
+<span class="preprocessor">#define</span> TABLE_SIZE <span class="number">10</span>
+
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="keyword">int</span> key;
+    <span class="keyword">int</span> value;
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+};
+
+<span class="keyword">struct</span> <span class="type">Node</span>* hashTable[TABLE_SIZE];
+
+<span class="keyword">int</span> <span class="function">hash</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">return</span> key % TABLE_SIZE;
+}
+
+<span class="keyword">void</span> <span class="function">insert</span>(<span class="keyword">int</span> key, <span class="keyword">int</span> value) {
+    <span class="keyword">int</span> index = hash(key);
+    <span class="keyword">struct</span> <span class="type">Node</span>* newNode = (<span class="keyword">struct</span> <span class="type">Node</span>*)malloc(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> <span class="type">Node</span>));
+    newNode->key = key;
+    newNode->value = value;
+    newNode->next = hashTable[index];
+    hashTable[index] = newNode;
+}
+
+<span class="keyword">int</span> <span class="function">search</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">int</span> index = hash(key);
+    <span class="keyword">struct</span> <span class="type">Node</span>* temp = hashTable[index];
+    <span class="keyword">while</span> (temp != NULL) {
+        <span class="keyword">if</span> (temp->key == key) {
+            <span class="keyword">return</span> temp->value;
+        }
+        temp = temp->next;
+    }
+    <span class="keyword">return</span> -<span class="number">1</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>Complexity Analysis</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Average Case</th>
+                                <th>Worst Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Search</strong></td>
+                                <td><span class="complexity-good">O(1 + α)</span></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insert</strong></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Delete</strong></td>
+                                <td><span class="complexity-good">O(1 + α)</span></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Where α = load factor (n/m)</p>
+            </section>
+
+            <section id="open-addressing" class="content-section">
+                <h2>Collision Resolution: Open Addressing</h2>
+                
+                <div class="info-box">
+                    <p><strong>Open Addressing</strong> stores all elements directly in the hash table. When collision occurs, probe for next empty slot.</p>
+                </div>
+
+                <h3>1. Linear Probing</h3>
+                <p><strong>Formula:</strong> h(k, i) = (h(k) + i) mod m</p>
+
+                <div class="diagram">
+                    <h4>Linear Probing Example</h4>
+                    
+                    <!-- Linear Probing Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8;">
+                        <div style="font-weight: 700; color: #2c3e50; margin-bottom: 20px;">Insert 23, 13, 33 (all hash to index 3)</div>
+                        
+                        <!-- Step 1 -->
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: #27ae60; margin-bottom: 10px;">Step 1: Insert 23 at index 3</div>
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[0]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[1]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[2]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #27ae60; border: 2px solid #1e8449; border-radius: 4px; text-align: center; font-weight: 700; color: white;">23</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[4]</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2 -->
+                        <div style="margin-bottom: 20px;">
+                            <div style="font-weight: 600; color: #3498db; margin-bottom: 10px;">Step 2: Insert 13 → collision at 3 → probe to 4</div>
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[0]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[1]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[2]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #e74c3c; border: 2px solid #c0392b; border-radius: 4px; text-align: center; font-weight: 700; color: white; position: relative;">
+                                    23
+                                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                                </div>
+                                <div style="width: 45px; padding: 12px 0; background: #3498db; border: 2px solid #2980b9; border-radius: 4px; text-align: center; font-weight: 700; color: white; box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);">13</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3 -->
+                        <div>
+                            <div style="font-weight: 600; color: #9b59b6; margin-bottom: 10px;">Step 3: Insert 33 → collision at 3, 4 → probe to 5</div>
+                            <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[0]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[1]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #ecf0f1; border: 2px solid #bdc3c7; border-radius: 4px; text-align: center; font-size: 12px; color: #7f8c8d;">[2]</div>
+                                <div style="width: 45px; padding: 12px 0; background: #e74c3c; border: 2px solid #c0392b; border-radius: 4px; text-align: center; font-weight: 700; color: white; position: relative;">
+                                    23
+                                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                                </div>
+                                <div style="width: 45px; padding: 12px 0; background: #e74c3c; border: 2px solid #c0392b; border-radius: 4px; text-align: center; font-weight: 700; color: white; position: relative;">
+                                    13
+                                    <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #e74c3c;">✗</div>
+                                </div>
+                                <div style="width: 45px; padding: 12px 0; background: #9b59b6; border: 2px solid #8e44ad; border-radius: 4px; text-align: center; font-weight: 700; color: white; box-shadow: 0 4px 10px rgba(155, 89, 182, 0.3);">33</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">linear_probing.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#define</span> TABLE_SIZE <span class="number">10</span>
+<span class="preprocessor">#define</span> EMPTY -<span class="number">1</span>
+
+<span class="keyword">int</span> hashTable[TABLE_SIZE];
+
+<span class="keyword">void</span> <span class="function">insert</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">int</span> index = key % TABLE_SIZE;
+    <span class="keyword">int</span> i = <span class="number">0</span>;
+    
+    <span class="keyword">while</span> (hashTable[(index + i) % TABLE_SIZE] != EMPTY) {
+        i++;
+        <span class="keyword">if</span> (i == TABLE_SIZE) {
+            printf(<span class="string">"Hash table is full!\n"</span>);
+            <span class="keyword">return</span>;
+        }
+    }
+    hashTable[(index + i) % TABLE_SIZE] = key;
+}
+
+<span class="keyword">int</span> <span class="function">search</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">int</span> index = key % TABLE_SIZE;
+    <span class="keyword">int</span> i = <span class="number">0</span>;
+    
+    <span class="keyword">while</span> (hashTable[(index + i) % TABLE_SIZE] != EMPTY) {
+        <span class="keyword">if</span> (hashTable[(index + i) % TABLE_SIZE] == key)
+            <span class="keyword">return</span> (index + i) % TABLE_SIZE;
+        i++;
+        <span class="keyword">if</span> (i == TABLE_SIZE) <span class="keyword">break</span>;
+    }
+    <span class="keyword">return</span> -<span class="number">1</span>;
+}
+</code></pre>
+                </div>
+
+                <h3>2. Quadratic Probing</h3>
+                <p><strong>Formula:</strong> h(k, i) = (h(k) + i²) mod m</p>
+                <p>Probe sequence: h, h+1, h+4, h+9, h+16, ...</p>
+
+                <h3>3. Double Hashing</h3>
+                <p><strong>Formula:</strong> h(k, i) = (h₁(k) + i × h₂(k)) mod m</p>
+                <p>Uses two hash functions to reduce clustering</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">double_hashing.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">hash1</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">return</span> key % TABLE_SIZE;
+}
+
+<span class="keyword">int</span> <span class="function">hash2</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">return</span> <span class="number">7</span> - (key % <span class="number">7</span>);  <span class="comment">// Never returns 0</span>
+}
+
+<span class="keyword">void</span> <span class="function">insertDouble</span>(<span class="keyword">int</span> key) {
+    <span class="keyword">int</span> index = hash1(key);
+    <span class="keyword">int</span> step = hash2(key);
+    <span class="keyword">int</span> i = <span class="number">0</span>;
+    
+    <span class="keyword">while</span> (hashTable[(index + i * step) % TABLE_SIZE] != EMPTY) {
+        i++;
+        <span class="keyword">if</span> (i == TABLE_SIZE) <span class="keyword">return</span>;
+    }
+    hashTable[(index + i * step) % TABLE_SIZE] = key;
+}
+</code></pre>
+                </div>
+
+                <h3>Open Addressing Comparison</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Probe Sequence</th>
+                                <th>Clustering</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Linear Probing</strong></td>
+                                <td>h, h+1, h+2, ...</td>
+                                <td>Primary clustering</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quadratic Probing</strong></td>
+                                <td>h, h+1, h+4, h+9, ...</td>
+                                <td>Secondary clustering</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Double Hashing</strong></td>
+                                <td>h₁, h₁+h₂, h₁+2h₂, ...</td>
+                                <td>Minimal clustering</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ===== SORTING SECTION ===== -->
+            <section id="bubble-sort" class="content-section">
+                <h2>Bubble Sort</h2>
+                
+                <p><strong>Idea:</strong> Repeatedly swap adjacent elements if they're in wrong order. Largest element "bubbles" to the end in each pass.</p>
+
+                <div class="diagram">
+                    <h4>Bubble Sort Example: [5, 1, 4, 2, 8]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Pass 1:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">5</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">8</span>
+                                <span style="margin-left: 10px;">→ Compare & Swap 5 and 1</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">5</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">8</span>
+                                <span style="margin-left: 10px;">→ Compare & Swap 5 and 4</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">5</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">8</span>
+                                <span style="margin-left: 10px;">→ Compare & Swap 5 and 2</span>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">5</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px; font-weight: bold;">8</span>
+                                <span style="margin-left: 10px;">→ 8 bubbled to end!</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Pass 2:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px; font-weight: bold;">8</span>
+                                <span style="margin-left: 10px;">→ 5 in position!</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #27ae60;">Final Sorted:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">4</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">8</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">bubble_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">bubbleSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n - <span class="number">1</span>; i++) {
+        <span class="keyword">int</span> swapped = <span class="number">0</span>;
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < n - i - <span class="number">1</span>; j++) {
+            <span class="keyword">if</span> (arr[j] > arr[j + <span class="number">1</span>]) {
+                <span class="keyword">int</span> temp = arr[j];
+                arr[j] = arr[j + <span class="number">1</span>];
+                arr[j + <span class="number">1</span>] = temp;
+                swapped = <span class="number">1</span>;
+            }
+        }
+        <span class="keyword">if</span> (!swapped) <span class="keyword">break</span>;
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> Best O(n), Average/Worst O(n²) | <strong>Space:</strong> O(1) | <strong>Stable:</strong> ✓</p>
+            </section>
+
+            <section id="selection-sort" class="content-section">
+                <h2>Selection Sort</h2>
+                
+                <p><strong>Idea:</strong> Find minimum element in unsorted portion and place it at beginning.</p>
+
+                <div class="diagram">
+                    <h4>Selection Sort Example: [64, 25, 12, 22, 11]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <strong>Initial:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">64</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">25</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">12</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">22</span>
+                                <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 4px; font-weight: bold;">11</span>
+                                <span style="margin-left: 10px; color: #e74c3c;">← Minimum = 11</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 1:</strong> Swap 11 with first element
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">11</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">25</span>
+                                <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 4px; font-weight: bold;">12</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">22</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">64</span>
+                                <span style="margin-left: 10px; color: #e74c3c;">← Next min = 12</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 2:</strong> Swap 12 with second element
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">11</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">12</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 4px; font-weight: bold;">22</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">25</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">64</span>
+                                <span style="margin-left: 10px; color: #e74c3c;">← Next min = 22</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 3:</strong> 22 already in correct position
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">11</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">12</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">22</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 4px; font-weight: bold;">25</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">64</span>
+                                <span style="margin-left: 10px; color: #e74c3c;">← Next min = 25</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #27ae60;">Final Sorted:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">11</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">12</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">22</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">25</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">64</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">selection_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">selectionSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n - <span class="number">1</span>; i++) {
+        <span class="keyword">int</span> minIdx = i;
+        <span class="keyword">for</span> (<span class="keyword">int</span> j = i + <span class="number">1</span>; j < n; j++) {
+            <span class="keyword">if</span> (arr[j] < arr[minIdx])
+                minIdx = j;
+        }
+        <span class="keyword">if</span> (minIdx != i) {
+            <span class="keyword">int</span> temp = arr[i];
+            arr[i] = arr[minIdx];
+            arr[minIdx] = temp;
+        }
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> O(n²) all cases | <strong>Space:</strong> O(1) | <strong>Stable:</strong> ✗</p>
+            </section>
+
+            <section id="insertion-sort" class="content-section">
+                <h2>Insertion Sort</h2>
+                
+                <p><strong>Idea:</strong> Build sorted array one element at a time by inserting each element into its correct position.</p>
+
+                <div class="diagram">
+                    <h4>Insertion Sort Example: [5, 2, 4, 6, 1]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <strong>Initial:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">2</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">6</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">1</span>
+                                <span style="margin-left: 10px; color: #7f8c8d;">← Sorted | Unsorted</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 1:</strong> Insert 2 into sorted portion
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">4</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">6</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">1</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 2:</strong> Insert 4 into sorted portion
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">4</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">6</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">1</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 3:</strong> Insert 6 into sorted portion
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">4</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">6</span>
+                                <span style="border-left: 3px solid #3498db; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">1</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Step 4:</strong> Insert 1 into sorted portion (shift all)
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">2</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">4</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">6</span>
+                                <span style="margin-left: 10px; color: #27ae60; font-weight: bold;">✔ Sorted!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">insertion_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">insertionSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i < n; i++) {
+        <span class="keyword">int</span> key = arr[i];
+        <span class="keyword">int</span> j = i - <span class="number">1</span>;
+        <span class="keyword">while</span> (j >= <span class="number">0</span> && arr[j] > key) {
+            arr[j + <span class="number">1</span>] = arr[j];
+            j--;
+        }
+        arr[j + <span class="number">1</span>] = key;
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> Best O(n), Average/Worst O(n²) | <strong>Space:</strong> O(1) | <strong>Stable:</strong> ✓</p>
+            </section>
+
+            <section id="quick-sort" class="content-section">
+                <h2>Quick Sort</h2>
+                
+                <p><strong>Idea:</strong> Divide-and-conquer. Pick a pivot, partition so smaller elements are on left, larger on right. Recursively sort both halves.</p>
+
+                <div class="diagram">
+                    <h4>Quick Sort Example: [10, 7, 8, 9, 1, 5]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <strong>Initial:</strong> Choose pivot = <span style="color: #e74c3c; font-weight: bold;">5</span>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">10</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">7</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">8</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">9</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">1</span>
+                                <span style="padding: 8px 15px; background: #e74c3c; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #9b59b6;">Partition:</strong> Elements < 5 | Pivot | Elements > 5
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">1</span>
+                                <span style="border-left: 3px solid #e74c3c; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="border-left: 3px solid #e74c3c; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px;">10</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px;">7</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px;">8</span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px;">9</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #3498db;">Left subarray [1]:</strong> Already sorted (1 element)
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">1</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #f39c12;">Right subarray [10, 7, 8, 9]:</strong> Pivot = 9
+                            <div style="display: flex; gap: 10px; margin: 10px 0; align-items: center; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">7</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">8</span>
+                                <span style="border-left: 3px solid #e74c3c; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">9</span>
+                                <span style="border-left: 3px solid #e74c3c; padding-left: 10px;"></span>
+                                <span style="padding: 8px 15px; background: #f39c12; color: white; border-radius: 4px;">10</span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #27ae60;">Final Sorted:</strong>
+                            <div style="display: flex; gap: 10px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">1</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">5</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">7</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">8</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">9</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">quick_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">swap</span>(<span class="keyword">int</span>* a, <span class="keyword">int</span>* b) {
+    <span class="keyword">int</span> temp = *a; *a = *b; *b = temp;
+}
+
+<span class="keyword">int</span> <span class="function">partition</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> low, <span class="keyword">int</span> high) {
+    <span class="keyword">int</span> pivot = arr[high];
+    <span class="keyword">int</span> i = low - <span class="number">1</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> j = low; j < high; j++) {
+        <span class="keyword">if</span> (arr[j] <= pivot) {
+            i++;
+            swap(&arr[i], &arr[j]);
+        }
+    }
+    swap(&arr[i + <span class="number">1</span>], &arr[high]);
+    <span class="keyword">return</span> i + <span class="number">1</span>;
+}
+
+<span class="keyword">void</span> <span class="function">quickSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> low, <span class="keyword">int</span> high) {
+    <span class="keyword">if</span> (low < high) {
+        <span class="keyword">int</span> pi = partition(arr, low, high);
+        quickSort(arr, low, pi - <span class="number">1</span>);
+        quickSort(arr, pi + <span class="number">1</span>, high);
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> Best/Average O(n log n), Worst O(n²) | <strong>Space:</strong> O(log n) | <strong>Stable:</strong> ✗</p>
+            </section>
+
+            <section id="merge-sort" class="content-section">
+                <h2>Merge Sort</h2>
+                
+                <p><strong>Idea:</strong> Divide array into halves, recursively sort them, then merge two sorted halves.</p>
+
+                <div class="diagram">
+                    <h4>Merge Sort Example: [38, 27, 43, 3]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 20px 0; text-align: center;">
+                            <strong style="color: #e74c3c; font-size: 18px;">DIVIDE Phase</strong>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <div style="margin: 10px 0;">
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">38</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">27</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">43</span>
+                                <span style="padding: 8px 15px; background: #95a5a6; color: white; border-radius: 4px;">3</span>
+                            </div>
+                            <div style="color: #3498db; font-size: 24px; margin: 5px 0;">↓</div>
+                            <div style="display: inline-block; margin: 0 20px;">
+                                <div style="margin: 5px 0;">
+                                    <span style="padding: 8px 15px; background: #9b59b6; color: white; border-radius: 4px;">38</span>
+                                    <span style="padding: 8px 15px; background: #9b59b6; color: white; border-radius: 4px;">27</span>
+                                </div>
+                            </div>
+                            <span style="color: #7f8c8d; margin: 0 10px;">|</span>
+                            <div style="display: inline-block; margin: 0 20px;">
+                                <div style="margin: 5px 0;">
+                                    <span style="padding: 8px 15px; background: #9b59b6; color: white; border-radius: 4px;">43</span>
+                                    <span style="padding: 8px 15px; background: #9b59b6; color: white; border-radius: 4px;">3</span>
+                                </div>
+                            </div>
+                            <div style="color: #3498db; font-size: 24px; margin: 5px 0;">↓</div>
+                            <div style="margin: 10px 0;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">38</span>
+                                <span style="margin: 0 15px;"></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">27</span>
+                                <span style="margin: 0 30px;"></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">43</span>
+                                <span style="margin: 0 15px;"></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">3</span>
+                            </div>
+                        </div>
+                        <div style="margin: 20px 0; text-align: center;">
+                            <strong style="color: #27ae60; font-size: 18px;">MERGE Phase</strong>
+                        </div>
+                        <div style="text-align: center; margin: 15px 0;">
+                            <div style="color: #27ae60; font-size: 24px; margin: 5px 0;">↑</div>
+                            <div style="margin: 10px 0;">
+                                <div style="display: inline-block; margin: 0 20px;">
+                                    <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">27</span>
+                                    <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">38</span>
+                                </div>
+                                <span style="color: #7f8c8d; margin: 0 10px;">|</span>
+                                <div style="display: inline-block; margin: 0 20px;">
+                                    <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">3</span>
+                                    <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">43</span>
+                                </div>
+                            </div>
+                            <div style="color: #27ae60; font-size: 24px; margin: 5px 0;">↑</div>
+                            <div style="margin: 10px 0;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">3</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">27</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">38</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;">43</span>
+                                <span style="margin-left: 15px; color: #27ae60; font-weight: bold;">✔ Final Sorted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">merge_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">merge</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> left, <span class="keyword">int</span> mid, <span class="keyword">int</span> right) {
+    <span class="keyword">int</span> n1 = mid - left + <span class="number">1</span>, n2 = right - mid;
+    <span class="keyword">int</span> L[n1], R[n2];
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n1; i++) L[i] = arr[left + i];
+    <span class="keyword">for</span> (<span class="keyword">int</span> j = <span class="number">0</span>; j < n2; j++) R[j] = arr[mid + <span class="number">1</span> + j];
+    
+    <span class="keyword">int</span> i = <span class="number">0</span>, j = <span class="number">0</span>, k = left;
+    <span class="keyword">while</span> (i < n1 && j < n2) {
+        <span class="keyword">if</span> (L[i] <= R[j]) arr[k++] = L[i++];
+        <span class="keyword">else</span> arr[k++] = R[j++];
+    }
+    <span class="keyword">while</span> (i < n1) arr[k++] = L[i++];
+    <span class="keyword">while</span> (j < n2) arr[k++] = R[j++];
+}
+
+<span class="keyword">void</span> <span class="function">mergeSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> left, <span class="keyword">int</span> right) {
+    <span class="keyword">if</span> (left < right) {
+        <span class="keyword">int</span> mid = left + (right - left) / <span class="number">2</span>;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + <span class="number">1</span>, right);
+        merge(arr, left, mid, right);
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> O(n log n) all cases | <strong>Space:</strong> O(n) | <strong>Stable:</strong> ✓</p>
+            </section>
+
+            <section id="heap-sort" class="content-section">
+                <h2>Heap Sort</h2>
+                
+                <p><strong>Idea:</strong> Build a max heap from array, repeatedly extract maximum element and place at end.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">heap_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">heapify</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> i) {
+    <span class="keyword">int</span> largest = i;
+    <span class="keyword">int</span> left = <span class="number">2</span> * i + <span class="number">1</span>, right = <span class="number">2</span> * i + <span class="number">2</span>;
+    
+    <span class="keyword">if</span> (left < n && arr[left] > arr[largest]) largest = left;
+    <span class="keyword">if</span> (right < n && arr[right] > arr[largest]) largest = right;
+    
+    <span class="keyword">if</span> (largest != i) {
+        <span class="keyword">int</span> temp = arr[i]; arr[i] = arr[largest]; arr[largest] = temp;
+        heapify(arr, n, largest);
+    }
+}
+
+<span class="keyword">void</span> <span class="function">heapSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = n / <span class="number">2</span> - <span class="number">1</span>; i >= <span class="number">0</span>; i--)
+        heapify(arr, n, i);
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = n - <span class="number">1</span>; i > <span class="number">0</span>; i--) {
+        <span class="keyword">int</span> temp = arr[<span class="number">0</span>]; arr[<span class="number">0</span>] = arr[i]; arr[i] = temp;
+        heapify(arr, i, <span class="number">0</span>);
+    }
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> O(n log n) all cases | <strong>Space:</strong> O(1) | <strong>Stable:</strong> ✗</p>
+            </section>
+
+            <section id="radix-sort" class="content-section">
+                <h2>Radix Sort</h2>
+                
+                <p><strong>Idea:</strong> Sort numbers digit by digit, from least significant to most significant digit.</p>
+
+                <div class="diagram">
+                    <h4>Radix Sort Example: [170, 45, 75, 90, 802, 24, 2, 66]</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 15px 0;">
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #e74c3c;">Pass 1:</strong> Sort by <span style="background: #e74c3c; color: white; padding: 2px 8px; border-radius: 3px;">ONES</span> place
+                            <div style="display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">17<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">0</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">9<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">0</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">80<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">2</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;"><span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">2</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">2<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">4</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">4<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">5</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">7<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">5</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">6<span style="background: #e74c3c; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">6</span></span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #9b59b6;">Pass 2:</strong> Sort by <span style="background: #9b59b6; color: white; padding: 2px 8px; border-radius: 3px;">TENS</span> place
+                            <div style="display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">8<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">0</span>2</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;"><span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>2</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">1<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">7</span>0</span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">2<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">4</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">4<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">5</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">6<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">6</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">7<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">5</span></span>
+                                <span style="padding: 8px 15px; background: #3498db; color: white; border-radius: 4px;">9<span style="background: #9b59b6; padding: 2px 6px; border-radius: 3px; margin-left: 2px;">0</span></span>
+                            </div>
+                        </div>
+                        <div style="margin: 15px 0;">
+                            <strong style="color: #f39c12;">Pass 3:</strong> Sort by <span style="background: #f39c12; color: white; padding: 2px 8px; border-radius: 3px;">HUNDREDS</span> place
+                            <div style="display: flex; gap: 8px; margin: 10px 0; flex-wrap: wrap;">
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>02</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>24</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>45</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>66</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>75</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">0</span>90</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">1</span>70</span>
+                                <span style="padding: 8px 15px; background: #27ae60; color: white; border-radius: 4px; font-weight: bold;"><span style="background: #f39c12; padding: 2px 6px; border-radius: 3px; margin-right: 2px;">8</span>02</span>
+                                <span style="margin-left: 10px; color: #27ae60; font-weight: bold;">✔ Sorted!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">radix_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">getMax</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">int</span> max = arr[<span class="number">0</span>];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i < n; i++)
+        <span class="keyword">if</span> (arr[i] > max) max = arr[i];
+    <span class="keyword">return</span> max;
+}
+
+<span class="keyword">void</span> <span class="function">countingSortByDigit</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> exp) {
+    <span class="keyword">int</span> output[n], count[<span class="number">10</span>] = {<span class="number">0</span>};
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++)
+        count[(arr[i] / exp) % <span class="number">10</span>]++;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i < <span class="number">10</span>; i++)
+        count[i] += count[i - <span class="number">1</span>];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = n - <span class="number">1</span>; i >= <span class="number">0</span>; i--) {
+        output[count[(arr[i] / exp) % <span class="number">10</span>] - <span class="number">1</span>] = arr[i];
+        count[(arr[i] / exp) % <span class="number">10</span>]--;
+    }
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++)
+        arr[i] = output[i];
+}
+
+<span class="keyword">void</span> <span class="function">radixSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">int</span> max = getMax(arr, n);
+    <span class="keyword">for</span> (<span class="keyword">int</span> exp = <span class="number">1</span>; max / exp > <span class="number">0</span>; exp *= <span class="number">10</span>)
+        countingSortByDigit(arr, n, exp);
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> O(d(n+k)) | <strong>Space:</strong> O(n+k) | <strong>Stable:</strong> ✓</p>
+            </section>
+
+            <section id="counting-sort" class="content-section">
+                <h2>Counting Sort</h2>
+                
+                <p><strong>Idea:</strong> Count occurrences of each distinct element, then use counts to place elements in sorted position.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">counting_sort.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">countingSort</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n) {
+    <span class="keyword">int</span> max = arr[<span class="number">0</span>];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i < n; i++)
+        <span class="keyword">if</span> (arr[i] > max) max = arr[i];
+    
+    <span class="keyword">int</span> count[max + <span class="number">1</span>];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i <= max; i++) count[i] = <span class="number">0</span>;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++) count[arr[i]]++;
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">1</span>; i <= max; i++) count[i] += count[i - <span class="number">1</span>];
+    
+    <span class="keyword">int</span> output[n];
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = n - <span class="number">1</span>; i >= <span class="number">0</span>; i--) {
+        output[count[arr[i]] - <span class="number">1</span>] = arr[i];
+        count[arr[i]]--;
+    }
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; i < n; i++) arr[i] = output[i];
+}
+</code></pre>
+                </div>
+
+                <p><strong>Time:</strong> O(n+k) | <strong>Space:</strong> O(n+k) | <strong>Stable:</strong> ✓</p>
+            </section>
+
+            <section id="sorting-comparison" class="content-section">
+                <h2>Sorting Algorithms Comparison</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Best</th>
+                                <th>Average</th>
+                                <th>Worst</th>
+                                <th>Space</th>
+                                <th>Stable</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bubble Sort</strong></td>
+                                <td><span class="complexity-good">O(n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Selection Sort</strong></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td>✗</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insertion Sort</strong></td>
+                                <td><span class="complexity-good">O(n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quick Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-bad">O(n²)</span></td>
+                                <td><span class="complexity-medium">O(log n)</span></td>
+                                <td>✗</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Merge Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-bad">O(n)</span></td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Heap Sort</strong></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(n log n)</span></td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                                <td>✗</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Radix Sort</strong></td>
+                                <td><span class="complexity-good">O(d(n+k))</span></td>
+                                <td><span class="complexity-good">O(d(n+k))</span></td>
+                                <td><span class="complexity-good">O(d(n+k))</span></td>
+                                <td><span class="complexity-bad">O(n+k)</span></td>
+                                <td>✓</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Counting Sort</strong></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td><span class="complexity-good">O(n+k)</span></td>
+                                <td><span class="complexity-bad">O(n+k)</span></td>
+                                <td>✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Which Sort to Use?</h3>
+                <ul>
+                    <li><strong>Small Arrays (n < 10):</strong> Insertion Sort</li>
+                    <li><strong>Nearly Sorted:</strong> Insertion Sort - O(n) best case</li>
+                    <li><strong>General Purpose:</strong> Quick Sort - Fast average case</li>
+                    <li><strong>Guaranteed O(n log n):</strong> Merge Sort or Heap Sort</li>
+                    <li><strong>Limited Memory:</strong> Heap Sort - O(1) space</li>
+                    <li><strong>Integers in Range:</strong> Counting/Radix Sort - Linear time</li>
+                    <li><strong>Need Stability:</strong> Merge Sort - Maintains order</li>
+                </ul>
+            </section>
+
+            <div class="page-navigation">
+                <a href="../unit2/unit2.html" class="nav-btn prev">
+                    <i class="fas fa-arrow-left"></i> Unit II
+                </a>
+                <a href="../unit4/unit4.html" class="nav-btn next">
+                    Unit IV <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-database"></i> DS Learning Hub</h3>
+                <p>Your complete guide to mastering Data Structures and Algorithms in C programming language.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Units</h3>
+                <ul>
+                    <li><a href="../unit1/unit1.html"><i class="fas fa-chevron-right"></i> Unit I - Arrays & Linked Lists</a></li>
+                    <li><a href="../unit2/unit2.html"><i class="fas fa-chevron-right"></i> Unit II - Stacks & Queues</a></li>
+                    <li><a href="unit3.html"><i class="fas fa-chevron-right"></i> Unit III - Searching & Sorting</a></li>
+                    <li><a href="../unit4/unit4.html"><i class="fas fa-chevron-right"></i> Unit IV - Trees</a></li>
+                    <li><a href="../unit5/unit5.html"><i class="fas fa-chevron-right"></i> Unit V - Graphs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="../extras/cheatsheet.html"><i class="fas fa-chevron-right"></i> Cheat Sheet</a></li>
+                    <li><a href="../extras/mcq.html"><i class="fas fa-chevron-right"></i> MCQ Practice</a></li>
+                    <li><a href="../extras/comparisons.html"><i class="fas fa-chevron-right"></i> Comparisons</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 DS Learning Hub. Made with <i class="fas fa-heart" style="color: var(--accent-color);"></i> for Learning.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement.nextElementSibling;
+            const code = codeBlock.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit II: Stacks, Recursion & Queues - Data Structures</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+        <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html" class="active"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a><a href="../extras/cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="page-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="../index.html"><i class="fas fa-arrow-left"></i> Home</a>
+            </div>
+            <nav class="sidebar-nav">
+                <h4>Stacks</h4>
+                <ul>
+                    <li><a href="#stacks">Stack Introduction</a></li>
+                    <li><a href="#stack-array">Array Implementation</a></li>
+                    <li><a href="#stack-linked">Linked Implementation</a></li>
+                    <li><a href="#applications">Stack Applications</a></li>
+                </ul>
+                <h4>Expressions</h4>
+                <ul>
+                    <li><a href="#notations">Expression Notations</a></li>
+                    <li><a href="#infix-postfix">Infix to Postfix</a></li>
+                    <li><a href="#infix-prefix">Infix to Prefix</a></li>
+                    <li><a href="#evaluation">Expression Evaluation</a></li>
+                </ul>
+                <h4>Recursion</h4>
+                <ul>
+                    <li><a href="#recursion-intro">Recursion Introduction</a></li>
+                    <li><a href="#tail-recursion">Tail Recursion</a></li>
+                    <li><a href="#examples">Recursion Examples</a></li>
+                    <li><a href="#comparison">Recursion vs Iteration</a></li>
+                </ul>
+                <h4>Queues</h4>
+                <ul>
+                    <li><a href="#queue-intro">Queue Introduction</a></li>
+                    <li><a href="#array-queue">Array Implementation</a></li>
+                    <li><a href="#circular-queue">Circular Queue</a></li>
+                    <li><a href="#linked-queue">Linked Implementation</a></li>
+                    <li><a href="#deque">Deque</a></li>
+                    <li><a href="#priority-queue">Priority Queue</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section class="content-header">
+                <h1><i class="fas fa-layer-group"></i> Unit II: Stacks, Recursion & Queues</h1>
+                <p>Linear data structures with special insertion and deletion rules</p>
+            </section>
+
+            <section id="stacks" class="content-section">
+                <h2>Stack: LIFO Data Structure</h2>
+                
+                <div class="info-box">
+                    <h3>What is a Stack?</h3>
+                    <p>A <strong>stack</strong> is a linear data structure that follows the <strong>Last In First Out (LIFO)</strong> principle. The last element added to the stack will be the first one to be removed.</p>
+                </div>
+
+                <div class="diagram">
+                    <h4>Stack Visualization</h4>
+                    <svg viewBox="0 0 480 380" style="max-width: 480px; margin: 20px auto; display: block;">
+                        <defs>
+                            <linearGradient id="stackGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="topGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="stackShadow" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="3" dy="3" stdDeviation="4" flood-opacity="0.25"/>
+                            </filter>
+                            <marker id="arrowred" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Stack container with 3D effect -->
+                        <rect x="120" y="45" width="200" height="270" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="8"/>
+                        <rect x="115" y="40" width="200" height="270" fill="#f8f9fa" stroke="#2c3e50" stroke-width="3" rx="8" filter="url(#stackShadow)"/>
+                        
+                        <!-- Stack elements with 3D effect -->
+                        <rect x="130" y="55" width="170" height="52" fill="url(#topGrad)" rx="6" filter="url(#stackShadow)"/>
+                        <rect x="130" y="57" width="170" height="4" fill="rgba(255,255,255,0.3)" rx="2"/>
+                        <text x="215" y="90" text-anchor="middle" fill="white" font-size="22" font-weight="bold">5</text>
+                        
+                        <rect x="130" y="115" width="170" height="52" fill="url(#stackGrad)" rx="6"/>
+                        <rect x="130" y="117" width="170" height="4" fill="rgba(255,255,255,0.2)" rx="2"/>
+                        <text x="215" y="150" text-anchor="middle" fill="white" font-size="22" font-weight="bold">3</text>
+                        
+                        <rect x="130" y="175" width="170" height="52" fill="url(#stackGrad)" rx="6"/>
+                        <rect x="130" y="177" width="170" height="4" fill="rgba(255,255,255,0.2)" rx="2"/>
+                        <text x="215" y="210" text-anchor="middle" fill="white" font-size="22" font-weight="bold">9</text>
+                        
+                        <rect x="130" y="235" width="170" height="52" fill="url(#stackGrad)" rx="6"/>
+                        <rect x="130" y="237" width="170" height="4" fill="rgba(255,255,255,0.2)" rx="2"/>
+                        <text x="215" y="270" text-anchor="middle" fill="white" font-size="22" font-weight="bold">1</text>
+                        
+                        <!-- TOP indicator with badge style -->
+                        <rect x="20" y="65" width="55" height="28" fill="#e74c3c" rx="14"/>
+                        <text x="47" y="85" text-anchor="middle" fill="white" font-size="13" font-weight="bold">TOP</text>
+                        <path d="M 78 79 L 125 79" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowred)"/>
+                        
+                        <!-- Push/Pop arrows -->
+                        <path d="M 360 50 L 360 90" stroke="#27ae60" stroke-width="3" stroke-dasharray="5,3"/>
+                        <polygon points="360,95 352,82 368,82" fill="#27ae60"/>
+                        <text x="360" y="40" text-anchor="middle" fill="#27ae60" font-size="12" font-weight="bold">PUSH</text>
+                        
+                        <path d="M 400 90 L 400 50" stroke="#e74c3c" stroke-width="3" stroke-dasharray="5,3"/>
+                        <polygon points="400,45 392,58 408,58" fill="#e74c3c"/>
+                        <text x="400" y="110" text-anchor="middle" fill="#e74c3c" font-size="12" font-weight="bold">POP</text>
+                        
+                        <!-- Labels with icons -->
+                        <text x="215" y="330" text-anchor="middle" fill="#2c3e50" font-size="13" font-weight="bold">📚 LIFO: Last In, First Out</text>
+                        <text x="215" y="350" text-anchor="middle" fill="#7f8c8d" font-size="11">Element 5 is at TOP • Element 1 is at BOTTOM</text>
+                    </svg>
+                    <p style="text-align: center; margin-top: 15px;"><strong>LIFO Principle:</strong> Push adds to top, Pop removes from top</p>
+                </div>
+
+                <h3>Stack Abstract Data Type (ADT)</h3>
+                <p>A stack ADT defines the following operations:</p>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Description</th>
+                                <th>Time Complexity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>push(item)</code></td>
+                                <td>Add an element to the top of the stack</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>pop()</code></td>
+                                <td>Remove and return the top element</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>peek()</code> / <code>top()</code></td>
+                                <td>Return the top element without removing it</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>isEmpty()</code></td>
+                                <td>Check if the stack is empty</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>isFull()</code></td>
+                                <td>Check if the stack is full (for array implementation)</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                            <tr>
+                                <td><code>size()</code></td>
+                                <td>Return the number of elements in the stack</td>
+                                <td><span class="complexity-good">O(1)</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Basic Stack Concepts</h3>
+                <ul>
+                    <li><strong>Top:</strong> Pointer/index indicating the topmost element</li>
+                    <li><strong>Overflow:</strong> Attempting to push onto a full stack</li>
+                    <li><strong>Underflow:</strong> Attempting to pop from an empty stack</li>
+                    <li><strong>Capacity:</strong> Maximum number of elements (array implementation)</li>
+                </ul>
+
+                <div class="note-box tip">
+                    <h4><i class="fas fa-lightbulb"></i> Real-World Stack Analogy</h4>
+                    <p>Think of a stack of plates: you can only add or remove plates from the top. The last plate you place on top is the first one you'll take off.</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Stack Push Operation - Step by Step</h3>
+                    
+                    <!-- Push Operation Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 50px; justify-content: center; flex-wrap: wrap;">
+                            <!-- Before Push -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">① Before Push(40)</div>
+                                <div style="display: flex; flex-direction: column; align-items: center; border: 3px solid #2c3e50; border-radius: 8px; padding: 10px; background: white; min-width: 80px;">
+                                    <div style="font-size: 11px; color: #e74c3c; font-weight: 600; margin-bottom: 5px;">TOP→</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">30</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">20</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">10</div>
+                                </div>
+                                <div style="font-size: 11px; color: #7f8c8d; margin-top: 8px;">top = 2</div>
+                            </div>
+                            <!-- Arrow -->
+                            <div style="display: flex; align-items: center; font-size: 30px; color: #27ae60;">→</div>
+                            <!-- After Push -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">② After Push(40)</div>
+                                <div style="display: flex; flex-direction: column; align-items: center; border: 3px solid #2c3e50; border-radius: 8px; padding: 10px; background: white; min-width: 80px;">
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600; margin-bottom: 5px;">NEW TOP→</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);">40</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">30</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">20</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">10</div>
+                                </div>
+                                <div style="font-size: 11px; color: #27ae60; margin-top: 8px;">top = 3 ✓</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 12px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #27ae60; text-align: center;">
+                            <code style="font-size: 12px; color: #2c3e50;">top++; stack[top] = 40;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Stack Pop Operation - Step by Step</h3>
+                    
+                    <!-- Pop Operation Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; gap: 50px; justify-content: center; flex-wrap: wrap;">
+                            <!-- Before Pop -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">① Before Pop()</div>
+                                <div style="display: flex; flex-direction: column; align-items: center; border: 3px solid #2c3e50; border-radius: 8px; padding: 10px; background: white; min-width: 80px;">
+                                    <div style="font-size: 11px; color: #e74c3c; font-weight: 600; margin-bottom: 5px;">TOP (remove)→</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0; border: 2px dashed #c0392b;">30</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">20</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">10</div>
+                                </div>
+                                <div style="font-size: 11px; color: #7f8c8d; margin-top: 8px;">top = 2</div>
+                            </div>
+                            <!-- Arrow -->
+                            <div style="display: flex; align-items: center; font-size: 30px; color: #e74c3c;">→</div>
+                            <!-- After Pop -->
+                            <div style="text-align: center;">
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">② After Pop() → returns 30</div>
+                                <div style="display: flex; flex-direction: column; align-items: center; border: 3px solid #2c3e50; border-radius: 8px; padding: 10px; background: white; min-width: 80px;">
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600; margin-bottom: 5px;">NEW TOP→</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);">20</div>
+                                    <div style="padding: 12px 20px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; margin: 3px 0;">10</div>
+                                </div>
+                                <div style="font-size: 11px; color: #27ae60; margin-top: 8px;">top = 1 ✓</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 12px; background: #ffebee; border-radius: 8px; border-left: 4px solid #e74c3c; text-align: center;">
+                            <code style="font-size: 12px; color: #2c3e50;">val = stack[top]; top--; return val;</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stack-array" class="content-section">
+                <h2>Stack Implementation Using Array</h2>
+                
+                <p>Array-based implementation uses a fixed-size array and a <code>top</code> index to track the topmost element.</p>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">stack_array.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+
+<span class="preprocessor">#define</span> MAX <span class="number">100</span>
+
+<span class="keyword">struct</span> <span class="type">Stack</span> {
+    <span class="keyword">int</span> arr[MAX];
+    <span class="keyword">int</span> top;
+};
+
+<span class="comment">// Initialize stack</span>
+<span class="keyword">void</span> <span class="function">initStack</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    s->top = -<span class="number">1</span>;  <span class="comment">// Empty stack</span>
+}
+
+<span class="comment">// Check if stack is empty</span>
+<span class="keyword">int</span> <span class="function">isEmpty</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">return</span> s->top == -<span class="number">1</span>;
+}
+
+<span class="comment">// Check if stack is full</span>
+<span class="keyword">int</span> <span class="function">isFull</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">return</span> s->top == MAX - <span class="number">1</span>;
+}
+
+<span class="comment">// Push operation</span>
+<span class="keyword">void</span> <span class="function">push</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s, <span class="keyword">int</span> value) {
+    <span class="keyword">if</span> (isFull(s)) {
+        printf(<span class="string">"Stack Overflow! Cannot push %d\n"</span>, value);
+        <span class="keyword">return</span>;
+    }
+    s->arr[++s->top] = value;
+    printf(<span class="string">"Pushed %d\n"</span>, value);
+}
+
+<span class="comment">// Pop operation</span>
+<span class="keyword">int</span> <span class="function">pop</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">if</span> (isEmpty(s)) {
+        printf(<span class="string">"Stack Underflow! Cannot pop\n"</span>);
+        <span class="keyword">return</span> -<span class="number">1</span>;
+    }
+    <span class="keyword">return</span> s->arr[s->top--];
+}
+
+<span class="comment">// Peek operation</span>
+<span class="keyword">int</span> <span class="function">peek</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">if</span> (isEmpty(s)) {
+        printf(<span class="string">"Stack is empty!\n"</span>);
+        <span class="keyword">return</span> -<span class="number">1</span>;
+    }
+    <span class="keyword">return</span> s->arr[s->top];
+}
+
+<span class="comment">// Get stack size</span>
+<span class="keyword">int</span> <span class="function">size</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">return</span> s->top + <span class="number">1</span>;
+}
+
+<span class="comment">// Display stack</span>
+<span class="keyword">void</span> <span class="function">display</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">if</span> (isEmpty(s)) {
+        printf(<span class="string">"Stack is empty\n"</span>);
+        <span class="keyword">return</span>;
+    }
+    printf(<span class="string">"Stack elements: "</span>);
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = s->top; i >= <span class="number">0</span>; i--) {
+        printf(<span class="string">"%d "</span>, s->arr[i]);
+    }
+    printf(<span class="string">"\n"</span>);
+}
+
+<span class="keyword">int</span> <span class="function">main</span>() {
+    <span class="keyword">struct</span> <span class="type">Stack</span> s;
+    initStack(&s);
+    
+    push(&s, <span class="number">10</span>);
+    push(&s, <span class="number">20</span>);
+    push(&s, <span class="number">30</span>);
+    display(&s);  <span class="comment">// Output: 30 20 10</span>
+    
+    printf(<span class="string">"Top element: %d\n"</span>, peek(&s));  <span class="comment">// Output: 30</span>
+    printf(<span class="string">"Popped: %d\n"</span>, pop(&s));       <span class="comment">// Output: 30</span>
+    display(&s);  <span class="comment">// Output: 20 10</span>
+    
+    <span class="keyword">return</span> <span class="number">0</span>;
+}
+</code></pre>
+                </div>
+
+                <div class="comparison-box">
+                    <h4>Array Implementation Characteristics</h4>
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>✓ Advantages</h5>
+                            <ul>
+                                <li>Simple implementation</li>
+                                <li>Fast operations (O(1))</li>
+                                <li>Better cache locality</li>
+                                <li>No extra memory for pointers</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>✗ Disadvantages</h5>
+                            <ul>
+                                <li>Fixed size (memory waste or overflow)</li>
+                                <li>Stack overflow possible</li>
+                                <li>Reallocation is expensive</li>
+                                <li>Size must be known beforehand</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="stack-linked" class="content-section">
+                <h2>Stack Implementation Using Linked List</h2>
+                
+                <div class="info-box">
+                    <p>In linked list implementation, the <strong>top</strong> of the stack is represented by the <strong>head</strong> of the linked list. All operations (push, pop) happen at the head for O(1) efficiency.</p>
+                </div>
+
+                <div class="diagram">
+                    <h4>Stack Using Linked List</h4>
+                    <svg viewBox="0 0 500 200" style="max-width: 550px; margin: 20px auto; display: block;">
+                        <!-- TOP pointer -->
+                        <text x="10" y="85" fill="#e74c3c" font-size="16" font-weight="bold">TOP</text>
+                        <path d="M 50 80 L 85 80" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowred2)"/>
+                        
+                        <!-- Node 1 -->
+                        <rect x="95" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="120" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">30</text>
+                        <rect x="145" y="60" width="25" height="40" fill="#27ae60" stroke="#229954" stroke-width="2" rx="3"/>
+                        <circle cx="157" cy="80" r="4" fill="white"/>
+                        <path d="M 170 80 L 205 80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow2)"/>
+                        
+                        <!-- Node 2 -->
+                        <rect x="215" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="240" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">20</text>
+                        <rect x="265" y="60" width="25" height="40" fill="#27ae60" stroke="#229954" stroke-width="2" rx="3"/>
+                        <circle cx="277" cy="80" r="4" fill="white"/>
+                        <path d="M 290 80 L 325 80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrow2)"/>
+                        
+                        <!-- Node 3 -->
+                        <rect x="335" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="360" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">10</text>
+                        <rect x="385" y="60" width="25" height="40" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" rx="3"/>
+                        <text x="397" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">∅</text>
+                        
+                        <!-- Labels -->
+                        <text x="10" y="140" fill="#7f8c8d" font-size="14"><tspan fill="#e74c3c" font-weight="bold">Push:</tspan> Insert at head (new node becomes top)</text>
+                        <text x="10" y="160" fill="#7f8c8d" font-size="14"><tspan fill="#e74c3c" font-weight="bold">Pop:</tspan> Delete from head (top moves to next)</text>
+                        
+                        <defs>
+                            <marker id="arrowred2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+                            </marker>
+                            <marker id="arrow2" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">stack_linked.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#include</span> <span class="string">&lt;stdio.h&gt;</span>
+<span class="preprocessor">#include</span> <span class="string">&lt;stdlib.h&gt;</span>
+
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="keyword">int</span> data;
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+};
+
+<span class="keyword">struct</span> <span class="type">Stack</span> {
+    <span class="keyword">struct</span> <span class="type">Node</span>* top;
+};
+
+<span class="keyword">void</span> <span class="function">initStack</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    s->top = NULL;
+}
+
+<span class="keyword">int</span> <span class="function">isEmpty</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">return</span> s->top == NULL;
+}
+
+<span class="keyword">void</span> <span class="function">push</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s, <span class="keyword">int</span> value) {
+    <span class="keyword">struct</span> <span class="type">Node</span>* newNode = (<span class="keyword">struct</span> <span class="type">Node</span>*)malloc(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> <span class="type">Node</span>));
+    <span class="keyword">if</span> (newNode == NULL) {
+        printf(<span class="string">"Heap Overflow!\n"</span>);
+        <span class="keyword">return</span>;
+    }
+    newNode->data = value;
+    newNode->next = s->top;
+    s->top = newNode;
+}
+
+<span class="keyword">int</span> <span class="function">pop</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">if</span> (isEmpty(s)) {
+        printf(<span class="string">"Stack Underflow!\n"</span>);
+        <span class="keyword">return</span> -<span class="number">1</span>;
+    }
+    <span class="keyword">struct</span> <span class="type">Node</span>* temp = s->top;
+    <span class="keyword">int</span> value = temp->data;
+    s->top = s->top->next;
+    free(temp);
+    <span class="keyword">return</span> value;
+}
+
+<span class="keyword">int</span> <span class="function">peek</span>(<span class="keyword">struct</span> <span class="type">Stack</span>* s) {
+    <span class="keyword">if</span> (isEmpty(s)) <span class="keyword">return</span> -<span class="number">1</span>;
+    <span class="keyword">return</span> s->top->data;
+}
+</code></pre>
+                </div>
+
+                <div class="comparison-box">
+                    <h4>Linked List Implementation</h4>
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>✓ Advantages</h5>
+                            <ul>
+                                <li>Dynamic size (no overflow)</li>
+                                <li>Grows/shrinks as needed</li>
+                                <li>No memory waste</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>✗ Disadvantages</h5>
+                            <ul>
+                                <li>Extra memory for pointers</li>
+                                <li>Poor cache locality</li>
+                                <li>Heap overflow possible</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="applications" class="content-section">
+                <h2>Applications of Stack</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Application</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Function Call Management</td><td>Stores return addresses and local variables</td></tr>
+                            <tr><td>Expression Evaluation</td><td>Convert infix to postfix/prefix, evaluate expressions</td></tr>
+                            <tr><td>Parenthesis Matching</td><td>Check if brackets are balanced</td></tr>
+                            <tr><td>Backtracking</td><td>Maze solving, N-Queens problem</td></tr>
+                            <tr><td>Undo/Redo</td><td>Text editors, image editors</td></tr>
+                            <tr><td>Browser History</td><td>Navigate back through pages</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Balanced Parentheses Check</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">balanced_parentheses.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">isBalanced</span>(<span class="keyword">char</span>* expr) {
+    <span class="keyword">struct</span> <span class="type">Stack</span> s;
+    initStack(&s);
+    
+    <span class="keyword">for</span> (<span class="keyword">int</span> i = <span class="number">0</span>; expr[i] != <span class="string">'\0'</span>; i++) {
+        <span class="keyword">char</span> ch = expr[i];
+        
+        <span class="keyword">if</span> (ch == <span class="string">'('</span> || ch == <span class="string">'{'</span> || ch == <span class="string">'['</span>) {
+            push(&s, ch);
+        }
+        <span class="keyword">else if</span> (ch == <span class="string">')'</span> || ch == <span class="string">'}'</span> || ch == <span class="string">']'</span>) {
+            <span class="keyword">if</span> (isEmpty(&s)) <span class="keyword">return</span> <span class="number">0</span>;
+            <span class="keyword">char</span> top = pop(&s);
+            <span class="keyword">if</span> ((ch == <span class="string">')'</span> && top != <span class="string">'('</span>) ||
+                (ch == <span class="string">'}'</span> && top != <span class="string">'{'</span>) ||
+                (ch == <span class="string">']'</span> && top != <span class="string">'['</span>)) {
+                <span class="keyword">return</span> <span class="number">0</span>;
+            }
+        }
+    }
+    <span class="keyword">return</span> isEmpty(&s);
+}
+</code></pre>
+                </div>
+            </section>
+
+            <section id="notations" class="content-section">
+                <h2>Expression Notations</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Notation</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>Infix</strong></td><td>Operator between operands</td><td><code>A + B * C</code></td></tr>
+                            <tr><td><strong>Prefix</strong></td><td>Operator before operands</td><td><code>+ A * B C</code></td></tr>
+                            <tr><td><strong>Postfix</strong></td><td>Operator after operands</td><td><code>A B C * +</code></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Operator Precedence</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Operator</th><th>Precedence</th><th>Associativity</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>^</code></td><td>3 (Highest)</td><td>Right-to-Left</td></tr>
+                            <tr><td><code>* / %</code></td><td>2</td><td>Left-to-Right</td></tr>
+                            <tr><td><code>+ -</code></td><td>1</td><td>Left-to-Right</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="infix-postfix" class="content-section">
+                <h2>Infix to Postfix Conversion</h2>
+                
+                <div class="algorithm-box">
+                    <h4>Algorithm</h4>
+                    <ol>
+                        <li>Initialize empty stack and output</li>
+                        <li>Scan infix left to right:
+                            <ul>
+                                <li><strong>Operand:</strong> Add to output</li>
+                                <li><strong>'(':</strong> Push to stack</li>
+                                <li><strong>')':</strong> Pop to output until '('</li>
+                                <li><strong>Operator:</strong> Pop higher/equal precedence, then push</li>
+                            </ul>
+                        </li>
+                        <li>Pop remaining operators</li>
+                    </ol>
+                </div>
+
+                <h3>Example: <code>A + B * C - D</code></h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Symbol</th><th>Stack</th><th>Output</th></tr></thead>
+                        <tbody>
+                            <tr><td>A</td><td></td><td>A</td></tr>
+                            <tr><td>+</td><td>+</td><td>A</td></tr>
+                            <tr><td>B</td><td>+</td><td>A B</td></tr>
+                            <tr><td>*</td><td>+ *</td><td>A B</td></tr>
+                            <tr><td>C</td><td>+ *</td><td>A B C</td></tr>
+                            <tr><td>-</td><td>-</td><td>A B C * +</td></tr>
+                            <tr><td>D</td><td>-</td><td>A B C * + D</td></tr>
+                            <tr><td>End</td><td></td><td>A B C * + D -</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="infix-prefix" class="content-section">
+                <h2>Infix to Prefix Conversion</h2>
+                
+                <div class="algorithm-box">
+                    <h4>Algorithm (Reverse-Convert-Reverse)</h4>
+                    <ol>
+                        <li><strong>Reverse</strong> the infix expression (swap parentheses)</li>
+                        <li><strong>Convert</strong> to postfix (pop > precedence only)</li>
+                        <li><strong>Reverse</strong> the result to get prefix</li>
+                    </ol>
+                </div>
+
+                <h3>Example: <code>(A + B) * C</code></h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Step</th><th>Expression</th></tr></thead>
+                        <tbody>
+                            <tr><td>Original</td><td><code>(A + B) * C</code></td></tr>
+                            <tr><td>Reverse</td><td><code>C * (B + A)</code></td></tr>
+                            <tr><td>To Postfix</td><td><code>C B A + *</code></td></tr>
+                            <tr><td>Reverse</td><td><code>* + A B C</code> ✓</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="evaluation" class="content-section">
+                <h2>Expression Evaluation</h2>
+                
+                <h3>Postfix Evaluation Algorithm</h3>
+                <div class="algorithm-box">
+                    <ol>
+                        <li>Scan left to right</li>
+                        <li><strong>Operand:</strong> Push to stack</li>
+                        <li><strong>Operator:</strong> Pop op2, pop op1, compute op1 ⊗ op2, push result</li>
+                        <li>Final stack value = result</li>
+                    </ol>
+                </div>
+
+                <h3>Example: <code>5 3 + 2 * 7 -</code></h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Symbol</th><th>Action</th><th>Stack</th></tr></thead>
+                        <tbody>
+                            <tr><td>5</td><td>Push</td><td>5</td></tr>
+                            <tr><td>3</td><td>Push</td><td>5, 3</td></tr>
+                            <tr><td>+</td><td>5+3=8</td><td>8</td></tr>
+                            <tr><td>2</td><td>Push</td><td>8, 2</td></tr>
+                            <tr><td>*</td><td>8*2=16</td><td>16</td></tr>
+                            <tr><td>7</td><td>Push</td><td>16, 7</td></tr>
+                            <tr><td>-</td><td>16-7=9</td><td><strong>9</strong> ✓</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="recursion-intro" class="content-section">
+                <h2>Recursion Introduction</h2>
+                
+                <div class="info-box">
+                    <p><strong>Recursion</strong> is a technique where a function calls itself to solve smaller subproblems of the same type.</p>
+                </div>
+
+                <h3>Key Components</h3>
+                <ul>
+                    <li><strong>Base Case:</strong> Termination condition</li>
+                    <li><strong>Recursive Case:</strong> Function calls itself</li>
+                    <li><strong>Progress:</strong> Each call moves toward base case</li>
+                </ul>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">factorial.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">factorial</span>(<span class="keyword">int</span> n) {
+    <span class="keyword">if</span> (n == <span class="number">0</span> || n == <span class="number">1</span>) <span class="keyword">return</span> <span class="number">1</span>;  <span class="comment">// Base case</span>
+    <span class="keyword">return</span> n * factorial(n - <span class="number">1</span>);       <span class="comment">// Recursive case</span>
+}
+
+<span class="comment">// factorial(5) = 5 * 4 * 3 * 2 * 1 = 120</span>
+</code></pre>
+                </div>
+            </section>
+
+            <section id="tail-recursion" class="content-section">
+                <h2>Tail Recursion</h2>
+                
+                <div class="info-box">
+                    <p><strong>Tail recursion</strong> occurs when the recursive call is the <strong>last operation</strong>. It can be optimized to use constant stack space.</p>
+                </div>
+
+                <div class="comparison-box">
+                    <div class="comparison-grid">
+                        <div class="comparison-item pro">
+                            <h5>Tail Recursive</h5>
+<pre><code><span class="keyword">int</span> factTail(<span class="keyword">int</span> n, <span class="keyword">int</span> acc) {
+    <span class="keyword">if</span> (n == <span class="number">0</span>) <span class="keyword">return</span> acc;
+    <span class="keyword">return</span> factTail(n-<span class="number">1</span>, n*acc);
+}</code></pre>
+                            <p>✓ O(1) stack space with TCO</p>
+                        </div>
+                        <div class="comparison-item con">
+                            <h5>Non-Tail Recursive</h5>
+<pre><code><span class="keyword">int</span> factorial(<span class="keyword">int</span> n) {
+    <span class="keyword">if</span> (n == <span class="number">0</span>) <span class="keyword">return</span> <span class="number">1</span>;
+    <span class="keyword">return</span> n * factorial(n-<span class="number">1</span>);
+}</code></pre>
+                            <p>✗ O(n) stack space</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="examples" class="content-section">
+                <h2>Recursion Examples</h2>
+                
+                <h3>Fibonacci Sequence</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">fibonacci.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">fibonacci</span>(<span class="keyword">int</span> n) {
+    <span class="keyword">if</span> (n == <span class="number">0</span>) <span class="keyword">return</span> <span class="number">0</span>;
+    <span class="keyword">if</span> (n == <span class="number">1</span>) <span class="keyword">return</span> <span class="number">1</span>;
+    <span class="keyword">return</span> fibonacci(n-<span class="number">1</span>) + fibonacci(n-<span class="number">2</span>);
+}
+<span class="comment">// 0, 1, 1, 2, 3, 5, 8, 13, 21, 34...</span>
+<span class="comment">// Warning: O(2^n) time - use memoization!</span>
+</code></pre>
+                </div>
+
+                <h3>Tower of Hanoi</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">tower_of_hanoi.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">void</span> <span class="function">towerOfHanoi</span>(<span class="keyword">int</span> n, <span class="keyword">char</span> src, <span class="keyword">char</span> dest, <span class="keyword">char</span> aux) {
+    <span class="keyword">if</span> (n == <span class="number">1</span>) {
+        printf(<span class="string">"Move disk 1: %c → %c\n"</span>, src, dest);
+        <span class="keyword">return</span>;
+    }
+    towerOfHanoi(n-<span class="number">1</span>, src, aux, dest);
+    printf(<span class="string">"Move disk %d: %c → %c\n"</span>, n, src, dest);
+    towerOfHanoi(n-<span class="number">1</span>, aux, dest, src);
+}
+<span class="comment">// Total moves: 2^n - 1</span>
+</code></pre>
+                </div>
+            </section>
+
+            <section id="comparison" class="content-section">
+                <h2>Recursion vs Iteration</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Aspect</th><th>Recursion</th><th>Iteration</th></tr></thead>
+                        <tbody>
+                            <tr><td>Definition</td><td>Function calls itself</td><td>Loop repeats</td></tr>
+                            <tr><td>Space</td><td><span class="complexity-badge bad">O(n)</span> call stack</td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                            <tr><td>Speed</td><td>Slower (call overhead)</td><td>Faster</td></tr>
+                            <tr><td>Code</td><td>Elegant, shorter</td><td>May be longer</td></tr>
+                            <tr><td>Use Cases</td><td>Trees, graphs, backtracking</td><td>Simple loops</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="queue-intro" class="content-section">
+                <h2>Queue: FIFO Data Structure</h2>
+                
+                <div class="info-box">
+                    <p>A <strong>queue</strong> follows <strong>First In First Out (FIFO)</strong>. The first element added is first to be removed.</p>
+                </div>
+
+                <div class="diagram">
+                    <h4>Queue Visualization</h4>
+                    <svg viewBox="0 0 580 240" style="max-width: 620px; margin: 20px auto; display: block;">
+                        <defs>
+                            <linearGradient id="queueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#2980b9;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="frontGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="rearGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#27ae60;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1e8449;stop-opacity:1" />
+                            </linearGradient>
+                            <filter id="qShadow" x="-10%" y="-10%" width="120%" height="120%">
+                                <feDropShadow dx="2" dy="3" stdDeviation="3" flood-opacity="0.2"/>
+                            </filter>
+                            <marker id="arrowRedQ" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+                            </marker>
+                            <marker id="arrowGreenQ" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#27ae60" />
+                            </marker>
+                        </defs>
+                        
+                        <!-- Queue container conveyor belt style -->
+                        <rect x="85" y="70" width="390" height="75" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="10"/>
+                        
+                        <!-- Queue elements -->
+                        <g filter="url(#qShadow)">
+                            <rect x="100" y="80" width="75" height="55" fill="url(#frontGrad)" rx="6"/>
+                            <rect x="100" y="82" width="75" height="5" fill="rgba(255,255,255,0.3)" rx="2"/>
+                            <text x="137" y="117" text-anchor="middle" fill="white" font-size="22" font-weight="bold">1</text>
+                        </g>
+                        
+                        <g filter="url(#qShadow)">
+                            <rect x="190" y="80" width="75" height="55" fill="url(#queueGrad)" rx="6"/>
+                            <rect x="190" y="82" width="75" height="5" fill="rgba(255,255,255,0.2)" rx="2"/>
+                            <text x="227" y="117" text-anchor="middle" fill="white" font-size="22" font-weight="bold">3</text>
+                        </g>
+                        
+                        <g filter="url(#qShadow)">
+                            <rect x="280" y="80" width="75" height="55" fill="url(#queueGrad)" rx="6"/>
+                            <rect x="280" y="82" width="75" height="5" fill="rgba(255,255,255,0.2)" rx="2"/>
+                            <text x="317" y="117" text-anchor="middle" fill="white" font-size="22" font-weight="bold">5</text>
+                        </g>
+                        
+                        <g filter="url(#qShadow)">
+                            <rect x="370" y="80" width="75" height="55" fill="url(#rearGrad)" rx="6"/>
+                            <rect x="370" y="82" width="75" height="5" fill="rgba(255,255,255,0.3)" rx="2"/>
+                            <text x="407" y="117" text-anchor="middle" fill="white" font-size="22" font-weight="bold">7</text>
+                        </g>
+                        
+                        <!-- FRONT indicator -->
+                        <rect x="15" y="95" width="60" height="26" fill="#e74c3c" rx="13"/>
+                        <text x="45" y="114" text-anchor="middle" fill="white" font-size="11" font-weight="bold">FRONT</text>
+                        <path d="M 78 107 L 95 107" stroke="#e74c3c" stroke-width="3" marker-end="url(#arrowRedQ)"/>
+                        
+                        <!-- REAR indicator -->
+                        <path d="M 450 107 L 468 107" stroke="#27ae60" stroke-width="3" marker-end="url(#arrowGreenQ)"/>
+                        <rect x="478" y="95" width="55" height="26" fill="#27ae60" rx="13"/>
+                        <text x="505" y="114" text-anchor="middle" fill="white" font-size="11" font-weight="bold">REAR</text>
+                        
+                        <!-- Dequeue arrow -->
+                        <path d="M 60 107 L 60 155" stroke="#e74c3c" stroke-width="2" stroke-dasharray="4,3"/>
+                        <polygon points="60,160 52,147 68,147" fill="#e74c3c"/>
+                        <text x="60" y="180" text-anchor="middle" fill="#e74c3c" font-size="11" font-weight="bold">Dequeue</text>
+                        <text x="60" y="193" text-anchor="middle" fill="#e74c3c" font-size="9">← EXIT</text>
+                        
+                        <!-- Enqueue arrow -->
+                        <path d="M 505 155 L 505 118" stroke="#27ae60" stroke-width="2" stroke-dasharray="4,3"/>
+                        <polygon points="505,113 497,126 513,126" fill="#27ae60"/>
+                        <text x="505" y="175" text-anchor="middle" fill="#27ae60" font-size="11" font-weight="bold">Enqueue</text>
+                        <text x="505" y="188" text-anchor="middle" fill="#27ae60" font-size="9">ENTER →</text>
+                        
+                        <!-- Direction arrow -->
+                        <path d="M 160 50 L 400 50" stroke="#7f8c8d" stroke-width="2" marker-end="url(#arrowRedQ)"/>
+                        <text x="280" y="40" text-anchor="middle" fill="#7f8c8d" font-size="11">Processing Direction</text>
+                        
+                        <!-- FIFO label -->
+                        <text x="280" y="220" text-anchor="middle" fill="#2c3e50" font-size="13" font-weight="bold">📦 FIFO: First In, First Out</text>
+                    </svg>
+                    <p style="text-align: center; margin-top: 15px;"><strong>FIFO Principle:</strong> First In First Out - Enqueue at rear, Dequeue from front</p>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Queue Enqueue Operation - Step by Step</h3>
+                    
+                    <!-- Enqueue Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; flex-direction: column; gap: 25px;">
+                            <!-- Before State -->
+                            <div>
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">① Before Enqueue(40)</div>
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <div style="font-size: 11px; color: #e74c3c; font-weight: 600;">FRONT→</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">10</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">20</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">30</div>
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600;">←REAR</div>
+                                </div>
+                            </div>
+                            <!-- Arrow -->
+                            <div style="text-align: center; font-size: 24px; color: #27ae60;">↓</div>
+                            <!-- After State -->
+                            <div>
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">② After Enqueue(40)</div>
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <div style="font-size: 11px; color: #e74c3c; font-weight: 600;">FRONT→</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">10</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">20</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">30</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);">40</div>
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600;">←NEW REAR ✓</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 12px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #27ae60; text-align: center;">
+                            <code style="font-size: 12px; color: #2c3e50;">rear++; queue[rear] = 40;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Queue Dequeue Operation - Step by Step</h3>
+                    
+                    <!-- Dequeue Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; flex-direction: column; gap: 25px;">
+                            <!-- Before State -->
+                            <div>
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">① Before Dequeue()</div>
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <div style="font-size: 11px; color: #e74c3c; font-weight: 600;">REMOVE→</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; border: 2px dashed #c0392b; opacity: 0.8;">10</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">20</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">30</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">40</div>
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600;">←REAR</div>
+                                </div>
+                            </div>
+                            <!-- Arrow -->
+                            <div style="text-align: center; font-size: 24px; color: #e74c3c;">↓ returns 10</div>
+                            <!-- After State -->
+                            <div>
+                                <div style="font-weight: 700; color: #2c3e50; margin-bottom: 15px; font-size: 14px;">② After Dequeue()</div>
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600;">NEW FRONT→</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px; box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);">20</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">30</div>
+                                    <div style="padding: 15px 25px; background: linear-gradient(135deg, #3498db 0%, #2980b9 100%); color: white; font-weight: 700; font-size: 16px; border-radius: 5px;">40</div>
+                                    <div style="font-size: 11px; color: #27ae60; font-weight: 600;">←REAR ✓</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 15px; padding: 12px; background: #ffebee; border-radius: 8px; border-left: 4px solid #e74c3c; text-align: center;">
+                            <code style="font-size: 12px; color: #2c3e50;">val = queue[front]; front++; return val;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Circular Queue - Wrap Around Visualization</h3>
+                    
+                    <!-- Circular Queue Visual -->
+                    <div style="margin: 25px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8;">
+                        <div style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 30px;">
+                            <!-- Circular representation -->
+                            <div style="position: relative; width: 200px; height: 200px;">
+                                <!-- Outer circle -->
+                                <div style="width: 200px; height: 200px; border: 4px solid #2c3e50; border-radius: 50%; position: relative;">
+                                    <!-- Slots -->
+                                    <div style="position: absolute; top: 5px; left: 50%; transform: translateX(-50%); padding: 8px 12px; background: #3498db; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">0: 10</div>
+                                    <div style="position: absolute; top: 35px; right: 10px; padding: 8px 12px; background: #3498db; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">1: 20</div>
+                                    <div style="position: absolute; bottom: 35px; right: 10px; padding: 8px 12px; background: #27ae60; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">2: 30</div>
+                                    <div style="position: absolute; bottom: 5px; left: 50%; transform: translateX(-50%); padding: 8px 12px; background: #95a5a6; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">3: —</div>
+                                    <div style="position: absolute; bottom: 35px; left: 10px; padding: 8px 12px; background: #95a5a6; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">4: —</div>
+                                    <div style="position: absolute; top: 35px; left: 10px; padding: 8px 12px; background: #e74c3c; color: white; font-weight: 700; border-radius: 5px; font-size: 13px;">5: —</div>
+                                </div>
+                            </div>
+                            <!-- Legend -->
+                            <div style="font-size: 13px;">
+                                <div style="margin-bottom: 8px;"><span style="display: inline-block; width: 20px; height: 20px; background: #e74c3c; border-radius: 4px; vertical-align: middle;"></span> FRONT (index 0)</div>
+                                <div style="margin-bottom: 8px;"><span style="display: inline-block; width: 20px; height: 20px; background: #27ae60; border-radius: 4px; vertical-align: middle;"></span> REAR (index 2)</div>
+                                <div style="margin-bottom: 8px;"><span style="display: inline-block; width: 20px; height: 20px; background: #95a5a6; border-radius: 4px; vertical-align: middle;"></span> Empty slots</div>
+                                <div style="margin-top: 15px; padding: 10px; background: #fff3e0; border-radius: 6px; border-left: 3px solid #f39c12;">
+                                    <strong>Formula:</strong><br>
+                                    next = (current + 1) % SIZE
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Operation</th><th>Description</th><th>Time</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>enqueue(item)</code></td><td>Add to rear</td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                            <tr><td><code>dequeue()</code></td><td>Remove from front</td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                            <tr><td><code>peek()</code></td><td>View front element</td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                            <tr><td><code>isEmpty()</code></td><td>Check if empty</td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="array-queue" class="content-section">
+                <h2>Queue Using Array</h2>
+                
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">queue_array.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="preprocessor">#define</span> MAX <span class="number">100</span>
+
+<span class="keyword">struct</span> <span class="type">Queue</span> {
+    <span class="keyword">int</span> arr[MAX], front, rear;
+};
+
+<span class="keyword">void</span> <span class="function">initQueue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    q->front = q->rear = -<span class="number">1</span>;
+}
+
+<span class="keyword">int</span> <span class="function">isEmpty</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    <span class="keyword">return</span> q->front == -<span class="number">1</span> || q->front > q->rear;
+}
+
+<span class="keyword">void</span> <span class="function">enqueue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q, <span class="keyword">int</span> val) {
+    <span class="keyword">if</span> (q->rear == MAX-<span class="number">1</span>) { printf(<span class="string">"Overflow!\n"</span>); <span class="keyword">return</span>; }
+    <span class="keyword">if</span> (q->front == -<span class="number">1</span>) q->front = <span class="number">0</span>;
+    q->arr[++q->rear] = val;
+}
+
+<span class="keyword">int</span> <span class="function">dequeue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    <span class="keyword">if</span> (isEmpty(q)) { printf(<span class="string">"Underflow!\n"</span>); <span class="keyword">return</span> -<span class="number">1</span>; }
+    <span class="keyword">return</span> q->arr[q->front++];
+}
+</code></pre>
+                </div>
+
+                <div class="note-box warning">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Linear Queue Problem</h4>
+                    <p>After dequeue, front moves forward leaving wasted space. <strong>Solution:</strong> Use circular queue.</p>
+                </div>
+            </section>
+
+            <section id="circular-queue" class="content-section">
+                <h2>Circular Queue</h2>
+                
+                <div class="info-box">
+                    <p><strong>Circular Queue</strong> wraps around when reaching array end, eliminating wasted space.</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">circular_queue.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">isFull</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    <span class="keyword">return</span> (q->rear + <span class="number">1</span>) % MAX == q->front;
+}
+
+<span class="keyword">void</span> <span class="function">enqueue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q, <span class="keyword">int</span> val) {
+    <span class="keyword">if</span> (isFull(q)) <span class="keyword">return</span>;
+    <span class="keyword">if</span> (q->front == -<span class="number">1</span>) q->front = <span class="number">0</span>;
+    q->rear = (q->rear + <span class="number">1</span>) % MAX;  <span class="comment">// Circular wrap</span>
+    q->arr[q->rear] = val;
+}
+
+<span class="keyword">int</span> <span class="function">dequeue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    <span class="keyword">if</span> (isEmpty(q)) <span class="keyword">return</span> -<span class="number">1</span>;
+    <span class="keyword">int</span> val = q->arr[q->front];
+    <span class="keyword">if</span> (q->front == q->rear) q->front = q->rear = -<span class="number">1</span>;
+    <span class="keyword">else</span> q->front = (q->front + <span class="number">1</span>) % MAX;  <span class="comment">// Circular wrap</span>
+    <span class="keyword">return</span> val;
+}
+</code></pre>
+                </div>
+            </section>
+
+            <section id="linked-queue" class="content-section">
+                <h2>Queue Using Linked List</h2>
+                
+                <div class="diagram">
+                    <svg viewBox="0 0 550 200" style="max-width: 600px; margin: 20px auto; display: block;">
+                        <!-- FRONT pointer -->
+                        <text x="10" y="85" fill="#e74c3c" font-size="16" font-weight="bold">FRONT</text>
+                        <path d="M 60 80 L 85 80" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowredql)"/>
+                        
+                        <!-- Node 1 -->
+                        <rect x="95" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="120" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">10</text>
+                        <rect x="145" y="60" width="25" height="40" fill="#27ae60" stroke="#229954" stroke-width="2" rx="3"/>
+                        <circle cx="157" cy="80" r="4" fill="white"/>
+                        <path d="M 170 80 L 205 80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowql)"/>
+                        
+                        <!-- Node 2 -->
+                        <rect x="215" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="240" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">20</text>
+                        <rect x="265" y="60" width="25" height="40" fill="#27ae60" stroke="#229954" stroke-width="2" rx="3"/>
+                        <circle cx="277" cy="80" r="4" fill="white"/>
+                        <path d="M 290 80 L 325 80" stroke="#2c3e50" stroke-width="2" marker-end="url(#arrowql)"/>
+                        
+                        <!-- Node 3 -->
+                        <rect x="335" y="60" width="50" height="40" fill="#3498db" stroke="#2980b9" stroke-width="2" rx="3"/>
+                        <text x="360" y="85" text-anchor="middle" fill="white" font-size="18" font-weight="bold">30</text>
+                        <rect x="385" y="60" width="25" height="40" fill="#95a5a6" stroke="#7f8c8d" stroke-width="2" rx="3"/>
+                        <text x="397" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="bold">∅</text>
+                        
+                        <!-- REAR pointer -->
+                        <text x="420" y="85" fill="#27ae60" font-size="16" font-weight="bold">REAR</text>
+                        <path d="M 415 70 L 385 70" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowgreenql)"/>
+                        
+                        <!-- Operation labels -->
+                        <path d="M 120 120 L 120 105" stroke="#e74c3c" stroke-width="2" marker-end="url(#arrowredql)"/>
+                        <text x="120" y="145" text-anchor="middle" fill="#e74c3c" font-size="14" font-weight="bold">Dequeue</text>
+                        
+                        <path d="M 360 120 L 360 105" stroke="#27ae60" stroke-width="2" marker-end="url(#arrowgreenql)"/>
+                        <text x="360" y="145" text-anchor="middle" fill="#27ae60" font-size="14" font-weight="bold">Enqueue</text>
+                        
+                        <defs>
+                            <marker id="arrowredql" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#e74c3c" />
+                            </marker>
+                            <marker id="arrowgreenql" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#27ae60" />
+                            </marker>
+                            <marker id="arrowql" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+                                <path d="M0,0 L0,6 L9,3 z" fill="#2c3e50" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">queue_linked.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">struct</span> <span class="type">Queue</span> {
+    <span class="keyword">struct</span> <span class="type">Node</span> *front, *rear;
+};
+
+<span class="keyword">void</span> <span class="function">enqueue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q, <span class="keyword">int</span> val) {
+    <span class="keyword">struct</span> <span class="type">Node</span>* node = malloc(<span class="keyword">sizeof</span>(<span class="keyword">struct</span> <span class="type">Node</span>));
+    node->data = val;
+    node->next = NULL;
+    <span class="keyword">if</span> (q->rear) q->rear->next = node;
+    <span class="keyword">else</span> q->front = node;
+    q->rear = node;
+}
+
+<span class="keyword">int</span> <span class="function">dequeue</span>(<span class="keyword">struct</span> <span class="type">Queue</span>* q) {
+    <span class="keyword">if</span> (!q->front) <span class="keyword">return</span> -<span class="number">1</span>;
+    <span class="keyword">struct</span> <span class="type">Node</span>* temp = q->front;
+    <span class="keyword">int</span> val = temp->data;
+    q->front = q->front->next;
+    <span class="keyword">if</span> (!q->front) q->rear = NULL;
+    free(temp);
+    <span class="keyword">return</span> val;
+}
+</code></pre>
+                </div>
+            </section>
+
+            <section id="deque" class="content-section">
+                <h2>Deque (Double-Ended Queue)</h2>
+                
+                <div class="info-box">
+                    <p><strong>Deque</strong> allows insertion and deletion at <strong>both ends</strong>.</p>
+                </div>
+
+                <h3>Types</h3>
+                <ul>
+                    <li><strong>Input Restricted:</strong> Insert at rear only, delete from both ends</li>
+                    <li><strong>Output Restricted:</strong> Insert at both ends, delete from front only</li>
+                </ul>
+
+                <h3>Operations</h3>
+                <ul>
+                    <li><code>insertFront()</code>, <code>insertRear()</code></li>
+                    <li><code>deleteFront()</code>, <code>deleteRear()</code></li>
+                </ul>
+            </section>
+
+            <section id="priority-queue" class="content-section">
+                <h2>Priority Queue</h2>
+                
+                <div class="info-box">
+                    <p>Elements are dequeued based on <strong>priority</strong>, not insertion order.</p>
+                </div>
+
+                <h3>Implementation Comparison</h3>
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Method</th><th>Enqueue</th><th>Dequeue</th></tr></thead>
+                        <tbody>
+                            <tr><td>Unordered Array</td><td><span class="complexity-badge good">O(1)</span></td><td><span class="complexity-badge bad">O(n)</span></td></tr>
+                            <tr><td>Sorted Array</td><td><span class="complexity-badge bad">O(n)</span></td><td><span class="complexity-badge good">O(1)</span></td></tr>
+                            <tr><td>Binary Heap</td><td><span class="complexity-badge good">O(log n)</span></td><td><span class="complexity-badge good">O(log n)</span></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Applications</h3>
+                <ul>
+                    <li>CPU Scheduling (process priorities)</li>
+                    <li>Dijkstra's Shortest Path (Unit V)</li>
+                    <li>Huffman Coding (compression)</li>
+                </ul>
+            </section>
+
+            <section id="queue-applications" class="content-section">
+                <h2>Queue Applications</h2>
+                
+                <div class="table-responsive">
+                    <table>
+                        <thead><tr><th>Application</th><th>Description</th></tr></thead>
+                        <tbody>
+                            <tr><td>CPU Scheduling</td><td>Round-robin scheduling</td></tr>
+                            <tr><td>BFS Traversal</td><td>Level-order tree/graph traversal</td></tr>
+                            <tr><td>Printer Queue</td><td>Print jobs in FIFO order</td></tr>
+                            <tr><td>IO Buffers</td><td>Network packets, disk scheduling</td></tr>
+                            <tr><td>Keyboard Buffer</td><td>Keystrokes stored in order</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <div class="page-navigation">
+                <a href="../unit1/unit1.html" class="nav-btn prev">
+                    <i class="fas fa-arrow-left"></i> Unit I
+                </a>
+                <a href="../unit3/unit3.html" class="nav-btn next">
+                    Unit III <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Data Structures Guide</h3>
+                <p>Comprehensive guide for learning data structures and algorithms</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../extras/cheatsheet.html">Cheat Sheet</a></li>
+                    <li><a href="../extras/mcq.html">MCQ Practice</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Units</h4>
+                <ul>
+                    <li><a href="../unit1/unit1.html">Unit I</a></li>
+                    <li><a href="../unit2/unit2.html">Unit II</a></li>
+                    <li><a href="../unit3/unit3.html">Unit III</a></li>
+                    <li><a href="../unit4/unit4.html">Unit IV</a></li>
+                    <li><a href="../unit5/unit5.html">Unit V</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Data Structures Guide. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement.nextElementSibling;
+            const code = codeBlock.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

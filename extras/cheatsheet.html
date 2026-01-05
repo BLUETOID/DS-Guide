@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DS Quick Reference Cheat Sheet | DS Learning Hub</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar"><div class="nav-content"><a href="../index.html" class="nav-brand"><i class="fas fa-database"></i> DS Learning Hub</a><div class="nav-links"><a href="../index.html"><i class="fas fa-home"></i> Home</a><a href="../unit1/unit1.html"><i class="fas fa-layer-group"></i> Unit I</a><a href="../unit2/unit2.html"><i class="fas fa-layer-group"></i> Unit II</a><a href="../unit3/unit3.html"><i class="fas fa-layer-group"></i> Unit III</a><a href="../unit4/unit4.html"><i class="fas fa-layer-group"></i> Unit IV</a><a href="../unit5/unit5.html"><i class="fas fa-layer-group"></i> Unit V</a><a href="cheatsheet.html"><i class="fas fa-file-alt"></i> Cheat Sheet</a></div></div></nav>
+
+    <div class="page-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header"><a href="../index.html">← Home</a></div>
+            <nav class="sidebar-nav">
+                <h4>Quick Reference</h4>
+                <ul>
+                    <li><a href="#overview">DS Overview</a></li>
+                    <li><a href="#complexity">Big-O Cheatsheet</a></li>
+                    <li><a href="#linear">Linear Structures</a></li>
+                    <li><a href="#trees">Tree Structures</a></li>
+                    <li><a href="#graphs">Graphs</a></li>
+                    <li><a href="#sorting">Sorting Algorithms</a></li>
+                    <li><a href="#searching">Searching Algorithms</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1><i class="fas fa-clipboard-list"></i> Data Structures Quick Reference</h1>
+                <p>Comprehensive cheat sheet for all data structures and algorithms</p>
+            </div>
+
+            <!-- Overview -->
+            <section class="content-section" id="overview">
+                <h2><i class="fas fa-chart-bar"></i> Data Structures Overview</h2>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Data Structure</th>
+                                <th>Access</th>
+                                <th>Search</th>
+                                <th>Insert</th>
+                                <th>Delete</th>
+                                <th>Space</th>
+                                <th>When to Use</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Array</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td>O(n)</td>
+                                <td>Fast access by index, fixed size</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Linked List</strong></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>O(n)</td>
+                                <td>Dynamic size, frequent insertions/deletions</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Stack</strong></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>O(n)</td>
+                                <td>LIFO operations, recursion, undo/redo</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Queue</strong></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>O(n)</td>
+                                <td>FIFO operations, BFS, scheduling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Binary Search Tree</strong></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td>O(n)</td>
+                                <td>Ordered data, fast search/insert/delete</td>
+                            </tr>
+                            <tr>
+                                <td><strong>AVL Tree</strong></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td>O(n)</td>
+                                <td>Guaranteed balanced, consistent performance</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Binary Heap</strong></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge medium">O(n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td>O(n)</td>
+                                <td>Priority queues, heap sort</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hash Table</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>O(n)</td>
+                                <td>Fast lookup, unique keys</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Graph (Adjacency List)</strong></td>
+                                <td>-</td>
+                                <td><span class="complexity-badge medium">O(V+E)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge medium">O(E)</span></td>
+                                <td>O(V+E)</td>
+                                <td>Sparse graphs, relationship modeling</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Graph (Adjacency Matrix)</strong></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge medium">O(V²)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>O(V²)</td>
+                                <td>Dense graphs, edge existence queries</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Big-O Complexity -->
+            <section class="content-section" id="complexity">
+                <h2><i class="fas fa-clock"></i> Big-O Complexity Cheatsheet</h2>
+
+                <h3>Common Time Complexities (from best to worst):</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Complexity</th>
+                                <th>Name</th>
+                                <th>Example Operations</th>
+                                <th>n=10</th>
+                                <th>n=100</th>
+                                <th>n=1000</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="complexity-badge good">O(1)</span></td>
+                                <td>Constant</td>
+                                <td>Array access, hash table lookup</td>
+                                <td>1</td>
+                                <td>1</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge good">O(log n)</span></td>
+                                <td>Logarithmic</td>
+                                <td>Binary search, balanced tree operations</td>
+                                <td>3</td>
+                                <td>7</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge good">O(n)</span></td>
+                                <td>Linear</td>
+                                <td>Linear search, array traversal</td>
+                                <td>10</td>
+                                <td>100</td>
+                                <td>1000</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge medium">O(n log n)</span></td>
+                                <td>Linearithmic</td>
+                                <td>Merge sort, heap sort, quick sort (avg)</td>
+                                <td>30</td>
+                                <td>700</td>
+                                <td>10000</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge medium">O(n²)</span></td>
+                                <td>Quadratic</td>
+                                <td>Bubble sort, selection sort, insertion sort</td>
+                                <td>100</td>
+                                <td>10000</td>
+                                <td>1000000</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge bad">O(n³)</span></td>
+                                <td>Cubic</td>
+                                <td>Triple nested loops</td>
+                                <td>1000</td>
+                                <td>1000000</td>
+                                <td>1000000000</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge bad">O(2ⁿ)</span></td>
+                                <td>Exponential</td>
+                                <td>Recursive fibonacci, subset generation</td>
+                                <td>1024</td>
+                                <td>~10³⁰</td>
+                                <td>~10³⁰⁰</td>
+                            </tr>
+                            <tr>
+                                <td><span class="complexity-badge bad">O(n!)</span></td>
+                                <td>Factorial</td>
+                                <td>Permutation generation, TSP brute force</td>
+                                <td>3628800</td>
+                                <td>~10¹⁵⁸</td>
+                                <td>Astronomical</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Complexity Growth Visualization:</h3>
+                <div class="concept-card">
+                    <h4>Big-O Growth Rates</h4>
+                    <div style="margin: 20px 0; padding: 25px; background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); border-radius: 12px; border: 1px solid #e1e4e8; overflow-x: auto;">
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- O(n!) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #c0392b;">O(n!)</span>
+                                <div style="height: 20px; width: 100%; background: linear-gradient(90deg, #e74c3c, #c0392b); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(2^n) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #e74c3c;">O(2ⁿ)</span>
+                                <div style="height: 20px; width: 85%; background: linear-gradient(90deg, #e74c3c, #f39c12); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(n^3) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #e67e22;">O(n³)</span>
+                                <div style="height: 20px; width: 65%; background: linear-gradient(90deg, #f39c12, #f1c40f); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(n^2) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #f39c12;">O(n²)</span>
+                                <div style="height: 20px; width: 50%; background: linear-gradient(90deg, #f1c40f, #f39c12); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(n log n) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #27ae60;">O(n log n)</span>
+                                <div style="height: 20px; width: 35%; background: linear-gradient(90deg, #2ecc71, #27ae60); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(n) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #27ae60;">O(n)</span>
+                                <div style="height: 20px; width: 25%; background: linear-gradient(90deg, #27ae60, #1abc9c); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(log n) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #1abc9c;">O(log n)</span>
+                                <div style="height: 20px; width: 12%; background: linear-gradient(90deg, #1abc9c, #3498db); border-radius: 4px;"></div>
+                            </div>
+                            <!-- O(1) -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="min-width: 90px; font-weight: 600; color: #3498db;">O(1)</span>
+                                <div style="height: 20px; width: 5%; background: linear-gradient(90deg, #3498db, #9b59b6); border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                        <div style="text-align: right; margin-top: 10px; font-size: 11px; color: #7f8c8d;">← Better | Worse →</div>
+                    </div>
+                </div>
+
+                <h3>Complexity Rules:</h3>
+                <div class="note-box info">
+                    <h4><i class="fas fa-thumbtack"></i> Remember</h4>
+                    <ul>
+                        <li><strong>Drop constants:</strong> O(2n) → O(n), O(3n² + 5n + 2) → O(n²)</li>
+                        <li><strong>Drop lower terms:</strong> O(n² + n) → O(n²)</li>
+                        <li><strong>Different variables:</strong> O(n + m) stays as is, not O(n)</li>
+                        <li><strong>Nested loops:</strong> Multiply complexities</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Linear Structures -->
+            <section class="content-section" id="linear">
+                <h2>📏 Linear Data Structures</h2>
+
+                <h3>Array Operations:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">array_quick_ref.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Declaration</span>
+<span class="keyword">int</span> arr[<span class="number">100</span>];
+
+<span class="comment">// Access: O(1)</span>
+<span class="keyword">int</span> value = arr[<span class="number">5</span>];
+
+<span class="comment">// Insert at end: O(1)</span>
+arr[size++] = value;
+
+<span class="comment">// Insert at position: O(n)</span>
+<span class="keyword">for</span>(<span class="keyword">int</span> i = size; i > pos; i--)
+    arr[i] = arr[i<span class="number">-1</span>];
+arr[pos] = value;
+
+<span class="comment">// Delete: O(n)</span>
+<span class="keyword">for</span>(<span class="keyword">int</span> i = pos; i < size<span class="number">-1</span>; i++)
+    arr[i] = arr[i<span class="number">+1</span>];
+size--;
+</code></pre>
+                </div>
+
+                <h3>Linked List Operations:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">linkedlist_quick_ref.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Node structure</span>
+<span class="keyword">struct</span> <span class="type">Node</span> {
+    <span class="keyword">int</span> data;
+    <span class="keyword">struct</span> <span class="type">Node</span>* next;
+};
+
+<span class="comment">// Insert at beginning: O(1)</span>
+<span class="type">Node</span>* newNode = (<span class="type">Node</span>*)malloc(<span class="keyword">sizeof</span>(<span class="type">Node</span>));
+newNode->data = value;
+newNode->next = head;
+head = newNode;
+
+<span class="comment">// Delete first node: O(1)</span>
+<span class="type">Node</span>* temp = head;
+head = head->next;
+free(temp);
+
+<span class="comment">// Search: O(n)</span>
+<span class="type">Node</span>* curr = head;
+<span class="keyword">while</span>(curr && curr->data != key)
+    curr = curr->next;
+</code></pre>
+                </div>
+
+                <h3>Stack Operations:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">stack_quick_ref.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Push: O(1)</span>
+stack[++top] = value;
+
+<span class="comment">// Pop: O(1)</span>
+<span class="keyword">int</span> value = stack[top--];
+
+<span class="comment">// Peek: O(1)</span>
+<span class="keyword">int</span> value = stack[top];
+
+<span class="comment">// isEmpty: O(1)</span>
+<span class="keyword">return</span> top == <span class="number">-1</span>;
+</code></pre>
+                </div>
+
+                <h3>Queue Operations:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">queue_quick_ref.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="comment">// Enqueue: O(1)</span>
+queue[rear++] = value;
+
+<span class="comment">// Dequeue: O(1)</span>
+<span class="keyword">int</span> value = queue[front++];
+
+<span class="comment">// Circular Queue</span>
+rear = (rear + <span class="number">1</span>) % MAX;
+front = (front + <span class="number">1</span>) % MAX;
+</code></pre>
+                </div>
+            </section>
+
+            <!-- Trees -->
+            <section class="content-section" id="trees">
+                <h2><i class="fas fa-tree"></i> Tree Structures</h2>
+
+                <h3>Binary Search Tree Properties:</h3>
+                <ul>
+                    <li>Left subtree values < root value</li>
+                    <li>Right subtree values > root value</li>
+                    <li>Average: O(log n), Worst: O(n)</li>
+                </ul>
+
+                <h3>Tree Traversals:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Traversal</th>
+                                <th>Order</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Inorder</strong></td>
+                                <td>Left → Root → Right</td>
+                                <td>Get sorted order in BST</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preorder</strong></td>
+                                <td>Root → Left → Right</td>
+                                <td>Copy tree, prefix expression</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Postorder</strong></td>
+                                <td>Left → Right → Root</td>
+                                <td>Delete tree, postfix expression</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Level Order</strong></td>
+                                <td>Level by level (BFS)</td>
+                                <td>Tree level operations</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>AVL Tree Balance Factor:</h3>
+                <div class="note-box info">
+                    <p><strong>Balance Factor = Height(Left) - Height(Right)</strong></p>
+                    <p>Must be -1, 0, or +1 for AVL tree</p>
+                </div>
+
+                <h3>Heap Properties:</h3>
+                <ul>
+                    <li><strong>Max Heap:</strong> Parent ≥ Children</li>
+                    <li><strong>Min Heap:</strong> Parent ≤ Children</li>
+                    <li>Insert/Delete: O(log n)</li>
+                    <li>Get Max/Min: O(1)</li>
+                </ul>
+            </section>
+
+            <!-- Graphs -->
+            <section class="content-section" id="graphs">
+                <h2><i class="fas fa-link"></i> Graph Algorithms</h2>
+
+                <h3>Graph Traversals:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Data Structure</th>
+                                <th>Time</th>
+                                <th>Space</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>BFS</strong></td>
+                                <td>Queue</td>
+                                <td>O(V+E)</td>
+                                <td>O(V)</td>
+                                <td>Shortest path, level-wise</td>
+                            </tr>
+                            <tr>
+                                <td><strong>DFS</strong></td>
+                                <td>Stack/Recursion</td>
+                                <td>O(V+E)</td>
+                                <td>O(V)</td>
+                                <td>Cycle detection, topological sort</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Minimum Spanning Tree:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Approach</th>
+                                <th>Time</th>
+                                <th>Best For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Prim's</strong></td>
+                                <td>Vertex-based, greedy</td>
+                                <td>O(E log V)</td>
+                                <td>Dense graphs</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kruskal's</strong></td>
+                                <td>Edge-based, union-find</td>
+                                <td>O(E log E)</td>
+                                <td>Sparse graphs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Shortest Path:</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Time</th>
+                                <th>Negative Weights</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Dijkstra</strong></td>
+                                <td>O(E log V)</td>
+                                <td><i class="fas fa-times-circle"></i> No</td>
+                                <td>GPS, routing (non-negative)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Bellman-Ford</strong></td>
+                                <td>O(VE)</td>
+                                <td><i class="fas fa-check-circle"></i> Yes</td>
+                                <td>Negative weights, cycle detection</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sorting -->
+            <section class="content-section" id="sorting">
+                <h2><i class="fas fa-sort-numeric-up"></i> Sorting Algorithms</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Best</th>
+                                <th>Average</th>
+                                <th>Worst</th>
+                                <th>Space</th>
+                                <th>Stable</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Bubble Sort</strong></td>
+                                <td>O(n)</td>
+                                <td>O(n²)</td>
+                                <td>O(n²)</td>
+                                <td>O(1)</td>
+                                <td><i class="fas fa-check-circle"></i></td>
+                                <td>Simple, slow, educational</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Selection Sort</strong></td>
+                                <td>O(n²)</td>
+                                <td>O(n²)</td>
+                                <td>O(n²)</td>
+                                <td>O(1)</td>
+                                <td><i class="fas fa-times-circle"></i></td>
+                                <td>Minimizes swaps</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Insertion Sort</strong></td>
+                                <td>O(n)</td>
+                                <td>O(n²)</td>
+                                <td>O(n²)</td>
+                                <td>O(1)</td>
+                                <td><i class="fas fa-check-circle"></i></td>
+                                <td>Good for small/nearly sorted</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Merge Sort</strong></td>
+                                <td>O(n log n)</td>
+                                <td>O(n log n)</td>
+                                <td>O(n log n)</td>
+                                <td>O(n)</td>
+                                <td><i class="fas fa-check-circle"></i></td>
+                                <td>Consistent, divide & conquer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Quick Sort</strong></td>
+                                <td>O(n log n)</td>
+                                <td>O(n log n)</td>
+                                <td>O(n²)</td>
+                                <td>O(log n)</td>
+                                <td><i class="fas fa-times-circle"></i></td>
+                                <td>Fast average, in-place</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Heap Sort</strong></td>
+                                <td>O(n log n)</td>
+                                <td>O(n log n)</td>
+                                <td>O(n log n)</td>
+                                <td>O(1)</td>
+                                <td><i class="fas fa-times-circle"></i></td>
+                                <td>In-place, guaranteed O(n log n)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Counting Sort</strong></td>
+                                <td>O(n+k)</td>
+                                <td>O(n+k)</td>
+                                <td>O(n+k)</td>
+                                <td>O(k)</td>
+                                <td><i class="fas fa-check-circle"></i></td>
+                                <td>Integer sort, limited range</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Sorting Algorithm Selection Guide:</h3>
+                <div class="note-box tip">
+                    <ul>
+                        <li><strong>Small data (n < 10):</strong> Insertion Sort</li>
+                        <li><strong>Nearly sorted:</strong> Insertion Sort or Bubble Sort</li>
+                        <li><strong>General purpose:</strong> Quick Sort (average), Merge Sort (guaranteed)</li>
+                        <li><strong>Guaranteed O(n log n):</strong> Merge Sort or Heap Sort</li>
+                        <li><strong>Memory constrained:</strong> Heap Sort or Quick Sort</li>
+                        <li><strong>Stability required:</strong> Merge Sort or Insertion Sort</li>
+                        <li><strong>Integer array (limited range):</strong> Counting Sort</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Searching -->
+            <section class="content-section" id="searching">
+                <h2><i class="fas fa-search"></i> Searching Algorithms</h2>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Time</th>
+                                <th>Space</th>
+                                <th>Requirement</th>
+                                <th>Use Case</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Linear Search</strong></td>
+                                <td>O(n)</td>
+                                <td>O(1)</td>
+                                <td>None</td>
+                                <td>Unsorted data, small arrays</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Binary Search</strong></td>
+                                <td>O(log n)</td>
+                                <td>O(1)</td>
+                                <td>Sorted array</td>
+                                <td>Sorted data, fast lookup</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jump Search</strong></td>
+                                <td>O(√n)</td>
+                                <td>O(1)</td>
+                                <td>Sorted array</td>
+                                <td>Better than linear, simpler than binary</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Interpolation Search</strong></td>
+                                <td>O(log log n)</td>
+                                <td>O(1)</td>
+                                <td>Sorted, uniformly distributed</td>
+                                <td>Uniformly distributed data</td>
+                            </tr>
+                            <tr>
+                                <td><strong>BST Search</strong></td>
+                                <td>O(log n)</td>
+                                <td>O(log n)</td>
+                                <td>BST structure</td>
+                                <td>Dynamic data, frequent updates</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hash Table</strong></td>
+                                <td>O(1)</td>
+                                <td>O(n)</td>
+                                <td>Hash function</td>
+                                <td>Fastest lookup, unique keys</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Binary Search Template:</h3>
+                <div class="code-block">
+                    <div class="code-header">
+                        <span class="code-filename">binary_search.c</span>
+                        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+                    </div>
+<pre><code><span class="keyword">int</span> <span class="function">binarySearch</span>(<span class="keyword">int</span> arr[], <span class="keyword">int</span> n, <span class="keyword">int</span> key) {
+    <span class="keyword">int</span> low = <span class="number">0</span>, high = n - <span class="number">1</span>;
+    
+    <span class="keyword">while</span> (low <= high) {
+        <span class="keyword">int</span> mid = low + (high - low) / <span class="number">2</span>;
+        
+        <span class="keyword">if</span> (arr[mid] == key)
+            <span class="keyword">return</span> mid;
+        <span class="keyword">else if</span> (arr[mid] < key)
+            low = mid + <span class="number">1</span>;
+        <span class="keyword">else</span>
+            high = mid - <span class="number">1</span>;
+    }
+    
+    <span class="keyword">return</span> -<span class="number">1</span>;  <span class="comment">// Not found</span>
+}
+</code></pre>
+                </div>
+            </section>
+
+            <!-- Formula Reference -->
+            <section class="content-section">
+                <h2>📐 Important Formulas</h2>
+
+                <h3>Array Address Calculation:</h3>
+                <ul>
+                    <li><strong>1D:</strong> Address(A[i]) = Base + (i × size)</li>
+                    <li><strong>2D Row Major:</strong> Address(A[i][j]) = Base + ((i × cols + j) × size)</li>
+                    <li><strong>2D Column Major:</strong> Address(A[i][j]) = Base + ((j × rows + i) × size)</li>
+                </ul>
+
+                <h3>Tree Properties:</h3>
+                <ul>
+                    <li><strong>Binary Tree Max Nodes:</strong> 2<sup>h</sup> - 1 (h = height)</li>
+                    <li><strong>Min Height:</strong> ⌈log₂(n+1)⌉ - 1</li>
+                    <li><strong>Max Height:</strong> n - 1</li>
+                    <li><strong>Leaf Nodes:</strong> (n + 1) / 2</li>
+                </ul>
+
+                <h3>Graph Properties:</h3>
+                <ul>
+                    <li><strong>Max Edges (undirected):</strong> n(n-1)/2</li>
+                    <li><strong>Max Edges (directed):</strong> n(n-1)</li>
+                    <li><strong>Sum of degrees:</strong> 2 × edges</li>
+                </ul>
+            </section>
+
+            <nav class="page-nav">
+                <a href="../index.html" class="page-nav-link">← Home</a>
+                <a href="mcq.html" class="page-nav-link next">MCQ Practice →</a>
+            </nav>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3><i class="fas fa-database"></i> DS Learning Hub</h3>
+                <p>Your complete guide to mastering Data Structures and Algorithms in C programming language.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Units</h3>
+                <ul>
+                    <li><a href="../unit1/unit1.html"><i class="fas fa-chevron-right"></i> Unit I - Arrays & Linked Lists</a></li>
+                    <li><a href="../unit2/unit2.html"><i class="fas fa-chevron-right"></i> Unit II - Stacks & Queues</a></li>
+                    <li><a href="../unit3/unit3.html"><i class="fas fa-chevron-right"></i> Unit III - Searching & Sorting</a></li>
+                    <li><a href="../unit4/unit4.html"><i class="fas fa-chevron-right"></i> Unit IV - Trees</a></li>
+                    <li><a href="../unit5/unit5.html"><i class="fas fa-chevron-right"></i> Unit V - Graphs</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="cheatsheet.html"><i class="fas fa-chevron-right"></i> Cheat Sheet</a></li>
+                    <li><a href="mcq.html"><i class="fas fa-chevron-right"></i> MCQ Practice</a></li>
+                    <li><a href="comparisons.html"><i class="fas fa-chevron-right"></i> Comparisons</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 DS Learning Hub. Made with <i class="fas fa-heart" style="color: var(--accent-color);"></i> for Learning.</p>
+        </div>
+    </footer>
+
+    <script>
+        function copyCode(button) {
+            const codeBlock = button.parentElement.nextElementSibling;
+            const code = codeBlock.innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                button.textContent = 'Copied!';
+                setTimeout(() => {
+                    button.textContent = 'Copy';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
